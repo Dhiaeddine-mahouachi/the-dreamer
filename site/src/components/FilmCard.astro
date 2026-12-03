@@ -3,15 +3,15 @@ import { responsive } from '../lib/img';
 /** Film card. Caption follows the reference pattern: TITLE — PARTNER ……… YEAR (redesign/references/NOTES.md). */
 interface Props {
   href: string; title: string; image: string; alt?: string; partner?: string; year?: number | string;
-  kind?: string; preview?: string; size?: 'lg' | 'md' | 'sm'; ratio?: 'scope' | '16x9' | '4x5'; trim?: boolean; sizes?: string;
+  kind?: string; preview?: string; size?: 'lg' | 'md' | 'sm'; ratio?: 'scope' | '16x9' | '4x5'; trim?: boolean; sizes?: string; eager?: boolean;
 }
-const { href, title, image, alt = '', partner, year, kind, preview, size = 'md', ratio = '16x9', trim = false,
+const { href, title, image, alt = '', partner, year, kind, preview, size = 'md', ratio = '16x9', trim = false, eager = false,
   sizes = size === 'lg' ? '100vw' : '(max-width: 880px) 100vw, 60vw' } = Astro.props;
 const r = responsive(image);
 ---
 <a class:list={['film', `film--${size}`]} href={href} data-film>
-  <div class:list={['frame', `r-${ratio}`, { trim }]} data-reveal-image>
-    <img src={image} srcset={r.srcset} sizes={sizes} width={r.width} height={r.height} alt={alt} loading="lazy" decoding="async" />
+  <div class:list={['frame', `r-${ratio}`, { trim }]} data-reveal-image={eager ? undefined : ''}>
+    <img src={image} srcset={r.srcset} sizes={sizes} width={r.width} height={r.height} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
     {preview && <video muted playsinline loop preload="none" data-preview={preview} aria-hidden="true"></video>}
   </div>
   <div class="cap">

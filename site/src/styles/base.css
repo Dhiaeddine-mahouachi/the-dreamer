@@ -82,6 +82,9 @@ p { margin: 0; }
 .frame.trim > img, .frame.trim > video { transform: scale(1.12); transform-origin: 0% 100%; }
 
 /* ---------- Motion ---------- */
+/* Muted clips fade in over their poster once playing (never pop in). */
+video[data-autoplay-visible] { opacity: 0; transition: opacity 800ms var(--ease); }
+video[data-autoplay-visible].is-playing { opacity: 1; }
 [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity var(--t-reveal) var(--ease), transform var(--t-reveal) var(--ease); }
 [data-reveal].is-in { opacity: 1; transform: none; }
 [data-reveal-image] { clip-path: inset(6% 6% 6% 6%); transition: clip-path var(--t-image) var(--ease); }

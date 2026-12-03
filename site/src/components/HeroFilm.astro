@@ -1,22 +1,26 @@
 ---
 /** Full-viewport opening. Video is muted + inline; poster is the LCP image and the reduced-motion fallback. */
 interface Props {
-  video?: string; videoMobile?: string; poster: string; posterMobile?: string; posterAlt?: string;
+  video?: string; videoMobile?: string; videoWebm?: string; videoMobileWebm?: string; poster: string; posterMobile?: string; posterAlt?: string;
   kicker?: string; title: string; dek?: string;
   primary?: { label: string; href: string; play?: boolean };
   credit?: string; height?: 'full' | 'tall';
 }
-const { video, videoMobile, poster, posterMobile, posterAlt = '', kicker, title, dek, primary, credit, height = 'full' } = Astro.props;
+const { video, videoMobile, videoWebm, videoMobileWebm, poster, posterMobile, posterAlt = '', kicker, title, dek, primary, credit, height = 'full' } = Astro.props;
+import { responsive } from '../lib/img';
+const rp = responsive(poster);
+const rm = posterMobile ? responsive(posterMobile) : undefined;
 ---
 <section class:list={['hero', `hero--${height}`]} data-hero>
   <div class="media">
     <picture>
-      {posterMobile && <source media="(max-width: 880px)" srcset={posterMobile} />}
-      <img class="poster" src={poster} alt={posterAlt} fetchpriority="high" />
+      {posterMobile && <source media="(max-width: 880px)" srcset={rm?.srcset ?? posterMobile} sizes="100vw" />}
+      <img class="poster" src={poster} srcset={rp.srcset} sizes="100vw" width={rp.width} height={rp.height} alt={posterAlt} fetchpriority="high" />
     </picture>
     {video && (
       <video data-hero-video muted playsinline loop preload="none" aria-hidden="true"
-        data-src={video} data-src-mobile={videoMobile ?? video}></video>
+        data-src={video} data-src-mobile={videoMobile ?? video}
+        data-src-webm={videoWebm} data-src-mobile-webm={videoMobileWebm}></video>
     )}
   </div>
   <div class="wrap content">

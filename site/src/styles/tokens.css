@@ -1,7 +1,15 @@
 /* The Dreamer — design tokens. Source of truth: redesign/02-DESIGN-SYSTEM.md */
-@import '@fontsource-variable/newsreader/opsz.css';
-@import '@fontsource-variable/newsreader/opsz-italic.css';
-@import '@fontsource-variable/archivo/wdth.css';
+/* Self-hosted, trimmed fonts (Phase 5): Newsreader pinned to weight 400 with the opsz axis 16–72; Archivo weight
+   400–600, width 80–100%; both subset to Latin + typographic punctuation. Built from @fontsource-variable with
+   fonttools (varLib.instancer + pyftsubset); see redesign/05 notes in source/CONTENT_SOURCES.md. 222 KB -> 82 KB. */
+@font-face {
+  font-family: 'Newsreader Variable'; font-style: normal; font-display: swap;
+  font-weight: 400; src: url('/fonts/newsreader-sub.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Archivo Variable'; font-style: normal; font-display: swap;
+  font-weight: 400 600; font-stretch: 80% 100%; src: url('/fonts/archivo-sub.woff2') format('woff2');
+}
 
 :root {
   /* Colour — ~80% ink, ~15% stone, ≤5% olive. Footage supplies the rest. */

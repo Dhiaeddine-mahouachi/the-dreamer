@@ -39,7 +39,7 @@ const films = (await allFilms()).map((f) => {
           const r = responsive(card.image);
           return (
             <img data-film-img={i} class:list={{ 'is-active': i === 0 }} src={card.image} srcset={r.srcset} width={r.width} height={r.height}
-              sizes="45vw" alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+              sizes="45vw" alt="" loading="lazy" decoding="async" />
           );
         })())}
       </div>
@@ -48,8 +48,8 @@ const films = (await allFilms()).map((f) => {
   </section>
 
   <section class="wrap cards">
-    {films.map(({ f, card, meta }) => card ? (
-      <FilmCard href={filmHref(f)} title={f.data.title} partner={f.data.partners.join(' × ') || undefined} kind={meta}
+    {films.map(({ f, card, meta }, i) => card ? (
+      <FilmCard eager={i === 0} href={filmHref(f)} title={f.data.title} partner={f.data.partners.join(' × ') || undefined} kind={meta}
         image={card.image} alt={card.alt} sizes="100vw" />
     ) : (
       <a class="card-text" href={filmHref(f)}><span class="h2">{f.data.title}</span><span class="meta">{meta}</span></a>

@@ -32,7 +32,10 @@ const conn = (navigator as Navigator & { connection?: Conn }).connection;
 const slow = !!conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType ?? ''));
 if (hero && !reduce && !slow) {
   const start = () => {
-    hero.src = (narrow ? hero.dataset.srcMobile : hero.dataset.src) ?? '';
+    // VP9 WebM where supported (smaller), H.264 MP4 otherwise.
+    const webm = hero.canPlayType('video/webm; codecs="vp9"') !== '';
+    const d = hero.dataset;
+    hero.src = (narrow ? (webm && d.srcMobileWebm) || d.srcMobile : (webm && d.srcWebm) || d.src) ?? '';
     hero.addEventListener('playing', () => hero.classList.add('is-playing'), { once: true });
     hero.play().catch(() => {});
   };
@@ -49,10 +52,17 @@ if (hero && !reduce && !slow) {
 const vis = new IntersectionObserver((entries) => {
   for (const e of entries) {
     const v = e.target as HTMLVideoElement;
-    if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+    if (e.isIntersecting) {
+      if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true }); }
+      v.play().catch(() => {});
+    } else v.pause();
   }
 }, { threshold: 0.35 });
-if (!reduce) document.querySelectorAll('video[data-autoplay-visible]').forEach((v) => vis.observe(v));
+// Start clips only after the page has loaded, so they never compete with the first paint.
+if (!reduce && !slow) {
+  const watch = () => document.querySelectorAll('video[data-autoplay-visible]').forEach((v) => vis.observe(v));
+  document.readyState === 'complete' ? watch() : window.addEventListener('load', () => setTimeout(watch, 600), { once: true });
+}
 
 // Film card hover previews (desktop pointers only)
 if (!reduce && window.matchMedia('(hover: hover)').matches) {
