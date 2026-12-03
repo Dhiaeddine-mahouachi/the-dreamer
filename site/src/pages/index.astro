@@ -1,44 +1,39 @@
 ---
 /**
- * Homepage — redesign/03-PAGE-BLUEPRINTS.md "Home".
- * Copy rules: facts only from source/CONTENT_SOURCES.md; lines reused from the live site where possible.
- * Film cards link to the film pages (/films/<slug>/); the hero button still opens the film on YouTube.
+ * Homepage — Phase 9 (client brief, December 2026): "very immersive and cinematic … avoid too much text; a visual
+ * experience that leads progressively to films, photography, impact and collaborations."
+ * Order: opening film → field clips → films → photographs → conservation & impact → collaborations → work with me.
+ * Copy rules: facts only from source/CONTENT_SOURCES.md. Each section is one picture-led idea with one short line.
  */
 import Base from '../layouts/Base.astro';
 import HeroFilm from '../components/HeroFilm.astro';
-import SectionIntro from '../components/SectionIntro.astro';
+import ClipRow from '../components/ClipRow.astro';
 import FilmCard from '../components/FilmCard.astro';
-import SplitFrame from '../components/SplitFrame.astro';
-import LogoRow from '../components/LogoRow.astro';
-import { services, partners } from '../data/site';
-import { allStories, storyHref } from '../lib/stories';
+import { partners } from '../data/site';
 import { getEntry } from 'astro:content';
 import { series, photoId, placeLine } from '../data/photography';
 import { speciesById } from '../data/species';
 import { responsive } from '../lib/img';
 
-// "Now" (AUDIT step 11): the newest real event, by hand. Featured story (step 14): the newest field note.
-const now = { when: 'September 2026', text: 'A walk, a workshop and a screening at the CinémaJet festival in Zaghouan.', href: '/stories/zaghouan-a-walk-with-a-camera/' };
-const [featured] = await allStories();
-// Photograph of the week (step 15): change the id by hand; the caption is built from the photo data.
-const weekId = '700708021';
-const week = series.flatMap((s) => s.photos.map((p) => ({ p, s }))).find(({ p }) => photoId(p) === weekId)!;
-const weekSp = week.p.species ? speciesById[week.p.species] : undefined;
-const wr = responsive(week.p.src);
-const total = series.reduce((n, s) => n + s.photos.length, 0);
 const film = async (id: string) => (await getEntry('films', id))!.data;
 const [tn, ww, df, bf] = await Promise.all(['tunisia', 'wildlife-wonders', 'defender', 'blue-future'].map(film));
-
 const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
-const moreFilms = [
-  ['Bizerte', 'bizerte', 'Like you’ve never seen before'],
-  ['El Kef', 'el-kef', 'North-west Tunisia'],
-  ['Torda', 'torda', 'Short film'],
-  ['Djerba', 'djerba', 'Field story'],
+
+// Photo mosaic: four pictures across four series (portrait, widescreen, flight, coast). Change ids by hand.
+const all = series.flatMap((s) => s.photos);
+const total = all.length;
+const pick = (id: string) => all.find((p) => photoId(p) === id)!;
+const mosaic = [
+  { p: pick('469728961'), cls: 'm-a', ratio: 'r-4x5', sizes: '(max-width: 880px) 100vw, 40vw' },
+  { p: pick('573688673-2'), cls: 'm-b', ratio: 'r-scope', sizes: '(max-width: 880px) 100vw, 58vw' },
+  { p: pick('700708021'), cls: 'm-c', ratio: 'r-4x5', sizes: '(max-width: 880px) 50vw, 24vw' },
+  { p: pick('526294068'), cls: 'm-d', ratio: 'r-4x5', sizes: '(max-width: 880px) 50vw, 30vw' },
 ];
+const impact = responsive('/media/films/tunisia/frame-08.jpg');
+const bts = '/media/clips/defender-bts';
 ---
 <Base title="Home" overlayHeader footerCta={false}
-  description="The Dreamer, Rabii Ben Brahim: Tunisian wildlife and documentary filmmaker. Drone, field and wildlife films, photographs and field notes from Tunisia’s coasts, forests and deserts.">
+  description="The Dreamer, Rabii Ben Brahim: Tunisian wildlife and documentary filmmaker. Films, photographs, conservation work and collaborations from Tunisia’s coasts, forests and deserts.">
 
   <!-- 1. Opening -->
   <HeroFilm
@@ -49,35 +44,28 @@ const moreFilms = [
     poster="/media/hero/poster.jpg"
     posterMobile="/media/hero/poster-mobile.jpg"
     posterAlt="Clouds over forested mountains at dawn"
-    kicker="Documentary filmmaker, Tunisia"
+    kicker="The Dreamer — Wild & Free"
     title="The world is still wild."
-    dek="Films, photographs and field stories from Tunisia’s coasts, forests and deserts."
+    dek="Rabii Ben Brahim films and photographs the wild places of Tunisia."
     primary={{ label: 'Watch the film', href: yt('OtJVufo3IrA'), play: true }}
     credit="Footage from The Dreamer’s Tunisia film"
   />
 
-  <!-- 1b. Now -->
-  <aside class="wrap now" aria-label="Latest">
-    <a href={now.href}><span class="kicker">Now</span><span class="meta num">{now.when}</span><span class="t">{now.text}</span><span class="link">Read</span></a>
-  </aside>
-
-  <!-- 2. Statement -->
-  <section class="section wrap statement">
-    <blockquote class="quote">
-      <p class="display line" lang="en">“My mission is to contribute to the preservation of Tunisia’s natural and cultural heritage.”</p>
-      <footer class="caption">Rabii Ben Brahim to <a href="https://www.arabnews.fr/culture/rabii-ben-brahim-the-dreamer-une-mission-de-vie-au-service-de-lenvironnement-194521" target="_blank" rel="noopener">Arab News</a>, January 2022. Translated from French.</footer>
-    </blockquote>
-    <div class="statement-foot">
-      <p class="dek">Rabii grew up watching documentaries with his father and spending time in the forest with his uncle. He has since filmed nature reserves in Tunisia, Lebanon, Morocco and France, and in 2023 he received the prize for best tourism content on YouTube at the Arab Tourism Media Awards in Salalah, Oman.</p>
-      <a class="link" href="/about/">About Rabii</a>
-    </div>
+  <!-- 2. In the field: three clips, no words but captions -->
+  <section class="section wrap">
+    <ClipRow clips={[
+      { src: '/media/clips/tunisia-road', alt: 'Tunisia from the air and the road: coastline, a shipwreck, wind turbines, a Roman temple, desert and green hills', caption: 'Across Tunisia, by road and drone.' },
+      { src: '/media/clips/field-life', alt: 'Close-ups of a praying mantis, a red dragonfly and a ladybird in grass', caption: 'Small lives, close up.' },
+      { src: '/media/clips/sea-journey', alt: 'A small red boat crossing dark blue water, seen from directly above', caption: 'A boat crossing open water.' },
+    ]} />
   </section>
 
-  <!-- 3. Selected films -->
+  <!-- 3. Films -->
   <section class="section--tight wrap">
-    <SectionIntro kicker="Films" title="Stories in motion"
-      dek="Documentaries, field films and commissions, shot in Tunisia’s wild places."
-      link={{ label: 'All films', href: '/films/' }} />
+    <header class="sec-head">
+      <h2 class="display">Films</h2>
+      <a class="link" href="/films/">All films</a>
+    </header>
     <div class="films">
       <div class="f-feature">
         <!-- TODO(client): confirm this film's year. Title verified from YouTube (OtJVufo3IrA). -->
@@ -90,144 +78,117 @@ const moreFilms = [
           image="/media/films/wildlife-wonders-otter.jpg" alt="An otter looks out from dark water among reeds" />
       </div>
       <div class="f-b">
-        <FilmCard href="/films/defender/" title="Defender" partner={df.partners.join(', ')} kind={['Brand film', df.runtime].filter(Boolean).join(', ')} year={df.year}
-          image="/media/films/defender/still-15-2.jpg" alt="A Land Rover Defender splashes through a stream in a palm grove"
-          preview="/media/films/defender-preview-960.mp4" />
-      </div>
-      <div class="f-c">
         <FilmCard href="/films/blue-future/" title="Blue Future" partner="WWF" kind={['Documentary', bf.runtime].filter(Boolean).join(', ')} year={bf.year}
           image="/media/films/blue-future-yt.jpg" alt="Blue Future poster: a profile silhouette filled with sea" />
       </div>
-      <div class="f-index">
-        <p class="kicker">More films</p>
-        <ul class="index">
-          {moreFilms.map(([t, slug, note]) => (
-            <li><a href={`/films/${slug}/`}><span class="h3">{t}</span><span class="meta">{note}</span></a></li>
-          ))}
-        </ul>
-      </div>
     </div>
   </section>
 
-  <!-- 4. Featured field note (keeps the road footage: the note is about the journeys it shows) -->
-  {featured && (
-  <section class="section surface-1 field">
-    <div class="wrap">
-      <SplitFrame trim video="/assets/story/desert-road.mp4" poster="/assets/story/desert-road.jpg"
-        alt="A four-by-four crossing orange sand dunes, seen from above" caption="Desert crossing. Drone footage: The Dreamer.">
-        <p class="meta">Field note, {featured.data.dateline}</p>
-        <h2 class="h1"><a href={storyHref(featured)}>{featured.data.title}</a></h2>
-        <p class="dek">{featured.data.dek}</p>
-        <a class="link" href={storyHref(featured)}>Read the field note</a>
-      </SplitFrame>
-    </div>
-  </section>
-  )}
-
-  <!-- 5. Photograph of the week -->
-  <section class="section wrap week">
-    <button class="item week-img" data-lightbox={week.p.src} data-caption={week.p.caption} data-latin={weekSp?.latin} data-place={placeLine(week.p) || undefined}
-      data-credit="Photograph by Rabii Ben Brahim" aria-label={`View larger: ${week.p.alt}`}>
-      <span class="frame r-4x5" data-reveal-image>
-        <img src={week.p.src} srcset={wr.srcset} width={wr.width} height={wr.height} sizes="(max-width: 880px) 100vw, 42vw" alt={week.p.alt} loading="lazy" decoding="async" />
-      </span>
-    </button>
-    <div class="week-text" data-reveal>
-      <p class="kicker">Photograph of the week</p>
-      <p class="cap">
-        <span class="h1">{week.p.caption}</span>
-        {weekSp?.latin && <span class="cap-latin">{weekSp.latin}</span>}
-        <span class="cap-meta">From the series “{week.s.title}”. {placeLine(week.p)}</span>
-      </p>
-      <!-- TODO(client): one sentence about this photograph, and its place and year, from the photo sheet. -->
-      <a class="link" href={`/photography/#p-${weekId}`}>All {total} photographs</a>
-    </div>
-  </section>
-
-  <!-- 6. Impact -->
-  <section class="section--tight wrap impact">
-    <figure class="impact-media">
-      <div class="frame r-16x9" data-reveal-image>
-        <img src="/media/impact/fieldwork-poster.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720" />
-        <video class="over" muted playsinline loop preload="none" data-autoplay-visible
-          data-src="/media/impact/fieldwork-1280.mp4" aria-label="Montage of people working in the field: binoculars, plant surveys, a conversation on the grass"></video>
-      </div>
-      <!-- TODO(client): photos/footage of the community screenings and CinémaJet sessions would fit this section better. -->
-      <figcaption class="caption">Fieldwork scenes from The Dreamer’s Tunisia film.</figcaption>
-    </figure>
-    <div class="impact-text" data-reveal>
-      <h2 class="h1">Screenings, walks and workshops.</h2>
-      <p class="prose">Wildlife Wonders has been screened for the public in a community garden and at the CinémaJet festival in Zaghouan, where Rabii also led a photography workshop in 2026.</p>
-      <a class="link" href="/impact/">Impact</a>
-    </div>
-  </section>
-
-  <!-- 7. Worked with -->
-  <section class="section--tight wrap">
-    <LogoRow label="Films and talks with" names={partners} />
-  </section>
-
-  <!-- 8. Work with us -->
-  <section class="section wrap work">
-    <div class="work-head" data-reveal>
-      <h2 class="display">Have a story that needs telling?</h2>
-      <a class="btn btn--solid" href="/contact/">Start a conversation</a>
-    </div>
-    <ul class="services">
-      {services.map(([t, d]) => (
-        <li><h3>{t}</h3><p class="caption">{d}</p></li>
-      ))}
+  <!-- 4. Photography -->
+  <section class="section wrap">
+    <header class="sec-head">
+      <h2 class="display">Photography</h2>
+      <a class="link" href="/photography/">All {total} photographs</a>
+    </header>
+    <ul class="mosaic">
+      {mosaic.map(({ p, cls, ratio, sizes }) => {
+        const r = responsive(p.src);
+        const sp = p.species ? speciesById[p.species] : undefined;
+        return (
+          <li class={cls}>
+            <button class="item" data-lightbox={p.src} data-lb-id={`p-${photoId(p)}`} data-caption={p.caption} data-latin={sp?.latin}
+              data-place={placeLine(p) || undefined} data-credit="Photograph by Rabii Ben Brahim" aria-label={`View larger: ${p.alt}`}>
+              <span class:list={['frame', ratio]} data-reveal-image>
+                <img src={p.src} srcset={r.srcset} width={r.width} height={r.height} sizes={sizes} alt={p.alt} loading="lazy" decoding="async" />
+              </span>
+            </button>
+            <p class="caption">{p.caption}{sp?.latin && <> <i>{sp.latin}</i></>}</p>
+          </li>
+        );
+      })}
     </ul>
+  </section>
+
+  <!-- 5. Conservation & Impact: one full-bleed picture, one line -->
+  <section class="impact">
+    <img src="/media/films/tunisia/frame-08.jpg" srcset={impact.srcset} width={impact.width} height={impact.height} sizes="100vw"
+      alt="A rocky shoreline over clear turquoise water, seen from directly above" loading="lazy" decoding="async" />
+    <div class="wrap impact-text" data-reveal>
+      <h2 class="display">Conservation & Impact</h2>
+      <p class="dek">A documentary with WWF. Screenings, walks and workshops in Tunisia.</p>
+      <a class="btn" href="/impact/">See the work</a>
+      <p class="meta impact-credit">Dar el Janna. Film frame from the Tunisia film.</p>
+    </div>
+  </section>
+
+  <!-- 6. Collaborations -->
+  <section class="section wrap collab">
+    <figure class="collab-clip">
+      <div class="frame r-9x16" data-reveal-image>
+        <img src={`${bts}.jpg`} alt="" width="540" height="864" loading="lazy" decoding="async" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={`${bts}.mp4`}
+          aria-label="Behind the scenes of the Defender shoot: a tent in the forest, kit being packed, the Defender crossing dunes and a beach"></video>
+      </div>
+      <figcaption class="caption">Behind the scenes of Defender, for Land Rover with YKONE.</figcaption>
+    </figure>
+    <div class="collab-text" data-reveal>
+      <h2 class="display">Made with others.</h2>
+      <ul class="names">{partners.map((n) => <li>{n}</li>)}</ul>
+      <a class="link" href="/collaborations/">Projects & collaborations</a>
+    </div>
+  </section>
+
+  <!-- 7. Work with me -->
+  <section class="section wrap work" data-reveal>
+    <h2 class="display">Have a story that needs telling?</h2>
+    <p class="dek">Documentaries, campaigns, partnerships and talks.</p>
+    <a class="btn btn--solid" href="/contact/">Work with me</a>
   </section>
 </Base>
 
 <style>
-  .statement { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 36px; }
-  .quote { grid-column: 2 / span 10; margin: 0; display: grid; gap: 20px; }
-  .quote .caption a { text-decoration: underline; text-underline-offset: 3px; }
-  .statement .line { max-width: 22ch; text-indent: -0.4em; }
-  .statement-foot { grid-column: 7 / span 5; display: grid; gap: 24px; justify-items: start; margin-top: 24px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: clamp(32px, 4vw, 56px); border-top: 1px solid var(--ink-2); padding-top: 24px; }
 
   .films { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) var(--gutter); }
   .f-feature { grid-column: 1 / -1; }
   .f-a { grid-column: 1 / span 4; }
-  .f-b { grid-column: 5 / -1; }
-  .f-a, .f-b { align-self: end; }
-  .f-c { grid-column: 1 / span 7; }
-  .f-index { grid-column: 9 / -1; align-self: start; }
-  .index { list-style: none; margin: 16px 0 0; padding: 0; }
-  .index a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1px solid var(--ink-2); transition: color var(--t-fast); }
-  .index a:hover { color: var(--olive); }
+  .f-b { grid-column: 6 / -1; align-self: end; }
 
-  .now { margin-top: 0; }
-  .now a { display: grid; grid-template-columns: auto auto 1fr auto; gap: 8px 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--ink-2); }
-  .now .t { font-family: var(--serif); font-size: 1.1875rem; }
-  .now a:hover .t { color: var(--olive); }
-  .field { margin-top: var(--section); }
-  .field h2 a:hover { color: var(--olive); }
-  .week { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; align-items: end; }
-  .week-img { grid-column: 2 / span 5; display: block; padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; }
-  .week-img .frame { display: block; }
-  .week-text { grid-column: 8 / span 4; display: grid; gap: 24px; justify-items: start; }
-  .week-text .cap { gap: 8px; }
+  .mosaic { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) var(--gutter); align-items: start; }
+  .mosaic li { display: grid; gap: 10px; }
+  .m-a { grid-column: 1 / span 5; grid-row: 1 / span 2; }
+  .m-b { grid-column: 6 / -1; }
+  .m-c { grid-column: 6 / span 3; }
+  .m-d { grid-column: 9 / -1; }
+  .item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .item .frame { display: block; }
+  .item img { transition: transform 1.2s var(--ease); }
+  .item:hover img { transform: scale(1.02); }
 
-  .impact { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 48px; align-items: center; }
-  .impact-media .over { position: absolute; inset: 0; }
-  .impact-media { grid-column: 1 / span 7; margin: 0; display: grid; gap: 14px; }
-  .impact-text { grid-column: 9 / -1; display: grid; gap: 24px; justify-items: start; }
+  .impact { position: relative; min-height: 88svh; display: flex; align-items: flex-end; overflow: hidden; background: var(--ink-0); }
+  .impact > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .impact::after { content: ''; position: absolute; inset: 0; background: var(--scrim); pointer-events: none; }
+  .impact-text { position: relative; z-index: 1; display: grid; gap: 20px; justify-items: start; padding-bottom: clamp(48px, 8vh, 104px); width: 100%; }
+  .impact-text .display { max-width: 11ch; }
+  .impact-text .dek { max-width: 40ch; }
+  .impact-credit { margin-top: 12px; }
 
-  .work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 64px; }
-  .work-head { grid-column: 1 / span 7; display: grid; gap: 32px; justify-items: start; }
-  .work-head .display { max-width: 13ch; }
-  .services { grid-column: 9 / -1; align-self: end; list-style: none; margin: 0; padding: 0; }
-  .services li { padding: 22px 0; border-top: 1px solid var(--ink-2); display: grid; gap: 8px; }
+  .collab { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: center; }
+  .collab-clip { grid-column: 2 / span 4; margin: 0; display: grid; gap: 10px; }
+  .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .collab-text { grid-column: 7 / -1; display: grid; gap: 28px; justify-items: start; }
+  .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 32px; }
+  .names li { font-family: var(--serif); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem); color: var(--stone-dim); }
+
+  .work { display: grid; gap: 24px; justify-items: start; border-top: 1px solid var(--ink-2); }
+  .work .display { max-width: 13ch; }
 
   @media (max-width: 880px) {
-    .quote, .statement-foot { grid-column: 1 / -1; }
-    .statement .line { text-indent: 0; }
-    .f-a, .f-b, .f-c, .f-index, .impact-media, .impact-text, .work-head, .services, .week-img, .week-text { grid-column: 1 / -1; }
-    .now a { grid-template-columns: auto 1fr; }
-    .now .t { grid-column: 1 / -1; }
+    .f-a, .f-b, .collab-clip, .collab-text { grid-column: 1 / -1; }
     .f-a { max-width: 75%; }
+    .m-a, .m-b { grid-column: 1 / -1; grid-row: auto; }
+    .m-c { grid-column: 1 / span 6; } .m-d { grid-column: 7 / -1; }
+    .collab-clip { max-width: 64%; }
+    .impact { min-height: 80svh; }
   }
 </style>

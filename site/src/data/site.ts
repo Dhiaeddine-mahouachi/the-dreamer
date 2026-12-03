@@ -51,6 +51,40 @@ export const press = [
     href: 'https://www.discovertunisia.com/en/success-stories/rabii-ben-brahim' },
 ];
 
+/**
+ * Projects and collaborations (client structure, December 2026): organisations, institutions and brands.
+ * Each line traces to source/CONTENT_SOURCES.md. Media are the client's own files; posters are labelled as posters.
+ */
+export interface Collab {
+  partner: string; kind: 'Organisation' | 'Brand' | 'Festival' | 'Science' | 'Community' | 'Film';
+  project: string; what: string; when?: string; href: string; external?: boolean;
+  media?: { src: string; alt: string; caption: string; video?: string; ratio: '16x9' | '9x16' | '4x5' | '2x3' };
+}
+export const collaborations: Collab[] = [
+  { partner: 'WWF Mediterranean Marine Initiative, with the COGITO project', kind: 'Organisation', project: 'Blue Future', when: '2021',
+    what: 'A collective documentary about sustainable work tied to the Mediterranean. Rabii is one of its four filmmakers.',
+    href: '/films/blue-future/',
+    media: { src: '/media/films/blue-future-yt.jpg', alt: 'Blue Future poster, a profile silhouette filled with sea', caption: 'Blue Future poster.', ratio: '16x9' } },
+  { partner: 'Land Rover, with YKONE Tunis', kind: 'Brand', project: 'Defender',
+    what: 'A road trip across Tunisia for the launch of the Land Rover Defender, from coastal dunes to desert roads and palm oases.',
+    href: '/films/defender/',
+    media: { src: '/media/clips/defender-bts.jpg', video: '/media/clips/defender-bts.mp4', alt: 'Behind the scenes of the Defender shoot: a tent in the forest, kit being packed, the Defender crossing dunes and a beach', caption: 'Behind the scenes of the campaign. Footage: The Dreamer.', ratio: '9x16' } },
+  { partner: 'Zakher Bouragaoui, wildlife ecologist, and the Tunisian Wonders initiative', kind: 'Science', project: 'Wildlife Wonders', when: '2025',
+    what: 'A documentary about Tunisia’s wildlife and the people working to protect it.',
+    href: '/films/wildlife-wonders/',
+    media: { src: '/media/films/wildlife-wonders-otter.jpg', alt: 'An otter looks out from dark water among reeds', caption: 'Wildlife Wonders, from the film’s key art.', ratio: '4x5' } },
+  { partner: 'CinémaJet festival', kind: 'Festival', project: 'Ciné-Balade, workshop and screening', when: 'September 2026',
+    what: 'At the festival’s second edition in Zaghouan: a nature walk with an introduction to image-making, a photography workshop, and a screening of Wildlife Wonders.',
+    href: '/stories/zaghouan-a-walk-with-a-camera/',
+    media: { src: '/assets/projects/cinemajet.jpg', alt: 'CinémaJet festival poster: the festival name in Arabic and Latin letters over a dark blue background, with dates for Zaghouan and Jendouba', caption: 'The festival’s poster.', ratio: '16x9' } },
+  { partner: 'Jninet El Hafsia community garden', kind: 'Community', project: 'Wildlife Wonders, community screening',
+    what: 'A public screening of Wildlife Wonders in a community garden.', href: 'https://jninetelhafsia.bluefish.me/', external: true },
+  { partner: 'Samy Chaffaï', kind: 'Film', project: 'Where Is Diana?', when: '2024',
+    what: 'Rabii plays the lead in this short film, winner of Best Short at the Marbella International Film Festival.',
+    href: 'https://www.marbellafilmfestival.com/film/where-is-diana/', external: true,
+    media: { src: '/assets/projects/where-is-diana.jpg', alt: 'Where Is Diana? film poster: three people crossing a stream between hills, under the title', caption: 'The film’s poster.', ratio: '2x3' } },
+];
+
 /** Dated timeline for About (AUDIT step 6). Each entry has a source in source/CONTENT_SOURCES.md. */
 export const timeline: { when: string; what: string; href?: string }[] = [
   { when: '2014', what: 'His career begins; he founds The Dreamer, producing documentaries and awareness films.', href: 'https://managers.tn/2024/02/24/rabii-ben-brahim-the-dreamer-au-pays-des-merveilles/' },

@@ -5,19 +5,23 @@
  */
 import Base from '../layouts/Base.astro';
 import Diptych from '../components/Diptych.astro';
+import HeroFilm from '../components/HeroFilm.astro';
+import ClipRow from '../components/ClipRow.astro';
+import { allStories, storyHref } from '../lib/stories';
+const stories = await allStories();
 import { responsive } from '../lib/img';
 
 const cinemajetSrc = 'https://www.facebook.com/cinematdour/posts/-cin%C3%A9-balade-avec-the-dreamer-cin%C3%A9majet-2%E1%B5%89-%C3%A9ditionce-jeudi-on-troque-la-salle-ob/122273262584089082/';
 const ww = responsive('/media/films/wildlife-wonders-otter.jpg');
 const bf = responsive('/media/films/blue-future-yt.jpg');
 ---
-<Base title="Impact" image="/media/og/impact.jpg" current="/impact/" overlayHeader footerCta={false}
+<Base title="Conservation & Impact" image="/media/og/impact.jpg" current="/impact/" overlayHeader footerCta={false}
   description="Screenings, photography walks, workshops and conservation films with WWF: how The Dreamer’s work goes back to the Tunisian places and people it comes from.">
 
-  <section class="wrap head">
-    <h1 class="display">Every place has a story worth protecting.</h1>
-    <p class="dek">The films go back to the places they come from: screenings for the public, walks with a camera, and documentaries made with conservation partners.</p>
-  </section>
+  <HeroFilm height="tall" poster="/media/films/tunisia/frame-02.jpg" posterAlt="Granite rocks on a green headland above the sea"
+    kicker="Conservation & Impact" title="Every place has a story worth protecting."
+    dek="Films that go back to the places they come from: screenings, walks with a camera, and documentaries with conservation partners."
+    credit="Cap Negro. Film frame from Tunisia: Like you’ve never seen before." />
 
   <section class="section--tight wrap item">
     <div class="media">
@@ -68,6 +72,21 @@ const bf = responsive('/media/films/blue-future-yt.jpg');
     </div>
   </section>
 
+  <section class="section--tight wrap">
+    <ClipRow clips={[
+      { src: '/media/clips/field-life', alt: 'Close-ups of a praying mantis, a red dragonfly and a ladybird in grass', caption: 'Small lives, close up.' },
+      { src: '/media/clips/this-is-tunisia', alt: 'Flamingos in flight over a lagoon, a walker in the desert, a Roman temple, a minaret and a hiker on a cliff', caption: 'Flamingos, desert, temples and cliffs.' },
+      { src: '/media/clips/sea-journey', alt: 'A small red boat crossing dark blue water, seen from directly above', caption: 'A boat crossing open water.' },
+    ]} note="Field footage by The Dreamer. Places are not named until Rabii confirms them." />
+  </section>
+
+  {stories.length > 0 && (
+    <section class="section--tight wrap notes" aria-labelledby="notes-t">
+      <h2 class="h2" id="notes-t">Field notes</h2>
+      <ul>{stories.map((st) => <li><a href={storyHref(st)}><span class="meta">{st.data.dateline}</span><span class="h3">{st.data.title}</span></a></li>)}</ul>
+    </section>
+  )}
+
   <!-- Dated record (AUDIT step 69): real entries only. TODO(client): add every screening, walk and workshop with its date. -->
   <section class="section--tight wrap record" aria-labelledby="rec-t">
     <h2 class="h2" id="rec-t">The record</h2>
@@ -83,7 +102,7 @@ const bf = responsive('/media/films/blue-future-yt.jpg');
 
   <section class="section wrap close" data-reveal>
     <h2 class="h1">Planning a screening, a walk or a workshop?</h2>
-    <a class="btn" href="/contact/">Start a conversation</a>
+    <a class="btn" href="/contact/">Work with me</a>
   </section>
 </Base>
 
@@ -106,6 +125,12 @@ const bf = responsive('/media/films/blue-future-yt.jpg');
   .frame { display: block; }
   .frame img { transition: transform 1.2s var(--ease); }
   .frame:hover img { transform: scale(1.02); }
+  .notes { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 24px; border-top: 1px solid var(--ink-2); }
+  .notes h2 { grid-column: 1 / span 3; }
+  .notes ul { grid-column: 4 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+  .notes a { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--stone-faint); }
+  .notes a:hover .h3 { color: var(--olive); }
+  @media (max-width: 880px) { .notes h2, .notes ul { grid-column: 1 / -1; } .notes ul { grid-template-columns: 1fr; } }
   .record { display: grid; gap: 24px; border-top: 1px solid var(--ink-2); overflow-x: auto; }
   .tbl { width: 100%; border-collapse: collapse; min-width: 640px; }
   .tbl th, .tbl td { text-align: left; padding: 14px 20px 14px 0; border-bottom: 1px solid var(--ink-2); font-weight: 400; font-size: var(--fs-caption); vertical-align: baseline; }

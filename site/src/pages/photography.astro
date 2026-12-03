@@ -31,11 +31,11 @@ const imageLd = all.map((ph) => {
 });
 ---
 <Base title="Photography" image="/media/og/photography.jpg" current="/photography/" overlayHeader footerCta={false} jsonLd={imageLd}
-  description="44 wildlife and documentary photographs by Rabii Ben Brahim, The Dreamer: lions and elephants, owls and spiders, waterbirds, Tunisia’s coast from the air, and the people of the sea.">
+  description="56 wildlife and documentary photographs by Rabii Ben Brahim, The Dreamer: lions and elephants, owls and spiders, waterbirds, Tunisia’s coast from the air, and the people of the sea.">
 
   <section class="wrap head">
     <h1 class="display">The smallest lives, up close.</h1>
-    <p class="dek">Five series from years in the field: big animals and small ones, birds over water, the coast from the air, and the people who live by it.</p>
+    <p class="dek">Six series from years in the field: big animals and small ones, birds over water, the coast from the air, and the people who live by it.</p>
     <nav class="toc" aria-label="Series">
       {series.map((s) => (<a href={`#${s.id}`}><span>{s.title}</span><span class="meta num">{s.photos.length}</span></a>))}
     </nav>
@@ -63,13 +63,13 @@ const imageLd = all.map((ph) => {
           const sp = ph.species ? speciesById[ph.species] : undefined;
           const where = placeLine(ph);
           const big = (s.layout === 'lead' || s.layout === 'lead-right' || s.layout === 'wide') && i === 0 || s.layout === 'pair' && i < 2;
-          const sizes = s.layout === 'wide' && i === 0 ? '100vw' : big ? '(max-width: 640px) 100vw, 50vw' : s.layout === 'strip' || s.layout === 'wide' ? '(max-width: 640px) 50vw, 20vw' : '(max-width: 640px) 50vw, 25vw';
+          const sizes = s.layout === 'scope' ? '(max-width: 880px) 100vw, 50vw' : s.layout === 'wide' && i === 0 ? '100vw' : big ? '(max-width: 640px) 100vw, 50vw' : s.layout === 'strip' || s.layout === 'wide' ? '(max-width: 640px) 50vw, 20vw' : '(max-width: 640px) 50vw, 25vw';
           return (
             <li class:list={{ big }} id={`p-${id}`} data-species={ph.species ?? ''}>
               <button class="item" data-lightbox={ph.src} data-lb-id={`p-${id}`} data-caption={ph.caption}
                 data-latin={sp?.latin} data-place={where || undefined} data-story={ph.story} data-credit="Photograph by Rabii Ben Brahim"
                 aria-label={`View larger: ${ph.alt}`}>
-                <span class:list={['frame', s.layout === 'wide' && i === 0 ? 'r-wide' : 'r-4x5']} data-reveal-image>
+                <span class:list={['frame', s.layout === 'scope' ? 'r-scope' : s.layout === 'wide' && i === 0 ? 'r-wide' : 'r-4x5']} data-reveal-image>
                   <img src={ph.src} srcset={r.srcset} width={r.width} height={r.height} alt={ph.alt}
                     loading="lazy" decoding="async" sizes={sizes} />
                 </span>
@@ -136,6 +136,7 @@ const imageLd = all.map((ph) => {
   /* Coast (1 + 5) and people (10) fill whole rows of five. */
   .series--strip .grid, .series--wide .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .r-wide { aspect-ratio: 21 / 9; }
+  .series--scope .grid { grid-template-columns: 1fr 1fr; }
   li { display: grid; gap: 10px; scroll-margin-top: 96px; }
   li[hidden], .series[hidden] { display: none; }
   .item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
@@ -147,6 +148,7 @@ const imageLd = all.map((ph) => {
     .series-head .h1, .series-head .dek { grid-column: 1 / -1; }
     .series-head .meta { grid-column: 1 / -1; justify-self: start; }
     .grid, .series--strip .grid, .series--wide .grid { grid-template-columns: 1fr 1fr; }
+    .series--scope .grid { grid-template-columns: 1fr; }
     .series--lead .big, .series--lead-right .big, .series--pair .big, .series--wide .big { grid-column: 1 / -1; grid-row: auto; }
     .r-wide { aspect-ratio: 4 / 3; }
   }

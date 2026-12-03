@@ -2,7 +2,8 @@
 /** Contact form. TODO(client): receiving address + handler (Formspree / Cloudflare Worker) + privacy notice. */
 interface Props { action?: string }
 const { action = '#' } = Astro.props;
-const types = ['Documentary production', 'Wildlife cinematography', 'Brand film', 'Photography', 'Talk or screening', 'Something else'];
+// The client's own list (December 2026): documentaries, campaigns, partnerships, talks, and prints later.
+const types: [string, string][] = [['documentary', 'Documentary'], ['campaign', 'Campaign or brand film'], ['partnership', 'Partnership'], ['talk', 'Talk or conference'], ['filming', 'Wildlife or aerial filming'], ['prints', 'Photography or prints'], ['other', 'Something else']];
 ---
 <form class="form" method="post" action={action} data-inquiry data-connected={action !== '#' ? 'true' : 'false'}>
   <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required /></div>
@@ -11,12 +12,19 @@ const types = ['Documentary production', 'Wildlife cinematography', 'Brand film'
   <div class="field"><label for="f-when">Timeline</label><input id="f-when" name="timeline" placeholder="e.g. Shooting in spring 2027" /></div>
   <fieldset class="field wide">
     <legend>Project type</legend>
-    <div class="chips">{types.map((t) => <label class="chip"><input type="radio" name="type" value={t} /><span>{t}</span></label>)}</div>
+    <div class="chips">{types.map(([k, t]) => <label class="chip"><input type="radio" name="type" value={t} data-key={k} /><span>{t}</span></label>)}</div>
   </fieldset>
-  <div class="field wide"><label for="f-msg">Tell us about the story</label><textarea id="f-msg" name="message" rows="5" required></textarea></div>
+  <div class="field wide"><label for="f-msg">Tell me about the story</label><textarea id="f-msg" name="message" rows="5" required></textarea></div>
   <div class="wide submit"><button class="btn btn--solid" type="submit">Send inquiry</button><p class="caption" data-inquiry-status role="status">{action === '#' ? 'The form is not connected yet. Until it is, please write on Instagram.' : ''}</p></div>
 </form>
 <script>
+  // Links like /contact/?type=prints&photo=<file> preselect the project type and start the message.
+  const q = new URLSearchParams(location.search);
+  const k = q.get('type');
+  if (k) document.querySelector<HTMLInputElement>(`form[data-inquiry] input[data-key="${CSS.escape(k)}"]`)?.click();
+  const ph = q.get('photo');
+  const msg = document.querySelector<HTMLTextAreaElement>('#f-msg');
+  if (ph && msg && !msg.value && /^[\w-]+$/.test(ph)) msg.value = `About a print of photograph ${ph}: `;
   // Until a handler exists (TODO(client)), never pretend a message was sent.
   document.querySelectorAll<HTMLFormElement>('form[data-inquiry][data-connected="false"]').forEach((f) => {
     f.addEventListener('submit', (e) => {

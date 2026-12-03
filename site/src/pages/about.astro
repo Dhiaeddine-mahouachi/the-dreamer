@@ -11,6 +11,7 @@ import PhotoStrip from '../components/PhotoStrip.astro';
 import { talks, press, awards, timeline } from '../data/site';
 import { responsive } from '../lib/img';
 const still = responsive('/assets/documentaries-poster.jpg');
+const sil = responsive('/assets/photography/526285315.jpg');
 ---
 <Base title="About" image="/media/og/about.jpg" type="profile" current="/about/" overlayHeader
   description="Rabii Ben Brahim, The Dreamer: a Tunisian filmmaker and photographer drawing attention to his country’s natural and cultural heritage.">
@@ -77,42 +78,44 @@ const still = responsive('/assets/documentaries-poster.jpg');
     ]} />
   </section>
 
-  <section class="section wrap talks" id="talks">
-    <div class="talks-head" data-reveal>
-      <h2 class="h1">On stage, on air, on screen.</h2>
-      <div class="awards">
-        <p class="kicker">Recognition</p>
-        {awards.map((a) => (
-          <a href={a.href} target="_blank" rel="noopener"><span class="h3">{a.title}</span><span class="meta">{a.where}, {a.when}</span></a>
-        ))}
+  <section class="section wrap mission" id="mission">
+    <figure class="mission-photo">
+      <div class="frame r-4x5" data-reveal-image>
+        <img src="/assets/photography/526285315.jpg" srcset={sil.srcset} width={sil.width} height={sil.height} sizes="(max-width: 880px) 100vw, 40vw"
+          alt="Silhouette of a photographer with a long lens, looking out over a hazy sea towards a mountain island" loading="lazy" decoding="async" />
       </div>
+      <!-- TODO(client): place and year of this photograph, and who took it. -->
+      <figcaption class="caption">A long lens over the sea. The Dreamer.</figcaption>
+    </figure>
+    <div class="mission-text" data-reveal>
+      <h2 class="h2">The mission</h2>
+      <blockquote>
+        <p class="h1">“My mission is to contribute to the preservation of Tunisia’s natural and cultural heritage.”</p>
+        <footer class="caption">Rabii Ben Brahim to <a href="https://www.arabnews.fr/culture/rabii-ben-brahim-the-dreamer-une-mission-de-vie-au-service-de-lenvironnement-194521" target="_blank" rel="noopener">Arab News</a>, January 2022. Translated from French.</footer>
+      </blockquote>
+      <p class="prose">The Dreamer produces documentaries and awareness films, and shares them where people already are: on social media, at festivals and in community screenings.</p>
+      <p class="links"><a class="link" href="/impact/">Conservation & Impact</a> <a class="link" href="/films/">Films</a></p>
     </div>
-    <ul class="talk-list">
-      {talks.map((t) => (
-        <li>
-          <a href={t.href} target="_blank" rel="noopener">
-            <span class="meta kind">{t.kind}</span>
-            <span class="h3">{t.title}</span>
-            <span class="meta">{[t.where, t.when].filter(Boolean).join(', ')}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <figure class="mission-clip">
+      <div class="frame r-9x16" data-reveal-image>
+        <img src="/media/clips/this-is-tunisia.jpg" alt="" width="540" height="864" loading="lazy" decoding="async" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/this-is-tunisia.mp4"
+          aria-label="Flamingos in flight over a lagoon, a walker in the desert, a Roman temple, a minaret and a hiker on a cliff"></video>
+      </div>
+      <figcaption class="caption">Nature and heritage, in one film. The Dreamer.</figcaption>
+    </figure>
   </section>
 
-  <section class="section--tight wrap press">
-    <h2 class="h2" data-reveal>Written about</h2>
-    <ul class="press-list">
-      {press.map((p) => (
-        <li>
-          <a href={p.href} target="_blank" rel="noopener">
-            <span class="meta">{[p.outlet, p.when].filter(Boolean).join(', ')}. {p.lang}.</span>
-            <span class="h3" lang={p.lang === 'In French' ? 'fr' : undefined}>{p.title}</span>
-          </a>
-        </li>
+  <section class="section--tight wrap recog">
+    <div class="recog-head" data-reveal>
+      <h2 class="h2">Recognition</h2>
+    </div>
+    <ul class="recog-list">
+      {awards.map((a) => (
+        <li><a href={a.href} target="_blank" rel="noopener"><span class="h3">{a.title}</span><span class="meta">{a.where}, {a.when}</span></a></li>
       ))}
+      <li><a href="/speaking/"><span class="h3">Talks, interviews and press</span><span class="meta">{talks.length} appearances, {press.length} articles</span></a></li>
     </ul>
-    <!-- TODO(client): press kit (bio, approved portraits, logo) for download. -->
   </section>
 
   <section class="section">
@@ -144,32 +147,29 @@ const still = responsive('/assets/documentaries-poster.jpg');
   .chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px) var(--gutter); }
   .chapter { display: grid; gap: 20px; align-content: start; justify-items: start; padding-top: 24px; border-top: 1px solid var(--ink-2); }
   .chapter .h1 { font-size: var(--fs-h2); }
-  .talks { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; }
-  .talks-head { grid-column: 1 / span 4; display: grid; gap: 16px; align-content: start; }
-  .talk-list { grid-column: 6 / -1; list-style: none; margin: 0; padding: 0; }
-  .talk-list a { display: grid; grid-template-columns: 9rem 1fr; column-gap: 24px; row-gap: 4px; padding: 20px 0; border-top: 1px solid var(--ink-2); transition: color var(--t-fast); }
-  .talk-list .kind { grid-row: 1 / span 2; padding-top: 0.2em; }
-  .talk-list a:hover .h3 { color: var(--olive); }
-  .talk-list .h3::after { content: ' ↗'; font-size: 0.7em; color: var(--stone-dim); }
-  .press-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
-  .press-list a { display: grid; gap: 10px; align-content: start; height: 100%; padding: 24px 0 32px; border-top: 1px solid var(--ink-2); }
-  .press-list .h3 { max-width: 34ch; transition: color var(--t-fast); }
-  .press-list a:hover .h3 { color: var(--olive); }
   .said blockquote { margin: 0 auto; max-width: 980px; display: grid; gap: 20px; }
   .said .display { max-width: 20ch; }
   .said .tr { color: var(--stone-dim); }
-  .said .caption a, .awards a { text-decoration: none; }
-  .said .caption a { text-decoration: underline; text-underline-offset: 3px; }
-  .awards { display: grid; gap: 10px; margin-top: 32px; }
-  .awards a { display: grid; gap: 6px; padding-top: 16px; border-top: 1px solid var(--ink-2); }
-  .awards a:hover .h3 { color: var(--olive); }
+    .said .caption a { text-decoration: underline; text-underline-offset: 3px; }
+  .mission { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: center; border-top: 1px solid var(--ink-2); }
+  .mission-photo { grid-column: 1 / span 5; margin: 0; display: grid; gap: 10px; }
+  .mission-text { grid-column: 6 / span 4; display: grid; gap: 24px; justify-items: start; padding-inline: clamp(0px, 1.5vw, 24px); }
+  .mission-text blockquote { margin: 0; display: grid; gap: 14px; }
+  .mission-text .caption a { text-decoration: underline; text-underline-offset: 3px; }
+  .mission-clip { grid-column: 10 / -1; margin: 0; display: grid; gap: 10px; align-self: end; }
+  .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+  .recog { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 24px; border-top: 1px solid var(--ink-2); }
+  .recog-head { grid-column: 1 / span 3; }
+  .recog-list { grid-column: 4 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); }
+  .recog-list a { display: grid; gap: 6px; padding: 18px 0 22px; border-top: 1px solid var(--ink-2); }
+  .recog-list a:hover .h3 { color: var(--olive); }
   .block-label { margin-bottom: 28px; }
   .wide-still { margin: var(--section) 0 0; display: grid; gap: 14px; }
   .wide-still img { width: 100%; height: auto; max-height: 86vh; object-fit: cover; }
   @media (max-width: 880px) {
-    .chapters, .press-list { grid-template-columns: 1fr; }
-    .talks-head, .talk-list { grid-column: 1 / -1; }
-    .talk-list a { grid-template-columns: 1fr; }
-    .talk-list .kind { grid-row: auto; }
+    .chapters, .recog-list { grid-template-columns: 1fr; }
+    .mission-photo, .mission-text, .recog-head, .recog-list { grid-column: 1 / -1; }
+    .mission-clip { grid-column: 1 / span 8; }
   }
 </style>

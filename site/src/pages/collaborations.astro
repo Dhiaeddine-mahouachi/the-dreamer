@@ -1,5 +1,95 @@
 ---
-// Old URL from the first site (/collaborations/); kept so existing links and search results still land somewhere useful.
-import Redirect from '../components/Redirect.astro';
+/**
+ * Projects & Collaborations (client structure, December 2026). Was a redirect to /films/ until Phase 9.
+ * Organisations, institutions and brands Rabii has worked with; data in src/data/site.ts (collaborations).
+ */
+import Base from '../layouts/Base.astro';
+import LogoRow from '../components/LogoRow.astro';
+import { responsive } from '../lib/img';
+import { collaborations, partners } from '../data/site';
+const road = '/media/clips/tunisia-road';
 ---
-<Redirect to="/films/" label="Films" />
+<Base title="Projects & Collaborations" image="/media/og/films.jpg" current="/collaborations/" overlayHeader
+  description="Projects and collaborations by The Dreamer, Rabii Ben Brahim: documentaries with WWF, a campaign for Land Rover with YKONE, a wildlife film with an ecologist, festivals and community screenings in Tunisia.">
+
+  <section class="wrap head">
+    <div class="head-text">
+      <h1 class="display">Made with others.</h1>
+      <p class="dek">Organisations, scientists, festivals and brands that have worked with The Dreamer.</p>
+    </div>
+    <figure class="head-clip">
+      <div class="frame r-9x16">
+        <img src={`${road}.jpg`} alt="" width="540" height="864" fetchpriority="high" decoding="async" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={`${road}.mp4`}
+          aria-label="Tunisia from the air and the road: coastline, a shipwreck, wind turbines, a Roman temple, desert and green hills"></video>
+      </div>
+      <figcaption class="caption">Field footage from across Tunisia. The Dreamer.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap">
+    <LogoRow label="With" names={partners} />
+  </section>
+
+  {collaborations.map((c, i) => {
+    const r = c.media && !c.media.video ? responsive(c.media.src) : undefined;
+    return (
+      <section class:list={['section--tight wrap collab', { rev: i % 2 === 1, 'no-media': !c.media }]}>
+        {c.media && (
+          <figure class:list={['media', `m-${c.media.ratio}`]}>
+            <a class:list={['frame', `r-${c.media.ratio}`]} href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined} tabindex="-1" aria-hidden="true" data-reveal-image>
+              <img src={c.media.src} srcset={r?.srcset} width={r?.width} height={r?.height} alt={c.media.video ? '' : c.media.alt}
+                sizes="(max-width: 880px) 100vw, 45vw" loading="lazy" decoding="async" />
+              {c.media.video && <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={c.media.video} aria-label={c.media.alt}></video>}
+            </a>
+            <figcaption class="caption">{c.media.caption}</figcaption>
+          </figure>
+        )}
+        <div class="text" data-reveal>
+          <p class="meta">{[c.kind, c.when].filter(Boolean).join(', ')}</p>
+          <h2 class="h1">{c.project}</h2>
+          <p class="partner">{c.partner}</p>
+          <p class="prose">{c.what}</p>
+          <a class="link" href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined}>
+            {c.href.startsWith('/films/') ? 'The film' : c.href.startsWith('/stories/') ? 'The field note' : 'More'}
+          </a>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="section wrap close" data-reveal>
+    <h2 class="display">Working on a campaign or a cause?</h2>
+    <a class="btn btn--solid" href="/contact/">Work with me</a>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: calc(76px + clamp(40px, 7vh, 96px)); padding-bottom: clamp(32px, 4vw, 64px);
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; align-items: end; }
+  .head-text { grid-column: 1 / span 7; display: grid; gap: 22px; padding-bottom: 8%; }
+  .head-clip { grid-column: 9 / span 4; margin: 0; display: grid; gap: 10px; }
+  .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .collab { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; align-items: center; border-top: 1px solid var(--ink-2); }
+  .media { grid-column: 1 / span 6; margin: 0; display: grid; gap: 12px; }
+  .m-9x16, .m-2x3 { grid-column: 2 / span 3; }
+  .m-4x5 { grid-column: 2 / span 4; }
+  .text { grid-column: 8 / -1; display: grid; gap: 16px; justify-items: start; }
+  .rev .media { grid-column: 7 / -1; grid-row: 1; }
+  .rev .m-9x16, .rev .m-2x3 { grid-column: 8 / span 3; }
+  .rev .m-4x5 { grid-column: 8 / span 4; }
+  .rev .text { grid-column: 1 / span 5; grid-row: 1; }
+  .no-media .text { grid-column: 1 / span 7; }
+  .r-2x3 { aspect-ratio: 2 / 3; }
+  .partner { font-family: var(--serif); font-size: 1.1875rem; color: var(--stone-dim); max-width: 36ch; }
+  .frame { display: block; }
+  .frame img { transition: transform 1.2s var(--ease); }
+  .frame:hover img { transform: scale(1.02); }
+  .close { display: grid; gap: 32px; justify-items: start; border-top: 1px solid var(--ink-2); }
+  .close .display { max-width: 16ch; }
+  @media (max-width: 880px) {
+    .head-text, .head-clip, .media, .text, .rev .media, .rev .text, .no-media .text { grid-column: 1 / -1; grid-row: auto; }
+    .m-9x16, .m-2x3, .m-4x5, .rev .m-9x16, .rev .m-2x3, .rev .m-4x5 { grid-column: 1 / -1; max-width: 70%; }
+    .head-clip { max-width: 60%; }
+  }
+</style>

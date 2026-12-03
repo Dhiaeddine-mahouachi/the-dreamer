@@ -2,7 +2,8 @@
 interface Props { overlay?: boolean; current?: string }
 const { overlay = false, current = '' } = Astro.props;
 const nav = [
-  ['Films', '/films/'], ['Photography', '/photography/'], ['Stories', '/stories/'], ['Impact', '/impact/'], ['About', '/about/'],
+  ['Films', '/films/'], ['Photography', '/photography/'], ['Conservation', '/impact/'], ['Collaborations', '/collaborations/'],
+  ['Speaking', '/speaking/'], ['About', '/about/'],
 ];
 ---
 <header class:list={['site-header', { 'is-overlay': overlay }]} data-header>
@@ -17,14 +18,14 @@ const nav = [
           <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></li>
         ))}
       </ul>
-      <a class="cta" href="/contact/">Work with us</a>
+      <a class="cta" href="/contact/">Work with me</a>
     </nav>
     <button class="menu" aria-expanded="false" aria-controls="mobile-nav" data-menu>Menu</button>
   </div>
   <div id="mobile-nav" class="mobile" hidden>
     <ul>
       {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
-      <li><a href="/contact/">Work with us</a></li>
+      <li><a href="/contact/">Work with me</a></li>
     </ul>
   </div>
 </header>
@@ -50,5 +51,6 @@ const nav = [
   .mobile { background: var(--ink-0); border-top: 1px solid var(--ink-2); }
   .mobile ul { list-style: none; margin: 0; padding: 24px var(--margin) 40px; }
   .mobile a { display: block; padding: 14px 0; font-family: var(--serif); font-size: 1.75rem; border-bottom: 1px solid var(--ink-2); }
-  @media (max-width: 880px) { nav { display: none; } .menu { display: block; } .bar { height: 64px; } }
+  @media (max-width: 1180px) { nav { display: none; } .menu { display: block; } }
+  @media (max-width: 880px) { .bar { height: 64px; } }
 </style>

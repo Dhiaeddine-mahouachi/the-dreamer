@@ -221,3 +221,36 @@ Sources re-read on 3 December 2026 for the new content:
 - **Field notes** (`src/content/stories/`): written only from the sources listed in each note; `status: draft`
   (live, `noindex`) until Rabii approves them.
 - **Tunisia map outline**: Natural Earth 1:10m via the `world-atlas` package (public domain), projected once.
+
+## Phase 9 (December 2026): client structure, more media
+
+Site structure follows Rabii's brief: Home, Films, Photography, Conservation & Impact, Projects & Collaborations,
+About, Speaking & Media, Fine Art Prints (built, `noindex` while `prints.open = false`), Work with me.
+
+**New clips** (`site/public/media/clips/`, all from the client's own footage already in the repo; H.264, 540 wide,
+no audio, faststart; poster JPG from the same clip):
+- `tunisia-road`: from the road-expedition footage, starting at 3 s, 24 s long.
+- `field-life`: mantis, dragonfly and ladybird close-ups, 9 s.
+- `sea-journey`: boat from above; poster frame at 10 s (the boat is centred there).
+- `defender-bts`: Defender behind-the-scenes, 0–20 s; poster at 12.3 s.
+- `this-is-tunisia`: from `about/tunisia.mp4`, starting at 3.2 s so the burned-in "THIS IS TUNISIA" title is cut.
+- `talk-01`, `talk-03`: speaking clips from The Dreamer's channels, shown muted.
+- The cropped clips remove the bottom watermark band (`crop=iw:ih*0.9:0:ih*0.1`).
+
+**New photographs** (`site/public/media/photos/`): the client's collage posts split into their single panels
+(about 900×375). No pixels are changed beyond the cut. They are captioned by what is visible only. Panels that show a
+photographer at work are not named. `assets/photography/526285315.jpg` (a silhouette with a long lens) is used on
+About; TODO(client): who took it, and where.
+
+**Not used, and why:**
+- `coastal-voices`: Arabic text burned in throughout.
+- `field-stories`: a burned-in species label and mixed content.
+- `community-coast-poster` and `nature-value-poster`: burned-in text.
+- `photography-workshop` and `field-mentoring`: they show children, and there is no consent yet.
+- `assets/impact/impact-opening.jpg`: a frame with a fading title ("T" at the right edge and a ghost of the title in
+  the middle). Replaced with the Tunisia film frames `frame-02` (Impact hero) and `frame-08` (homepage), both
+  labelled as film frames.
+
+**Copy:** the homepage was cut to one line per section. The mission quote moved from Home to About (same Arab News
+source). Talks and press moved from About to `/speaking/` (same data in `src/data/site.ts`). Prints copy makes no
+claim about signing, editions or certificates until the client supplies them.

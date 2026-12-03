@@ -1,5 +1,102 @@
 ---
-// Old URL from the first site (/speaking/); kept so existing links and search results still land somewhere useful.
-import Redirect from '../components/Redirect.astro';
+/**
+ * Speaking & Media (client structure, December 2026). Was a redirect to /about/#talks until Phase 9.
+ * Talks, interviews, podcasts, screen work, recognition and press. Data: src/data/site.ts.
+ */
+import Base from '../layouts/Base.astro';
+import { responsive } from '../lib/img';
+import { talks, press, awards } from '../data/site';
+const groups: [string, string[]][] = [['Talks', ['Talk']], ['Podcasts, radio and television', ['Podcast', 'Radio', 'Television']], ['On screen', ['Acting']]];
+const diana = responsive('/assets/projects/where-is-diana.jpg');
 ---
-<Redirect to="/about/#talks" label="Talks and conversations" />
+<Base title="Speaking & Media" image="/media/og/about.jpg" current="/speaking/" overlayHeader
+  description="Rabii Ben Brahim, The Dreamer, on stage and in the media: TEDxDjerba and TEDxTBS talks, podcasts, radio and television, a lead role in a short film, an award, and the press.">
+
+  <section class="wrap head">
+    <div class="head-text">
+      <h1 class="display">On stage, on air, on screen.</h1>
+      <p class="dek">Talks, interviews and conversations about Tunisia’s nature and the people who protect it.</p>
+      <a class="btn" href="/contact/">Invite Rabii to speak</a>
+    </div>
+    <figure class="clips">
+      <div class="frame r-9x16"><img src="/media/clips/talk-01.jpg" alt="" width="540" height="960" fetchpriority="high" decoding="async" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/talk-01.mp4" aria-label="Rabii speaking to camera, with English and Arabic subtitles"></video></div>
+      <div class="frame r-9x16 low"><img src="/media/clips/talk-03.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/talk-03.mp4" aria-label="Rabii speaking into a microphone in a studio, with Arabic subtitles"></video></div>
+      <figcaption class="caption">To camera, and in the studio. Clips from The Dreamer’s channels, shown muted.</figcaption>
+    </figure>
+  </section>
+
+  {groups.map(([title, kinds]) => {
+    const list = talks.filter((t) => kinds.includes(t.kind));
+    return list.length > 0 && (
+      <section class="section--tight wrap group">
+        <h2 class="h2">{title}</h2>
+        <ul class="rows">
+          {list.map((t) => (
+            <li><a href={t.href} target="_blank" rel="noopener">
+              <span class="meta num">{t.when ?? ''}</span>
+              <span class="t">{t.title}</span>
+              <span class="meta w">{t.where}</span>
+            </a></li>
+          ))}
+        </ul>
+        {kinds.includes('Acting') && (
+          <figure class="poster">
+            <img src="/assets/projects/where-is-diana.jpg" srcset={diana.srcset} width={diana.width} height={diana.height} sizes="(max-width: 880px) 60vw, 22vw"
+              alt="Where Is Diana? film poster: three people crossing a stream between hills, under the title" loading="lazy" decoding="async" />
+            <figcaption class="caption">Where Is Diana? The film’s poster.</figcaption>
+          </figure>
+        )}
+      </section>
+    );
+  })}
+
+  <section class="section--tight wrap group">
+    <h2 class="h2">Recognition</h2>
+    <ul class="rows">
+      {awards.map((a) => (
+        <li><a href={a.href} target="_blank" rel="noopener"><span class="meta num">{a.when}</span><span class="t">{a.title}</span><span class="meta w">{a.where}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section--tight wrap group" id="press">
+    <h2 class="h2">In the press</h2>
+    <ul class="rows">
+      {press.map((p) => (
+        <li><a href={p.href} target="_blank" rel="noopener">
+          <span class="meta num">{p.when ?? ''}</span>
+          <span class="t" lang={p.lang === 'In French' ? 'fr' : undefined}>{p.title}</span>
+          <span class="meta w">{p.outlet}, {p.lang.replace('In ', 'in ')}</span>
+        </a></li>
+      ))}
+    </ul>
+    <!-- TODO(client): press kit (bio, approved portraits, logo) for download (AUDIT step 66). -->
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: calc(76px + clamp(40px, 7vh, 96px)); padding-bottom: clamp(32px, 4vw, 64px);
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: end; }
+  .head-text { grid-column: 1 / span 6; display: grid; gap: 24px; justify-items: start; padding-bottom: 6%; }
+  .clips { grid-column: 7 / -1; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-items: start; }
+  .clips .low { margin-top: 18%; }
+  .clips .caption { grid-column: 1 / -1; }
+  .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .group { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 24px; border-top: 1px solid var(--ink-2); align-items: start; }
+  .group h2 { grid-column: 1 / span 3; }
+  .rows { grid-column: 4 / -1; list-style: none; margin: 0; padding: 0; }
+  .group:has(.poster) .rows { grid-column: 4 / span 5; }
+  .poster { grid-column: 10 / -1; margin: 0; display: grid; gap: 10px; }
+  .rows a { display: grid; grid-template-columns: 9em 1fr; gap: 4px var(--gutter); padding: 16px 0; border-top: 1px solid var(--ink-2); }
+  .rows .t { font-family: var(--serif); font-size: 1.1875rem; }
+  .rows .w { grid-column: 2; }
+  .rows a:hover .t { color: var(--olive); }
+  .rows a[target='_blank'] .t::after { content: ' ↗'; color: var(--stone-faint); font-size: 0.8em; }
+  @media (max-width: 880px) {
+    .head-text, .clips, .group h2, .rows, .group:has(.poster) .rows, .poster { grid-column: 1 / -1; }
+    .poster { max-width: 60%; }
+    .rows a { grid-template-columns: 1fr; } .rows .w { grid-column: 1; }
+  }
+</style>

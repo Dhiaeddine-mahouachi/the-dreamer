@@ -17,7 +17,7 @@ export interface Photo {
   story?: string;        // one sentence in Rabii's words, client-supplied
   sensitive?: boolean;   // sensitive species: show country only
 }
-export interface Series { id: string; title: string; intro: string; layout: 'lead' | 'lead-right' | 'pair' | 'wide' | 'strip'; photos: Photo[] }
+export interface Series { id: string; title: string; intro: string; layout: 'lead' | 'lead-right' | 'pair' | 'wide' | 'strip' | 'scope'; photos: Photo[] }
 
 /** Stable id for deep links: the file name. */
 export const photoId = (ph: Photo) => ph.src.split('/').pop()!.replace(/\.\w+$/, '');
@@ -100,6 +100,26 @@ export const series: Series[] = [
       { src: p('652760438'), alt: 'A man in a hat weaving palm fronds in a courtyard', caption: 'Weaving palm.' },
       { src: p('651876653'), alt: 'Fried fish with lemon and peppers on a plate', caption: 'Fried fish with lemon.' },
       { src: p('655487978'), alt: 'A man in a straw hat leaning in a blue doorway', caption: 'In the doorway.' },
+    ],
+  },
+  {
+    // Phase 9: single frames cut from the client's own collage posts (assets/photography/5…), shown at their
+    // native widescreen shape. Captions describe only what is visible.
+    id: 'widescreen', layout: 'scope', title: 'Widescreen',
+    intro: 'Single frames from the field, kept at the wide shape they were made in.',
+    photos: [
+      { src: '/media/photos/573688673-2.jpg', alt: 'A leopard resting its head on a branch among green leaves, eyes half closed', caption: 'A leopard at rest.', species: 'leopard' },
+      { src: '/media/photos/575191913-3.jpg', alt: 'A lilac-breasted roller perched on a thorny branch', caption: 'A lilac-breasted roller.', species: 'lilac-breasted-roller' },
+      { src: '/media/photos/573551598-2.jpg', alt: 'A crocodile lying low in green grass, its jaw lined with teeth', caption: 'A crocodile in the grass.', species: 'crocodile' },
+      { src: '/media/photos/575191913-2.jpg', alt: 'Close-up of a hornbill with a huge curved yellow bill and red skin around the eye', caption: 'A hornbill, close.', species: 'hornbill' },
+      { src: '/media/photos/526744379-2.jpg', alt: 'A rocky island with a small sandy cove in deep blue water, seen from the air', caption: 'An island and its cove.' },
+      { src: '/media/photos/573551598-1.jpg', alt: 'A lizard with a bright blue head basking on a rock', caption: 'A blue-headed agama on a rock.', species: 'agama' },
+      { src: '/media/photos/573688673-1.jpg', alt: 'A leopard stretched along the fork of a tree', caption: 'A leopard in the fork of a tree.', species: 'leopard' },
+      { src: '/media/photos/526763980-2.jpg', alt: 'A man rowing a small red and blue boat on dark water below a headland with wind turbines', caption: 'One rower, below the turbines.' },
+      { src: '/media/photos/575191913-1.jpg', alt: 'A small brown bird perched among thin bare twigs', caption: 'A small bird among twigs.', species: 'songbird' },
+      { src: '/media/photos/526744379-1.jpg', alt: 'Layered sandstone cliffs on a headland above clear green shallows', caption: 'Layered cliffs over the shallows.' },
+      { src: '/media/photos/556799051-1.jpg', alt: 'A small owl standing on sunlit rocks beside a shrub, under a blue sky', caption: 'An owl in the sun.', species: 'owl' },
+      { src: '/media/photos/526744379-3.jpg', alt: 'A forested headland dropping into deep blue sea', caption: 'A forested headland.' },
     ],
   },
 ];

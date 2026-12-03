@@ -217,6 +217,24 @@
    }
   ]
  },
+ "/assets/impact/impact-opening.jpg": {
+  "width": 1920,
+  "height": 1080,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/bd0b2f429a-impact-opening-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/bd0b2f429a-impact-opening-960.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/media/r/bd0b2f429a-impact-opening-1600.webp"
+   }
+  ]
+ },
  "/assets/photography/469683747.jpg": {
   "width": 900,
   "height": 1125,
@@ -741,6 +759,20 @@
    }
   ]
  },
+ "/assets/projects/cinemajet.jpg": {
+  "width": 1536,
+  "height": 864,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/45d893b3e8-cinemajet-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/45d893b3e8-cinemajet-960.webp"
+   }
+  ]
+ },
  "/assets/projects/djerba/01-seaside-portrait.webp": {
   "width": 1170,
   "height": 1463,
@@ -853,6 +885,20 @@
    }
   ]
  },
+ "/assets/projects/where-is-diana.jpg": {
+  "width": 1366,
+  "height": 2048,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/d99bcb3e32-where-is-diana-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/d99bcb3e32-where-is-diana-960.webp"
+   }
+  ]
+ },
  "/assets/story/desert-road.jpg": {
   "width": 720,
   "height": 1280,
@@ -870,6 +916,46 @@
    {
     "w": 480,
     "src": "/media/r/d265607ebb-wildlife-poster-480.webp"
+   }
+  ]
+ },
+ "/media/clips/defender-bts.jpg": {
+  "width": 540,
+  "height": 864,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/19e7b48cc9-defender-bts-480.webp"
+   }
+  ]
+ },
+ "/media/clips/talk-01.jpg": {
+  "width": 540,
+  "height": 960,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/a267a8dfc8-talk-01-480.webp"
+   }
+  ]
+ },
+ "/media/clips/talk-03.jpg": {
+  "width": 540,
+  "height": 960,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/f3fbd0907c-talk-03-480.webp"
+   }
+  ]
+ },
+ "/media/clips/this-is-tunisia.jpg": {
+  "width": 540,
+  "height": 864,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/fd734b4e2a-this-is-tunisia-480.webp"
    }
   ]
  },
@@ -1069,16 +1155,6 @@
    }
   ]
  },
- "/media/films/tunisia-yt.jpg": {
-  "width": 551,
-  "height": 310,
-  "variants": [
-   {
-    "w": 480,
-    "src": "/media/r/bf586a4637-tunisia-yt-480.webp"
-   }
-  ]
- },
  "/media/films/tunisia/frame-01.jpg": {
   "width": 1344,
   "height": 756,
@@ -1253,20 +1329,6 @@
    }
   ]
  },
- "/media/impact/fieldwork-poster.jpg": {
-  "width": 1280,
-  "height": 720,
-  "variants": [
-   {
-    "w": 480,
-    "src": "/media/r/e65bb8e0af-fieldwork-poster-480.webp"
-   },
-   {
-    "w": 960,
-    "src": "/media/r/e65bb8e0af-fieldwork-poster-960.webp"
-   }
-  ]
- },
  "/media/impact/workshop-field.jpg": {
   "width": 438,
   "height": 574,
@@ -1358,6 +1420,168 @@
    {
     "w": 960,
     "src": "/media/r/43a843fa62-photography-960.webp"
+   }
+  ]
+ },
+ "/media/og/places.jpg": {
+  "width": 1200,
+  "height": 630,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/8d378de5ef-places-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/8d378de5ef-places-960.webp"
+   }
+  ]
+ },
+ "/media/og/species.jpg": {
+  "width": 1200,
+  "height": 630,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/c43ce56993-species-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/c43ce56993-species-960.webp"
+   }
+  ]
+ },
+ "/media/og/stories.jpg": {
+  "width": 1200,
+  "height": 630,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/46ebac4d4d-stories-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/46ebac4d4d-stories-960.webp"
+   }
+  ]
+ },
+ "/media/photos/526744379-1.jpg": {
+  "width": 900,
+  "height": 373,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/804f481c4f-526744379-1-480.webp"
+   }
+  ]
+ },
+ "/media/photos/526744379-2.jpg": {
+  "width": 900,
+  "height": 371,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/8620dbd9c2-526744379-2-480.webp"
+   }
+  ]
+ },
+ "/media/photos/526744379-3.jpg": {
+  "width": 900,
+  "height": 373,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/3e8f8adb40-526744379-3-480.webp"
+   }
+  ]
+ },
+ "/media/photos/526763980-2.jpg": {
+  "width": 900,
+  "height": 748,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/ef35f60892-526763980-2-480.webp"
+   }
+  ]
+ },
+ "/media/photos/556799051-1.jpg": {
+  "width": 900,
+  "height": 373,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/8e530639c9-556799051-1-480.webp"
+   }
+  ]
+ },
+ "/media/photos/573551598-1.jpg": {
+  "width": 900,
+  "height": 373,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/a6e5eaa3e6-573551598-1-480.webp"
+   }
+  ]
+ },
+ "/media/photos/573551598-2.jpg": {
+  "width": 900,
+  "height": 371,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/30c894deeb-573551598-2-480.webp"
+   }
+  ]
+ },
+ "/media/photos/573688673-1.jpg": {
+  "width": 900,
+  "height": 507,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/71334304d8-573688673-1-480.webp"
+   }
+  ]
+ },
+ "/media/photos/573688673-2.jpg": {
+  "width": 900,
+  "height": 614,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/7c6a20a2d6-573688673-2-480.webp"
+   }
+  ]
+ },
+ "/media/photos/575191913-1.jpg": {
+  "width": 900,
+  "height": 373,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/4c1d01e460-575191913-1-480.webp"
+   }
+  ]
+ },
+ "/media/photos/575191913-2.jpg": {
+  "width": 900,
+  "height": 371,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/0e985df19c-575191913-2-480.webp"
+   }
+  ]
+ },
+ "/media/photos/575191913-3.jpg": {
+  "width": 900,
+  "height": 373,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/20b86b0917-575191913-3-480.webp"
    }
   ]
  }

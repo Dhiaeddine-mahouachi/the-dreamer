@@ -8,7 +8,7 @@ export const GET: APIRoute = async ({ site }) => {
   const films = (await allFilms()).filter((f) => f.data.status === 'published').map(filmHref);
   const stories = (await allStories()).filter((s) => s.data.status === 'published').map(storyHref);
   const paths = ['/', '/films/', ...films, '/photography/', '/species/', '/places/', ...(stories.length ? ['/stories/', ...stories] : []),
-    '/about/', '/impact/', '/contact/'];
+    '/about/', '/impact/', '/collaborations/', '/speaking/', '/contact/'];
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((p) => `  <url><loc>${new URL(p, base).href}</loc></url>`).join('\n')}

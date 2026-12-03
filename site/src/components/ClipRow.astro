@@ -1,0 +1,31 @@
+---
+/** Three (or more) vertical field clips side by side, muted, playing only while visible. Text-free by design. */
+interface Clip { src: string; alt: string; caption?: string }   // src without extension: <src>.mp4 + <src>.jpg
+interface Props { clips: Clip[]; note?: string; stagger?: boolean }
+const { clips, note, stagger = true } = Astro.props;
+---
+<div class="clipwrap"><div class:list={['cliprow', { stagger }]} style={`--n:${clips.length}`}>
+  {clips.map((c) => (
+    <figure>
+      <div class="frame r-9x16" data-reveal-image>
+        <img src={`${c.src}.jpg`} alt="" width="540" height="864" loading="lazy" decoding="async" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={`${c.src}.mp4`} aria-label={c.alt}></video>
+      </div>
+      {c.caption && <figcaption class="caption">{c.caption}</figcaption>}
+    </figure>
+  ))}
+</div>
+{note && <p class="caption note">{note}</p>}</div>
+<style>
+  .cliprow { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  figure { margin: 0; display: grid; gap: 10px; }
+  .stagger figure:nth-child(2) { margin-top: 12%; }
+  .stagger figure:nth-child(3) { margin-top: 4%; }
+  .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .clipwrap { display: grid; gap: 14px; }
+  .note { color: var(--stone-faint); }
+  @media (max-width: 640px) {
+    .cliprow { grid-template-columns: repeat(var(--n), 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    figure { scroll-snap-align: start; } .stagger figure:nth-child(n) { margin-top: 0; }
+  }
+</style>
