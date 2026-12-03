@@ -1,0 +1,212 @@
+{
+ "natgeo-article": {
+  "h1": [
+   [
+    "H1",
+    "GeoEditBold",
+    "36px",
+    "700",
+    "42px",
+    "normal",
+    "none",
+    "none",
+    718,
+    "A Crocodile Comeback with Teeth"
+   ],
+   [
+    "H1",
+    "GeoEditMedium",
+    "24px",
+    "500",
+    "28px",
+    "0.1px",
+    "none",
+    "none",
+    400,
+    "Enter your email to read this article"
+   ]
+  ],
+  "p": [
+   [
+    "P",
+    "GeoEditRegular",
+    "16px",
+    "400",
+    "22px",
+    "normal",
+    "none",
+    "718px",
+    718,
+    "Australia’s gigantic saltwater reptiles are making"
+   ],
+   [
+    "P",
+    "GrosvenorBook",
+    "18px",
+    "400",
+    "32px",
+    "normal",
+    "none",
+    "none",
+    718,
+    "As the gunwale of his boat pitched toward the surf"
+   ],
+   [
+    "P",
+    "GrosvenorBook",
+    "18px",
+    "400",
+    "32px",
+    "normal",
+    "none",
+    "none",
+    718,
+    "Saltwater crocodiles in Australia almost went exti"
+   ]
+  ],
+  "cap": [
+   [
+    "FIGCAPTION",
+    "GeoBrandRegular",
+    "16px",
+    "400",
+    "18.4px",
+    "normal",
+    "none",
+    "none",
+    1248,
+    "Along the Adelaide River near the city of Darwin, "
+   ],
+   [
+    "FIGCAPTION",
+    "GrosvenorBook",
+    "18px",
+    "400",
+    "32px",
+    "normal",
+    "none",
+    "none",
+    1248,
+    "Indigenous groups such as the Arafura Swamp Ranger"
+   ],
+   [
+    "FIGCAPTION",
+    "GrosvenorBook",
+    "18px",
+    "400",
+    "32px",
+    "normal",
+    "none",
+    "none",
+    1248,
+    "Nesting saltwater crocodiles usually avoid waterwa"
+   ]
+  ],
+  "dek": []
+ },
+ "natgeo-article-m": {
+  "h1": [
+   [
+    "H1",
+    "GeoEditBold",
+    "28px",
+    "700",
+    "34px",
+    "normal",
+    "none",
+    "none",
+    341,
+    "A Crocodile Comeback with Teeth"
+   ],
+   [
+    "H1",
+    "GeoEditMedium",
+    "24px",
+    "500",
+    "28px",
+    "0.1px",
+    "none",
+    "none",
+    358,
+    "Enter your email to read this article"
+   ]
+  ],
+  "p": [
+   [
+    "P",
+    "GeoEditRegular",
+    "15px",
+    "400",
+    "22px",
+    "normal",
+    "none",
+    "718px",
+    341,
+    "Australia’s gigantic saltwater reptiles are making"
+   ],
+   [
+    "P",
+    "GrosvenorBook",
+    "18px",
+    "400",
+    "32px",
+    "normal",
+    "none",
+    "none",
+    341,
+    "As the gunwale of his boat pitched toward the surf"
+   ],
+   [
+    "P",
+    "GrosvenorBook",
+    "18px",
+    "400",
+    "32px",
+    "normal",
+    "none",
+    "none",
+    341,
+    "Saltwater crocodiles in Australia almost went exti"
+   ]
+  ],
+  "cap": [
+   [
+    "FIGCAPTION",
+    "GeoBrandRegular",
+    "16px",
+    "400",
+    "18.4px",
+    "normal",
+    "none",
+    "none",
+    390,
+    "Along the Adelaide River near the city of Darwin, "
+   ],
+   [
+    "FIGCAPTION",
+    "GrosvenorBook",
+    "18px",
+    "400",
+    "32px",
+    "normal",
+    "none",
+    "none",
+    341,
+    "Indigenous groups such as the Arafura Swamp Ranger"
+   ],
+   [
+    "FIGCAPTION",
+    "GrosvenorBook",
+    "18px",
+    "400",
+    "32px",
+    "normal",
+    "none",
+    "none",
+    341,
+    "Nesting saltwater crocodiles usually avoid waterwa"
+   ]
+  ],
+  "dek": []
+ }
+}

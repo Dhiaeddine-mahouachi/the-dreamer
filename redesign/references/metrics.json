@@ -1,0 +1,820 @@
+{
+ "natgeo": {
+  "bg": "rgba(0, 0, 0, 0)",
+  "h1": [],
+  "h2": [
+   {
+    "tag": "H2",
+    "text": "LATEST STORIES",
+    "font": "GeoBrandBold",
+    "size": "32px",
+    "weight": "400",
+    "lh": "40px",
+    "ls": "3px",
+    "tt": "uppercase",
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "H2",
+    "text": "This Won’t Be the Last ‘Direwolf’",
+    "font": "GeoBrandRegular",
+    "size": "24px",
+    "weight": "700",
+    "lh": "27.6px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "H2",
+    "text": "A Crocodile Comeback with Teeth",
+    "font": "GeoBrandRegular",
+    "size": "24px",
+    "weight": "700",
+    "lh": "27.6px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "H2",
+    "text": "To Save Mountain Lions, They Built the World’s Largest Wildl",
+    "font": "GeoBrandRegular",
+    "size": "24px",
+    "weight": "700",
+    "lh": "27.6px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(0, 0, 0)"
+   }
+  ],
+  "h3": [
+   {
+    "tag": "H3",
+    "text": "MORE FROM NAT GEO",
+    "font": "GeoBrandBold",
+    "size": "18px",
+    "weight": "400",
+    "lh": "27px",
+    "ls": "3px",
+    "tt": "uppercase",
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "H3",
+    "text": "DISCOVER MORE ON DISNEY+",
+    "font": "GeoBrandBold",
+    "size": "18px",
+    "weight": "400",
+    "lh": "27px",
+    "ls": "3px",
+    "tt": "uppercase",
+    "color": "rgb(255, 255, 255)"
+   }
+  ],
+  "p": [
+   {
+    "tag": "P",
+    "text": "Rare Water Mouse Rediscovered After Almost 100 Years",
+    "font": "GeoEditMedium",
+    "size": "15px",
+    "weight": "500",
+    "lh": "20px",
+    "ls": "0.2px",
+    "tt": "none",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "P",
+    "text": "How Sleuths Decoded the Secret Letters of Mary, Queen of Sco",
+    "font": "GeoEditMedium",
+    "size": "15px",
+    "weight": "500",
+    "lh": "20px",
+    "ls": "0.2px",
+    "tt": "none",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "P",
+    "text": "The Best Places in the World to Travel to in 2027",
+    "font": "GeoEditMedium",
+    "size": "15px",
+    "weight": "500",
+    "lh": "20px",
+    "ls": "0.2px",
+    "tt": "none",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "P",
+    "text": "The Doctor Challenging Decades of Dementia Research",
+    "font": "GeoEditMedium",
+    "size": "15px",
+    "weight": "500",
+    "lh": "20px",
+    "ls": "0.2px",
+    "tt": "none",
+    "color": "rgb(0, 0, 0)"
+   }
+  ],
+  "nav": [
+   {
+    "tag": "A",
+    "text": "Animals",
+    "font": "GeoEditMedium",
+    "size": "14px",
+    "weight": "400",
+    "lh": "20px",
+    "ls": "0.2px",
+    "tt": "none",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "A",
+    "text": "Animal Profiles",
+    "font": "GeoEditMedium",
+    "size": "22px",
+    "weight": "400",
+    "lh": "28px",
+    "ls": "0.6px",
+    "tt": "none",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "A",
+    "text": "Pets",
+    "font": "GeoEditMedium",
+    "size": "22px",
+    "weight": "400",
+    "lh": "28px",
+    "ls": "0.6px",
+    "tt": "none",
+    "color": "rgb(0, 0, 0)"
+   }
+  ],
+  "figcaption": [],
+  "height": 9697,
+  "videos": 2,
+  "imgs": 57
+ },
+ "silverback": {
+  "bg": "rgb(0, 0, 0)",
+  "h1": [
+   {
+    "tag": "H1",
+    "text": "SILVERBACK FILMS",
+    "font": "\"Work Sans\"",
+    "size": "59px",
+    "weight": "400",
+    "lh": "70.8px",
+    "ls": "normal",
+    "tt": "uppercase",
+    "color": "rgb(255, 255, 255)"
+   }
+  ],
+  "h2": [
+   {
+    "tag": "H2",
+    "text": "Secrets of the Bees",
+    "font": "\"Work Sans\"",
+    "size": "30px",
+    "weight": "300",
+    "lh": "36px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(58, 58, 58)"
+   },
+   {
+    "tag": "H2",
+    "text": "Dolphins: My Close Encounters",
+    "font": "\"Work Sans\"",
+    "size": "30px",
+    "weight": "300",
+    "lh": "36px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(58, 58, 58)"
+   },
+   {
+    "tag": "H2",
+    "text": "Wolf",
+    "font": "\"Work Sans\"",
+    "size": "30px",
+    "weight": "300",
+    "lh": "36px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(58, 58, 58)"
+   },
+   {
+    "tag": "H2",
+    "text": "Hamza: African Birds of Prey",
+    "font": "\"Work Sans\"",
+    "size": "30px",
+    "weight": "300",
+    "lh": "36px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(58, 58, 58)"
+   }
+  ],
+  "h3": [
+   {
+    "tag": "H3",
+    "text": "Secrets of the Bees",
+    "font": "\"Work Sans\"",
+    "size": "20px",
+    "weight": "400",
+    "lh": "24px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "H3",
+    "text": "Dolphins: My Close Encounters",
+    "font": "\"Work Sans\"",
+    "size": "20px",
+    "weight": "400",
+    "lh": "24px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "H3",
+    "text": "Wolf",
+    "font": "\"Work Sans\"",
+    "size": "20px",
+    "weight": "400",
+    "lh": "24px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "H3",
+    "text": "Hamza: African Birds of Prey",
+    "font": "\"Work Sans\"",
+    "size": "20px",
+    "weight": "400",
+    "lh": "24px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(255, 255, 255)"
+   }
+  ],
+  "p": [
+   {
+    "tag": "P",
+    "text": "Nature. It's what we do, it's what we love.",
+    "font": "\"Work Sans\"",
+    "size": "25px",
+    "weight": "300",
+    "lh": "35px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "P",
+    "text": "We create exceptional wildlife films for both television and",
+    "font": "\"Work Sans\"",
+    "size": "16px",
+    "weight": "400",
+    "lh": "22.4px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(58, 58, 58)"
+   },
+   {
+    "tag": "P",
+    "text": "Our passion is helping people to celebrate the natural world",
+    "font": "\"Work Sans\"",
+    "size": "16px",
+    "weight": "400",
+    "lh": "22.4px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(58, 58, 58)"
+   },
+   {
+    "tag": "P",
+    "text": "Creating content that makes a difference is at the heart of ",
+    "font": "\"Work Sans\"",
+    "size": "16px",
+    "weight": "400",
+    "lh": "22.4px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(58, 58, 58)"
+   }
+  ],
+  "nav": [
+   {
+    "tag": "A",
+    "text": "Home",
+    "font": "\"Work Sans\"",
+    "size": "16px",
+    "weight": "400",
+    "lh": "16px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(28, 0, 0)"
+   },
+   {
+    "tag": "A",
+    "text": "About",
+    "font": "\"Work Sans\"",
+    "size": "16px",
+    "weight": "400",
+    "lh": "16px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(28, 0, 0)"
+   },
+   {
+    "tag": "A",
+    "text": "About Silverback Films",
+    "font": "\"Work Sans\"",
+    "size": "16px",
+    "weight": "400",
+    "lh": "16px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(28, 0, 0)"
+   },
+   {
+    "tag": "A",
+    "text": "Senior Team",
+    "font": "\"Work Sans\"",
+    "size": "16px",
+    "weight": "400",
+    "lh": "16px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(28, 0, 0)"
+   }
+  ],
+  "figcaption": [],
+  "height": 4357,
+  "videos": 0,
+  "imgs": 26
+ },
+ "sturgefilm": {
+  "bg": "rgb(250, 242, 233)",
+  "h1": [
+   {
+    "tag": "H1",
+    "text": "Filmmaking from the\nStudio to the Summit.",
+    "font": "Aeonik",
+    "size": "56px",
+    "weight": "400",
+    "lh": "61.6px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(0, 0, 0)"
+   }
+  ],
+  "h2": [
+   {
+    "tag": "H2",
+    "text": "FEATURED FILMS",
+    "font": "Aeonik",
+    "size": "64px",
+    "weight": "400",
+    "lh": "70.4px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "H2",
+    "text": "CLIENTS",
+    "font": "Aeonik",
+    "size": "64px",
+    "weight": "400",
+    "lh": "70.4px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(0, 0, 0)"
+   }
+  ],
+  "h3": [],
+  "p": [],
+  "nav": [
+   {
+    "tag": "A",
+    "text": "FILMS",
+    "font": "Aeonik",
+    "size": "17.5px",
+    "weight": "400",
+    "lh": "19.25px",
+    "ls": "0.25px",
+    "tt": "uppercase",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "A",
+    "text": "SERVICES",
+    "font": "Aeonik",
+    "size": "17.5px",
+    "weight": "400",
+    "lh": "19.25px",
+    "ls": "0.25px",
+    "tt": "uppercase",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "A",
+    "text": "EQUIPMENT",
+    "font": "Aeonik",
+    "size": "17.5px",
+    "weight": "400",
+    "lh": "19.25px",
+    "ls": "0.25px",
+    "tt": "uppercase",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "A",
+    "text": "ABOUT",
+    "font": "Aeonik",
+    "size": "17.5px",
+    "weight": "400",
+    "lh": "19.25px",
+    "ls": "0.25px",
+    "tt": "uppercase",
+    "color": "rgb(0, 0, 0)"
+   }
+  ],
+  "figcaption": [],
+  "height": 3458,
+  "videos": 2,
+  "imgs": 44
+ },
+ "paulnicklen": {
+  "bg": "rgb(255, 255, 255)",
+  "h1": [
+   {
+    "tag": "H1",
+    "text": "home ft. Reverence + Video",
+    "font": "Oswald",
+    "size": "38.4px",
+    "weight": "100",
+    "lh": "57.6px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(64, 64, 64)"
+   },
+   {
+    "tag": "H1",
+    "text": "Sign up to our newsletter",
+    "font": "Oswald",
+    "size": "38.4px",
+    "weight": "300",
+    "lh": "57.6px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(64, 64, 64)"
+   }
+  ],
+  "h2": [],
+  "h3": [],
+  "p": [
+   {
+    "tag": "P",
+    "text": "PAUL NICKLEN",
+    "font": "\"Libre Franklin\"",
+    "size": "16px",
+    "weight": "300",
+    "lh": "24px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(64, 64, 64)"
+   },
+   {
+    "tag": "P",
+    "text": "Photography",
+    "font": "\"Libre Franklin\"",
+    "size": "16px",
+    "weight": "300",
+    "lh": "24px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(64, 64, 64)"
+   },
+   {
+    "tag": "P",
+    "text": "Featured Work",
+    "font": "\"Libre Franklin\"",
+    "size": "40px",
+    "weight": "300",
+    "lh": "60px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgb(64, 64, 64)"
+   },
+   {
+    "tag": "P",
+    "text": "REVERENCE",
+    "font": "\"Libre Franklin\"",
+    "size": "20px",
+    "weight": "300",
+    "lh": "30px",
+    "ls": "normal",
+    "tt": "uppercase",
+    "color": "rgb(64, 64, 64)"
+   }
+  ],
+  "nav": [
+   {
+    "tag": "A",
+    "text": "LIMITED EDITION PRINTS",
+    "font": "\"Libre Franklin\"",
+    "size": "14.4px",
+    "weight": "300",
+    "lh": "21.6px",
+    "ls": "normal",
+    "tt": "uppercase",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "A",
+    "text": "MASTERCLASS",
+    "font": "\"Libre Franklin\"",
+    "size": "14.4px",
+    "weight": "300",
+    "lh": "21.6px",
+    "ls": "normal",
+    "tt": "uppercase",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "A",
+    "text": "BEHIND THE IMAGE",
+    "font": "\"Libre Franklin\"",
+    "size": "14.4px",
+    "weight": "300",
+    "lh": "21.6px",
+    "ls": "normal",
+    "tt": "uppercase",
+    "color": "rgb(0, 0, 0)"
+   },
+   {
+    "tag": "A",
+    "text": "STORE",
+    "font": "\"Libre Franklin\"",
+    "size": "14.4px",
+    "weight": "300",
+    "lh": "21.6px",
+    "ls": "normal",
+    "tt": "uppercase",
+    "color": "rgb(0, 0, 0)"
+   }
+  ],
+  "figcaption": [],
+  "height": 2520,
+  "videos": 1,
+  "imgs": 8
+ },
+ "appletv": {
+  "bg": "rgb(255, 255, 255)",
+  "h1": [
+   {
+    "tag": "H1",
+    "text": "Apple TV",
+    "font": "-apple-system",
+    "size": "26px",
+    "weight": "700",
+    "lh": "32px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(0, 0, 0, 0.88)"
+   }
+  ],
+  "h2": [
+   {
+    "tag": "H2",
+    "text": "Abu Dhabi Grand Prix",
+    "font": "-apple-system",
+    "size": "17px",
+    "weight": "700",
+    "lh": "22px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(0, 0, 0, 0.88)"
+   },
+   {
+    "tag": "H2",
+    "text": "Top 10 TV Shows",
+    "font": "-apple-system",
+    "size": "17px",
+    "weight": "700",
+    "lh": "22px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(0, 0, 0, 0.88)"
+   },
+   {
+    "tag": "H2",
+    "text": "Top 10 Movies",
+    "font": "-apple-system",
+    "size": "17px",
+    "weight": "700",
+    "lh": "22px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(0, 0, 0, 0.88)"
+   },
+   {
+    "tag": "H2",
+    "text": "Great Movies Now on Apple TV",
+    "font": "-apple-system",
+    "size": "17px",
+    "weight": "700",
+    "lh": "22px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(0, 0, 0, 0.88)"
+   }
+  ],
+  "h3": [
+   {
+    "tag": "H3",
+    "text": "Find Apple TV on the TV app, available on your Apple devices",
+    "font": "-apple-system",
+    "size": "34px",
+    "weight": "600",
+    "lh": "45.335px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(0, 0, 0, 0.88)"
+   },
+   {
+    "tag": "H3",
+    "text": "What is Apple TV?",
+    "font": "-apple-system",
+    "size": "22px",
+    "weight": "400",
+    "lh": "25.3px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(0, 0, 0, 0.88)"
+   },
+   {
+    "tag": "H3",
+    "text": "How much does an Apple TV subscription cost?",
+    "font": "-apple-system",
+    "size": "22px",
+    "weight": "400",
+    "lh": "25.3px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(0, 0, 0, 0.88)"
+   },
+   {
+    "tag": "H3",
+    "text": "Can I get an Apple TV subscription for free?",
+    "font": "-apple-system",
+    "size": "22px",
+    "weight": "400",
+    "lh": "25.3px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(0, 0, 0, 0.88)"
+   }
+  ],
+  "p": [
+   {
+    "tag": "P",
+    "text": "Stream hundreds of exclusive shows and movies, with new rele",
+    "font": "-apple-system",
+    "size": "15px",
+    "weight": "400",
+    "lh": "20.7692px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(255, 255, 255, 0.7)"
+   },
+   {
+    "tag": "P",
+    "text": "7 days free, then $14.99/month.",
+    "font": "-apple-system",
+    "size": "13px",
+    "weight": "400",
+    "lh": "16px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(255, 255, 255, 0.64)"
+   },
+   {
+    "tag": "P",
+    "text": "All of Apple TV and Peacock. One subscription.",
+    "font": "-apple-system",
+    "size": "15px",
+    "weight": "400",
+    "lh": "20.7692px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(255, 255, 255, 0.7)"
+   },
+   {
+    "tag": "P",
+    "text": "Plans start at $17.99/month",
+    "font": "-apple-system",
+    "size": "13px",
+    "weight": "400",
+    "lh": "16px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(255, 255, 255, 0.64)"
+   }
+  ],
+  "nav": [
+   {
+    "tag": "A",
+    "text": "Apple TV",
+    "font": "-apple-system",
+    "size": "16px",
+    "weight": "600",
+    "lh": "20.7059px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(255, 255, 255, 0.92)"
+   },
+   {
+    "tag": "A",
+    "text": "Formula 1",
+    "font": "-apple-system",
+    "size": "16px",
+    "weight": "600",
+    "lh": "20.7059px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(255, 255, 255, 0.64)"
+   },
+   {
+    "tag": "A",
+    "text": "MLS",
+    "font": "-apple-system",
+    "size": "16px",
+    "weight": "600",
+    "lh": "20.7059px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(255, 255, 255, 0.64)"
+   }
+  ],
+  "figcaption": [
+   {
+    "tag": "DIV",
+    "text": "Comedy",
+    "font": "-apple-system",
+    "size": "13px",
+    "weight": "400",
+    "lh": "16px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(255, 255, 255, 0.7)"
+   },
+   {
+    "tag": "DIV",
+    "text": "Comedy",
+    "font": "-apple-system",
+    "size": "13px",
+    "weight": "400",
+    "lh": "16px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(255, 255, 255, 0.7)"
+   },
+   {
+    "tag": "DIV",
+    "text": "Crime",
+    "font": "-apple-system",
+    "size": "13px",
+    "weight": "400",
+    "lh": "16px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(255, 255, 255, 0.7)"
+   },
+   {
+    "tag": "DIV",
+    "text": "Comedy",
+    "font": "-apple-system",
+    "size": "13px",
+    "weight": "400",
+    "lh": "16px",
+    "ls": "normal",
+    "tt": "none",
+    "color": "rgba(255, 255, 255, 0.7)"
+   }
+  ],
+  "height": 1080,
+  "videos": 0,
+  "imgs": 136
+ }
+}

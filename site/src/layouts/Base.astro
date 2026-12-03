@@ -1,0 +1,17 @@
+---
+interface Props { title: string; description?: string }
+const { title, description = 'The Dreamer — films, photographs and field stories from Tunisia.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'Home' ? 'The Dreamer — Wild & Free' : `${title} | The Dreamer`}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.png" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

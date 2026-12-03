@@ -1,0 +1,14 @@
+---
+// Phase 0 placeholder: proves the build, content collections and media paths work.
+// The real homepage is built in Phase 2 (redesign/06-BUILD-PROMPTS.md).
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const films = (await getCollection('films')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Home">
+  <main style="font-family: system-ui; padding: 48px; background:#080A09; color:#D9D7CE; min-height:100vh">
+    <p>The Dreamer v2 — scaffold (Phase 0). Design starts in Phase 1.</p>
+    <img src="/assets/hero-new/poster.webp" alt="" width="480" />
+    <ul>{films.map((f) => <li>{f.data.title} — {f.data.status}</li>)}</ul>
+  </main>
+</Base>

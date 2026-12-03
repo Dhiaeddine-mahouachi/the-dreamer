@@ -28,8 +28,14 @@ Why not Instrument Serif / Manrope from the ChatGPT plan: Instrument Serif is cu
 AI-generated landing pages — it's part of why drafts "look AI". Plan an Arabic pairing (IBM Plex Sans Arabic)
 for v2.
 
-Scale (desktop → mobile, use `clamp()`):
-`display 96→44` · `h1 64→36` · `h2 40→28` · `h3 24→20` · `body 18→17` · `caption 13→12` · `label 12 (caps)`.
+Scale (desktop → mobile, use `clamp()`), revised after the reference study (`references/NOTES.md`):
+`display 72→40` (hero + home statement only) · `h1 48→32` · `h2 34→26` · `h3 22→19` · `body 18/1.75→17` · `caption 15→14` · `kicker 12 caps, 0.2em tracking`.
+
+Pros don't shout: Nat Geo's article H1 is 36 px. Size comes from the image, not the type.
+
+**Kicker:** one consistent style (12 px Archivo, uppercase, 0.2em tracking, `--stone-dim`) above headlines — it's the hierarchy tool.
+**Film card caption:** `TITLE — PARTNER ……… YEAR` on one line under a 16:9 still (from Sturgefilm).
+**Film hero metadata row:** `Documentary · 2025 · 24 min · Arabic, English subtitles` (from Apple TV), credit line bottom-right.
 
 ## Grid & space
 
@@ -45,7 +51,8 @@ Scale (desktop → mobile, use `clamp()`):
   - **Split frame:** vertical clip in a 5-col column, text in the other 7, on black.
   - **Diptych / triptych:** 2–3 vertical images side by side = a wide composition built from tall pieces.
   - **Contact strip:** horizontal scrolling row of 4:5 frames with captions (photo series).
-- Every image gets a caption line: `Title — Place, Year. Photo/Film: The Dreamer.` in `--stone-dim`.
+- Every image gets a caption: a full sentence with place and year (Nat Geo style), 15 px `--stone-dim`, then the credit. E.g. *"Fishermen mend nets at dawn in Houmt Souk, Djerba, 2024. Photo: The Dreamer."*
+- Avoid: semi-transparent bands/boxes over images, centred body text, decorative gradient blobs, rounded media corners.
 
 ## Motion
 
@@ -63,7 +70,7 @@ marquee tickers, counters that count up.
 
 ## Anti-template rules (the "doesn't look AI-made" checklist)
 
-1. **No "eyebrow + giant headline + paragraph + arrow link" on every section.** Use that pattern at most twice per page.
+1. **No "kicker + giant headline + paragraph + arrow link" formula repeated on every section.** Vary the section shapes; the kicker style itself is fine and consistent.
 2. **No `01 / 02 / 03` numbering** except where order is real (chapters of a film page).
 3. **No identical card grids.** Feature one item big; others smaller and asymmetric.
 4. **Copy uses concrete nouns.** "Three days waiting for a fox above Aïn Draham" beats "Discover breathtaking wildlife moments."
