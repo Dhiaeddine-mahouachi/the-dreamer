@@ -33,8 +33,8 @@ def main() -> None:
         if f.suffix in {".astro", ".ts", ".md", ".mdx"}:
             urls.update(PATTERN.findall(f.read_text(encoding="utf-8")))
     # Paths built from templates in the source can't be found by the regex; list their folders here.
-    for folder in ["assets/projects/djerba"]:
-        urls.update("/" + str(p.relative_to(ROOT)) for p in (ROOT / folder).glob("*.webp"))
+    for folder, pattern in [("assets/projects/djerba", "*.webp"), ("assets/photography", "*.jpg")]:
+        urls.update("/" + str(p.relative_to(ROOT)) for p in (ROOT / folder).glob(pattern))
     urls = {u for u in urls if "${" not in u}
     OUT.mkdir(parents=True, exist_ok=True)
     manifest: dict[str, dict] = {}

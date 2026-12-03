@@ -1,0 +1,79 @@
+---
+/** Photography — series, not one grid (redesign/03-PAGE-BLUEPRINTS.md "Photography"). */
+import Base from '../layouts/Base.astro';
+import { responsive } from '../lib/img';
+import { series } from '../data/photography';
+---
+<Base title="Photography" current="/photography/" overlayHeader footerCta={false}
+  description="Photographs by The Dreamer, Rabii Ben Brahim: wildlife, small lives, birds, the coast from above and people of the sea.">
+
+  <section class="wrap head">
+    <p class="kicker">Photography</p>
+    <h1 class="display">The smallest lives, up close.</h1>
+    <p class="dek">Five series from years in the field: big animals and small ones, birds over water, the coast from the air, and the people who live by it.</p>
+    <nav class="toc" aria-label="Series">
+      {series.map((s) => (<a href={`#${s.id}`}><span>{s.title}</span><span class="meta">{s.photos.length}</span></a>))}
+    </nav>
+  </section>
+
+  {series.map((s, si) => (
+    <section class="section--tight wrap series" id={s.id} aria-labelledby={`${s.id}-t`}>
+      <header class="series-head" data-reveal>
+        <h2 class="h1" id={`${s.id}-t`}>{s.title}</h2>
+        <p class="dek">{s.intro}</p>
+        <p class="meta">{s.photos.length} photographs</p>
+      </header>
+      <ul class="grid">
+        {s.photos.map((ph, i) => {
+          const r = responsive(ph.src);
+          const lead = i === 0;
+          return (
+            <li class:list={{ lead }}>
+              <button class="item" data-lightbox={ph.src} data-caption={`${ph.caption} Photo: The Dreamer.`} aria-label={`View larger: ${ph.alt}`}>
+                <span class="frame r-4x5" data-reveal-image>
+                  <img src={ph.src} srcset={r.srcset} width={r.width} height={r.height} alt={ph.alt}
+                    loading={si === 0 && i < 3 ? 'eager' : 'lazy'} decoding="async"
+                    sizes={lead ? '(max-width: 640px) 100vw, 50vw' : '(max-width: 640px) 50vw, 25vw'} />
+                </span>
+              </button>
+              <p class="caption">{ph.caption}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+
+  <section class="section wrap prints" data-reveal>
+    <p class="kicker">Prints</p>
+    <h2 class="h1">Selected images are available as prints.</h2>
+    <!-- TODO(client): formats, papers, editions and prices, or keep "ask us" for now. -->
+    <a class="btn" href="/contact/">Ask us</a>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: calc(76px + clamp(56px, 10vh, 140px)); padding-bottom: clamp(32px, 4vw, 64px); display: grid; gap: 22px; }
+  .head .display { max-width: 13ch; }
+  .toc { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 3vw, 44px); margin-top: 24px; border-top: 1px solid var(--ink-2); padding-top: 18px; }
+  .toc a { display: inline-flex; gap: 8px; align-items: baseline; padding: 6px 0; font-family: var(--serif); font-size: 1.0625rem; transition: color var(--t-fast); }
+  .toc a:hover { color: var(--olive); }
+  .series { border-top: 1px solid var(--ink-2); scroll-margin-top: 80px; }
+  .series-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 12px; align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+  .series-head .h1 { grid-column: 1 / span 6; }
+  .series-head .dek { grid-column: 8 / span 4; }
+  .series-head .meta { grid-column: 12 / -1; justify-self: end; white-space: nowrap; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) var(--gutter); align-items: start; }
+  .lead { grid-column: span 2; grid-row: span 2; }
+  li { display: grid; gap: 10px; }
+  .item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .item .frame { display: block; }
+  .item img { transition: transform 1.2s var(--ease); }
+  .item:hover img { transform: scale(1.02); }
+  .prints { display: grid; gap: 24px; justify-items: start; border-top: 1px solid var(--ink-2); }
+  @media (max-width: 880px) {
+    .series-head .h1, .series-head .dek { grid-column: 1 / -1; }
+    .series-head .meta { grid-column: 1 / -1; justify-self: start; }
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
