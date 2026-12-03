@@ -78,7 +78,42 @@ The three landscape photographs show Tunisian places relevant to the editorial t
   TODO(client): approve the logo treatment.
 - Photography in the styleguide: no places or years are stated, because none are confirmed. Species names are marked
   "to be confirmed by Rabii".
-- Correction: `assets/projects/community-field.mp4` is Land Rover Defender campaign footage (dunes, Cap Bon, Land Rover
-  logo), not a community gathering. It is now used only as the Defender hover preview (`site/public/media/films/defender-preview-960.mp4`).
+- Correction: `assets/projects/community-field.mp4` is Land Rover Defender campaign footage (dunes, coast, desert, palm
+  oasis, Land Rover logo), not a community gathering. It is used only for the Defender film (preview, hero loop, stills).
 - Hero loop, posters, previews and `site/public/media/impact/fieldwork-1280.mp4` (0:89–0:99 of the landing film) are
   cropped to 1689×950 from (20,130) and rescaled, which removes the burned-in "The Dreamer" watermark (top right).
+
+## 2026-12-03 — Film titles verified via YouTube oEmbed (title | channel)
+
+- OtJVufo3IrA — "Tunisia: Like you've never seen before" | The Dreamer Wild and Free
+- uyeXpLjqgxw — "Bizerte like you've never seen before" | The Dreamer Wild and Free
+- xKpNfEQQrWE — "El Kef Tunisia" | The Dreamer Wild and Free
+- 7ftfKXuN38o — "Torda" | The Dreamer Wild and Free (thumbnail text reads "Lost in the Med"; TODO(client): which title to use)
+- oBRHiGLC0S4 — "Wildlife Wonders Tunisia: The Fight to Save It" | The Dreamer Wild and Free
+- OyaSu8oF-D8 — "Blue Future trailer (English)" | WWF Mediterranean
+- YkmgKAZFtXs — "Land Rover - Defender The Dreamer - Rabii Ben Brahim" | YKONE
+- Appearances, not films: dT68BX8jonk Sadeem (The Dreamer channel), 5ZJtvU-VOjw Radio Cap FM interview,
+  AcNYeD8vvbw Kïff Dealer Podcast EP #18. "Where Is Diana?" (2024, dir. Sami Chaffai) is an acting appearance
+  (https://www.imdb.com/title/tt35113069/).
+- Facts reused from the live site's Films/Projects pages: Blue Future filmmakers Ante Gugić, Rabii Ben Brahim,
+  Emanuele Quartarone, Beatrice Surano (WWF credits); three Mediterranean stories on sustainable work tied to the sea
+  (tourism, fishing, renewable energy). Wildlife Wonders: Rabii worked with wildlife ecologist Zakher Bouragaoui within
+  the Tunisian Wonders initiative. Defender: YKONE Tunis campaign, a road trip across Tunisia for the Defender launch.
+- Defender stills in site/public/media/films/defender/ are frames from assets/projects/community-field.mp4 (Defender
+  footage), watermark cropped.
+
+## 2026-12-03 — Phase 3 film pages (site/src/content/films/)
+
+- Tunisia film: the end credits in `assets/hero-full/part-07.mp4` read "Directed by Rabii Ben Brahim" (source of the
+  Director credit). Runtime 6 min = the 356-second supplied film. Place names on the film page (Cap Negro, Cap Blanc,
+  Houaria, Dar el Janna) are the labels burned into the film's own frames (`assets/frames/tunisia-02/09/14/08`).
+  `site/public/media/films/tunisia/frame-*.jpg` are those frames cropped (1344×756 from 0,100) to remove the watermark
+  and labels; `loop-*.mp4` and `poster*.jpg` are 0:00–0:20 of part-07 (before the credits), watermark cropped.
+- Defender: `community-field.mp4` is letterboxed (picture rows 138–941). All Defender derivatives use crop 1700×800 from
+  (0,140). The preview/loop stop at 7.6 s: from 8 s the footage carries a burned-in place caption with GPS coordinates,
+  which must not be shown. Stills: frames at 1.5, 3.5, 5.6, 7.2, 11.5, 13.5, 15.2, 17.5 s. No place names are given.
+- Thumbnails `tunisia-yt.jpg`, `bizerte-yt.jpg`, `el-kef-yt.jpg`, `wildlife-wonders-yt.jpg`: letterbox removed.
+  They are served locally so no YouTube request is made before the visitor presses play.
+- Torda: its YouTube thumbnail (a razorbill, "Lost in the Med") is not shown until the client confirms it is Rabii's image.
+- Djerba: the eight photos carry no photographer credit until the client supplies one; captions only describe what is visible.
+- Sadeem and Radio Cap FM were removed from the homepage film list (they are appearances, not films).

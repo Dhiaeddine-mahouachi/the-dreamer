@@ -1,0 +1,48 @@
+---
+import { responsive } from '../lib/img';
+/** Film title page, framed: text on the left, key art in its own ratio on the right. */
+interface Props {
+  kicker?: string; title: string; subtitle?: string; dek?: string;
+  image?: string; alt?: string; video?: string; ratio?: '16x9' | '4x5' | 'scope'; caption?: string;
+  watch?: string;
+}
+const { kicker, title, subtitle, dek, image, alt = '', video, ratio = '16x9', caption, watch } = Astro.props;
+const r = image ? responsive(image) : undefined;
+---
+<section class:list={['fh', `fh--${ratio}`, { 'fh--text': !image }]}>
+  <div class="wrap grid">
+    <div class="text">
+      {kicker && <p class="kicker">{kicker}</p>}
+      <h1 class="display">{title}{subtitle && <span class="sub">{subtitle}</span>}</h1>
+      {dek && <p class="dek">{dek}</p>}
+      {watch && <p><a class="btn" href={watch}><span class="play" aria-hidden="true"></span>Watch</a></p>}
+    </div>
+    {image && r && (
+      <figure class="art">
+        <div class:list={['frame', `r-${ratio}`]}>
+          <img src={image} srcset={r.srcset} width={r.width} height={r.height}
+            sizes={ratio === '4x5' ? '(max-width: 880px) 100vw, 34vw' : '(max-width: 880px) 100vw, 55vw'}
+            alt={alt} fetchpriority="high" decoding="async" />
+          {video && <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={video} aria-hidden="true"></video>}
+        </div>
+        {caption && <figcaption class="caption">{caption}</figcaption>}
+      </figure>
+    )}
+  </div>
+</section>
+<style>
+  .fh { padding-top: calc(var(--header-h, 76px) + clamp(48px, 9vh, 120px)); padding-bottom: clamp(48px, 7vw, 112px); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: end; }
+  .text { grid-column: 1 / span 5; display: grid; gap: 22px; justify-items: start; }
+  .art { grid-column: 7 / -1; margin: 0; display: grid; gap: 12px; }
+  .fh--4x5 .text { grid-column: 1 / span 6; }
+  .fh--4x5 .art { grid-column: 8 / span 4; }
+  .fh--text .text { grid-column: 1 / span 9; }
+  .display { max-width: 14ch; }
+  .sub { display: block; margin-top: 0.3em; font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -0.005em; color: var(--stone-dim); }
+  .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 880px) {
+    .text, .art, .fh--4x5 .text, .fh--4x5 .art, .fh--text .text { grid-column: 1 / -1; }
+    .fh--4x5 .art { max-width: 78%; }
+  }
+</style>

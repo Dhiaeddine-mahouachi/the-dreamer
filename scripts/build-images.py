@@ -18,7 +18,7 @@ SITE = ROOT / "site"
 OUT = SITE / "public/media/r"
 MANIFEST = SITE / "src/data/images.json"
 WIDTHS = [480, 960, 1600, 2400]
-PATTERN = re.compile(r"""['"`](/(?:assets|media)/[^'"`\s]+?\.(?:jpe?g|png|webp))['"`]""", re.I)
+PATTERN = re.compile(r"""(?:['"`]|:\s)(/(?:assets|media)/[^'"`\s]+?\.(?:jpe?g|png|webp))""", re.I)
 
 
 def disk_path(url: str) -> Path:

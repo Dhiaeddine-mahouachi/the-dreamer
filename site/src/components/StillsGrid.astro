@@ -1,0 +1,38 @@
+---
+import { responsive } from '../lib/img';
+/** Stills with lightbox. Landscape: a wide lead frame, then pairs. Portrait: rows of four. */
+interface Still { src: string; alt: string; caption?: string; kind?: 'photo' | 'film-frame' }
+interface Props { stills: Still[]; portrait?: boolean }
+const { stills, portrait = false } = Astro.props;
+---
+<ul class:list={['stills', { 'stills--portrait': portrait }]}>
+  {stills.map((s, i) => {
+    const r = responsive(s.src);
+    const wide = !portrait && i % 3 === 0;
+    return (
+      <li class:list={{ wide }}>
+        <button class="item" data-lightbox={s.src} data-caption={s.caption ?? ''} aria-label={`View larger: ${s.alt}`}>
+          <span class:list={['frame', { 'r-4x5': portrait }]} data-reveal-image>
+            <img src={s.src} srcset={r.srcset} width={r.width} height={r.height} alt={s.alt} loading="lazy" decoding="async"
+              sizes={portrait ? '(max-width: 640px) 50vw, 25vw' : wide ? '100vw' : '(max-width: 640px) 100vw, 50vw'} />
+          </span>
+        </button>
+        {s.caption && <p class="caption">{s.caption}</p>}
+      </li>
+    );
+  })}
+</ul>
+<style>
+  .stills { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 64px) var(--gutter); }
+  .stills--portrait { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .wide { grid-column: 1 / -1; }
+  li { display: grid; gap: 12px; align-content: start; }
+  .item { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; }
+  .item .frame { display: block; }
+  .item img { transition: transform 1.2s var(--ease); }
+  .item:hover img { transform: scale(1.02); }
+  @media (max-width: 640px) {
+    .stills { grid-template-columns: 1fr; }
+    .stills--portrait { grid-template-columns: 1fr 1fr; }
+  }
+</style>

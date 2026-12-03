@@ -1,0 +1,119 @@
+---
+/**
+ * Film page — redesign/03-PAGE-BLUEPRINTS.md "Film".
+ * Title page → facts row → watch → story → stills → credits and sources → next film.
+ * Every value comes from src/content/films/*.md, which in turn cites source/CONTENT_SOURCES.md.
+ */
+import Base from '../../layouts/Base.astro';
+import HeroFilm from '../../components/HeroFilm.astro';
+import FilmHeroFramed from '../../components/FilmHeroFramed.astro';
+import YouTubeFacade from '../../components/YouTubeFacade.astro';
+import StillsGrid from '../../components/StillsGrid.astro';
+import CreditBlock from '../../components/CreditBlock.astro';
+import { responsive } from '../../lib/img';
+import { allFilms, filmHref, fullTitle, hasBody, typeLabel, type Film } from '../../lib/films';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const films = await allFilms();
+  return films.map((film, i) => ({ params: { slug: film.id }, props: { film, next: films[(i + 1) % films.length] } }));
+}
+interface Props { film: Film; next: Film }
+const { film, next } = Astro.props;
+const d = film.data;
+const { Content } = await render(film);
+const kicker = [typeLabel[d.type], d.year].filter(Boolean).join(' · ');
+const facts = [
+  ['Type', typeLabel[d.type]],
+  ['Year', d.year],
+  ['Runtime', d.runtime],
+  ['Rabii’s role', d.role],
+  [d.type === 'brand-film' ? 'Client' : 'With', d.partners.join(', ')],
+].filter(([, v]) => v) as [string, string | number][];
+const portrait = d.stills.length > 0 && (responsive(d.stills[0].src).height ?? 0) > (responsive(d.stills[0].src).width ?? 1);
+const nextImg = next.data.card ?? (next.data.hero.image ? { image: next.data.hero.image, alt: next.data.hero.alt } : undefined);
+const nr = nextImg ? responsive(nextImg.image) : undefined;
+const watchHref = d.youtube ? '#watch' : undefined;
+---
+<Base title={fullTitle(film)} description={d.logline} overlayHeader current="/films/" noindex={d.status === 'draft'}>
+  {d.hero.mode === 'full' && d.hero.image ? (
+    <HeroFilm height="tall" poster={d.hero.image} posterMobile={d.hero.imageMobile} posterAlt={d.hero.alt}
+      video={d.hero.video} videoMobile={d.hero.videoMobile}
+      kicker={kicker} title={d.title} dek={d.subtitle ? `${d.subtitle}. ${d.logline}` : d.logline}
+      primary={d.youtube ? { label: d.youtube.label, href: '#watch', play: true } : undefined}
+      credit={d.hero.caption} />
+  ) : (
+    <FilmHeroFramed kicker={kicker} title={d.title} subtitle={d.subtitle} dek={d.logline}
+      image={d.hero.image} alt={d.hero.alt} video={d.hero.video} ratio={d.hero.ratio} caption={d.hero.caption}
+      watch={watchHref} />
+  )}
+
+  <div class="wrap">
+    <dl class="facts">
+      {facts.map(([k, v]) => (<div><dt class="kicker">{k}</dt><dd>{v}</dd></div>))}
+    </dl>
+  </div>
+
+  {d.youtube && (
+    <section id="watch" class="section--tight wrap watch">
+      <YouTubeFacade id={d.youtube.id} title={fullTitle(film)} poster={d.youtube.poster} label={d.youtube.label === 'Watch the trailer' ? 'Play trailer' : 'Play film'} />
+      <p class="caption">{d.youtube.label === 'Watch the trailer' ? 'Trailer' : 'Full film'}, published on the {d.youtube.channel} YouTube channel. Plays with sound when you press play.</p>
+    </section>
+  )}
+
+  {hasBody(film) && (
+    <section class="section--tight wrap story">
+      <p class="kicker" data-reveal>About the {d.type === 'field-story' ? 'story' : 'film'}</p>
+      <div class="prose" data-reveal><Content /></div>
+    </section>
+  )}
+
+  {d.stills.length > 0 && (
+    <section class="section--tight wrap">
+      <p class="kicker block-label">{d.stills.every((s) => s.kind === 'film-frame') ? 'Film frames' : 'Photographs'}</p>
+      <StillsGrid stills={d.stills} portrait={portrait} />
+    </section>
+  )}
+
+  {(d.credits.length > 0 || d.sources.length > 0) && (
+    <section class="section--tight wrap">
+      <CreditBlock credits={d.credits} sources={d.sources} title={d.credits.length ? 'Credits' : 'Sources'} />
+    </section>
+  )}
+
+  <section class="section wrap next">
+    <a class="next-link" href={filmHref(next)}>
+      <span class="next-text">
+        <span class="kicker">Next</span>
+        <span class="h1">{next.data.title}</span>
+        <span class="meta">{[typeLabel[next.data.type], next.data.year].filter(Boolean).join(' · ')}</span>
+      </span>
+      {nextImg && nr && (
+        <span class="frame r-16x9 next-img"><img src={nextImg.image} srcset={nr.srcset} width={nr.width} height={nr.height}
+          sizes="(max-width: 880px) 100vw, 40vw" alt="" loading="lazy" decoding="async" /></span>
+      )}
+    </a>
+    <a class="link" href="/films/">All films</a>
+  </section>
+</Base>
+
+<style>
+  .facts { margin: 0; display: flex; flex-wrap: wrap; gap: 0 clamp(32px, 5vw, 80px); border-top: 1px solid var(--ink-2); padding-top: 20px; }
+  .facts div { display: grid; gap: 6px; padding-bottom: 12px; }
+  .facts dd { margin: 0; font-family: var(--serif); font-size: 1.125rem; }
+  .watch { display: grid; gap: 14px; scroll-margin-top: 96px; }
+  .story { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 20px; }
+  .story .kicker { grid-column: 1 / span 3; padding-top: 0.5em; }
+  .story .prose { grid-column: 4 / span 7; font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem); line-height: 1.65; }
+  .block-label { margin-bottom: 28px; }
+  .next { display: grid; gap: 32px; justify-items: start; border-top: 1px solid var(--ink-2); }
+  .next-link { width: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 24px; align-items: end; }
+  .next-text { grid-column: 1 / span 6; display: grid; gap: 14px; }
+  .next-img { grid-column: 7 / -1; }
+  .next-img img { transition: transform 1.2s var(--ease); }
+  .next-link:hover .h1 { color: var(--olive); }
+  .next-link:hover img { transform: scale(1.02); }
+  @media (max-width: 880px) {
+    .story .kicker, .story .prose, .next-text, .next-img { grid-column: 1 / -1; }
+  }
+</style>

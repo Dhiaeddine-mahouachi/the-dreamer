@@ -44,7 +44,8 @@ const { video, videoMobile, poster, posterMobile, posterAlt = '', kicker, title,
   /* watermark is cropped out of the encoded loop itself (see source/CONTENT_SOURCES.md) */
   .media video { opacity: 0; transition: opacity 1.2s var(--ease); }
   .media video.is-playing { opacity: 1; }
-  .media::after { content: ''; position: absolute; inset: 0; background: var(--scrim); }
+  .media::after { content: ''; position: absolute; inset: 0; background: var(--scrim-top), var(--scrim); }
+  .hero--tall .media::after { background: var(--scrim-top), linear-gradient(to right, rgb(8 10 9 / 0.5), transparent 55%), var(--scrim); }
   .content { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
     align-items: end; padding-bottom: clamp(40px, 7vh, 88px); }
   .text { grid-column: 1 / span 7; display: grid; gap: 20px; }
@@ -56,7 +57,7 @@ const { video, videoMobile, poster, posterMobile, posterAlt = '', kicker, title,
   .sound { background: none; border: 0; padding: 0; cursor: pointer; text-transform: uppercase; letter-spacing: var(--track-ui); font-size: 0.75rem; }
   .sound:hover { color: var(--stone); }
   @media (max-width: 880px) {
-    .media::after { background: linear-gradient(to top, rgb(8 10 9 / 0.9) 0%, rgb(8 10 9 / 0.6) 45%, transparent 75%); }
+    .media::after, .hero--tall .media::after { background: var(--scrim-top), linear-gradient(to top, rgb(8 10 9 / 0.9) 0%, rgb(8 10 9 / 0.6) 45%, transparent 75%); }
     .text { grid-column: 1 / -1; }
     .aside { grid-column: 1 / -1; justify-self: start; text-align: left; justify-items: start; margin-top: 28px; }
   }

@@ -1,13 +1,20 @@
 ---
-interface Props { credits: { role: string; name: string }[]; title?: string; source?: string }
-const { credits, title = 'Credits', source } = Astro.props;
+interface Props { credits: { role: string; name: string }[]; title?: string; sources?: string[] }
+const { credits, title = 'Credits', sources = [] } = Astro.props;
+const host = (u: string) => new URL(u).hostname.replace('www.', '');
 ---
 <section class="credits">
   <p class="kicker">{title}</p>
-  <dl>
-    {credits.map((c) => (<div><dt>{c.role}</dt><dd>{c.name}</dd></div>))}
-  </dl>
-  {source && <p class="caption">Source: <a class="src" href={source} target="_blank" rel="noopener">{new URL(source).hostname.replace('www.', '')}</a></p>}
+  {credits.length > 0 && (
+    <dl>
+      {credits.map((c) => (<div><dt>{c.role}</dt><dd>{c.name}</dd></div>))}
+    </dl>
+  )}
+  {sources.length > 0 && (
+    <p class="caption">{sources.length > 1 ? 'Sources' : 'Source'}: {sources.map((s, i) => (
+      <>{i > 0 && ', '}<a class="src" href={s} target="_blank" rel="noopener">{host(s)}</a></>
+    ))}</p>
+  )}
 </section>
 <style>
   .credits { display: grid; gap: 24px; }

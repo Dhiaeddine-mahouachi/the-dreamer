@@ -3,13 +3,31 @@ title: Blue Future
 type: documentary
 role: Co-filmmaker
 partners: [WWF, COGITO]
-logline: A WWF documentary about people whose work depends on the sea, including Rania's story in Tunisia.  # TODO(client): approve
-youtubeId: OyaSu8oF-D8
+logline: Three Mediterranean stories about sustainable work tied to the sea, including Rania’s story in Tunisia.
+youtube: { id: OyaSu8oF-D8, channel: WWF Mediterranean, label: Watch the trailer, poster: /media/films/blue-future-yt.jpg }
+hero:
+  mode: framed
+  image: /media/films/blue-future-yt.jpg
+  alt: Blue Future poster, a profile silhouette filled with sea
+  ratio: 16x9
+  caption: Poster.
+card:
+  image: /media/films/blue-future-yt.jpg
+  alt: Blue Future poster, a profile silhouette filled with sea
+credits:
+  - { role: Filmmaker, name: Ante Gugić }
+  - { role: Filmmaker, name: Rabii Ben Brahim }
+  - { role: Filmmaker, name: Emanuele Quartarone }
+  - { role: Filmmaker, name: Beatrice Surano }
+  - { role: Produced by, name: WWF with COGITO }
 sources:
   - https://www.wwf.it/area-stampa/blue-future-il-documentario-wwf-sui-lavori-blu/
-order: 2
+order: 3
 status: draft
 ---
 
-TODO(client): year, runtime, full credit list as it should appear, and whether the full film can be embedded
-(only the trailer is public).
+A WWF documentary in three stories from around the Mediterranean: people whose work depends on the sea, in tourism,
+fishing and renewable energy. One of them is Rania’s story, in Tunisia.
+
+<!-- TODO(client): year, runtime, and whether the full film can be embedded
+(only the trailer is public). -->

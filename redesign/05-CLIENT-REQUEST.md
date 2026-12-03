@@ -43,6 +43,13 @@ cinematic the site can be. Could you send us the following via a shared Drive/We
 15. Approval of the logo treatment on the new site (elephant symbol + "THE DREAMER" set in type).
 16. Confirmation of the four services listed on the homepage.
 
+**Added after the film pages**
+17. For each film: year and runtime (only Wildlife Wonders 2025 and the 6-minute Tunisia film are known), and Rabii's role
+    on Wildlife Wonders, Defender, Bizerte and El Kef.
+18. Torda: should the site call it "Torda" or "Lost in the Med"? Is the razorbill thumbnail Rabii's own image?
+19. Djerba: is the place right, which project were these photos taken for, what year, and who took them?
+20. Defender: the year, and place names for the locations in the film, if you are happy to share them.
+
 Thank you — with these, we can make it feel like a film, not a portfolio.
 
 ---

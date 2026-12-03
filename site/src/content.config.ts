@@ -18,20 +18,34 @@ const films = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/films' }),
   schema: z.object({
     title: z.string(),
+    subtitle: z.string().optional(),         // from the film's own title card / YouTube title
     year: z.number().int().optional(),
-    type: z.enum(['documentary', 'commissioned', 'short', 'series']),
-    role: z.string().optional(),            // Rabii's role, e.g. "Director", "Co-filmmaker"
+    type: z.enum(['documentary', 'place-film', 'brand-film', 'field-story']),
+    role: z.string().optional(),             // Rabii's role, only when documented
     partners: z.array(z.string()).default([]),
-    runtime: z.string().optional(),          // "24 min"
+    runtime: z.string().optional(),          // "6 min"
     logline: z.string(),
-    youtubeId: z.string().optional(),
-    hero: still.optional(),
-    preview: z.string().optional(),          // short muted loop for hover / hero
+    youtube: z.object({
+      id: z.string(),
+      channel: z.string(),                   // whose channel publishes it
+      label: z.string().default('Watch the film'),
+      poster: z.string().optional(),
+    }).optional(),
+    hero: z.object({
+      mode: z.enum(['full', 'framed']),
+      image: z.string().optional(),
+      imageMobile: z.string().optional(),
+      alt: z.string().default(''),
+      video: z.string().optional(),
+      videoMobile: z.string().optional(),
+      ratio: z.enum(['16x9', '4x5', 'scope']).default('16x9'),
+      caption: z.string().optional(),
+    }),
+    card: z.object({ image: z.string(), alt: z.string(), preview: z.string().optional() }).optional(),
     stills: z.array(still).default([]),
     credits: z.array(credit).default([]),
     sources: z.array(z.url()).default([]),
     order: z.number().default(100),
-    featured: z.boolean().default(false),
     status: z.enum(['draft', 'published']).default('draft'),
   }),
 });
