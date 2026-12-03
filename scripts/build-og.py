@@ -20,6 +20,9 @@ PAGES = {  # page -> (image, vertical focus 0..1)
     "about": ("/media/about/wildlife-poster.jpg", 0.45),
     "impact": ("/media/impact/fieldwork-poster.jpg", 0.5),
     "contact": ("/media/films/defender/still-5-6.jpg", 0.5),
+    "stories": ("/assets/documentaries-poster.jpg", 0.5),
+    "species": ("/assets/photography/573570378.jpg", 0.4),
+    "places": ("/media/films/tunisia/frame-02.jpg", 0.5),
 }
 
 
@@ -46,6 +49,11 @@ def main() -> None:
         hero = re.search(r"^hero:[\s\S]*?\n\s+image:\s*(\S+)", fm, re.M)
         url = (card or hero).group(1) if (card or hero) else PAGES["default"][0]
         cover(disk(url), OUT / f"film-{md.stem}.jpg", 0.1 if "-yt." in url else 0.4 if "4x5" in fm or "djerba" in url else 0.5)
+    # Field notes: their lead image (AUDIT step 93).
+    for md in sorted((SITE / "src/content/stories").glob("*.md")):
+        lead = re.search(r"^lead:\s*\{\s*src:\s*(\S+?),", md.read_text(encoding="utf-8"), re.M)
+        if lead:
+            cover(disk(lead.group(1)), OUT / f"story-{md.stem}.jpg", 0.45)
     print(sorted(p.name for p in OUT.iterdir()))
 
 

@@ -10,7 +10,10 @@ import FilmHeroFramed from '../../components/FilmHeroFramed.astro';
 import YouTubeFacade from '../../components/YouTubeFacade.astro';
 import StillsGrid from '../../components/StillsGrid.astro';
 import CreditBlock from '../../components/CreditBlock.astro';
+import RegionMap from '../../components/RegionMap.astro';
+import SpeciesBox from '../../components/SpeciesBox.astro';
 import { responsive } from '../../lib/img';
+import { placeById, mappable } from '../../data/places';
 import { allFilms, filmHref, fullTitle, hasBody, typeLabel, type Film } from '../../lib/films';
 import { render } from 'astro:content';
 
@@ -23,13 +26,23 @@ const { film, next } = Astro.props;
 const d = film.data;
 const { Content } = await render(film);
 const kicker = [typeLabel[d.type], d.year].filter(Boolean).join(', ');
+// Fact panel (AUDIT step 31): every row is optional and hidden when unknown.
+const places = d.filmedIn.map((id) => placeById[id]).filter(Boolean);
 const facts = [
   ['Type', typeLabel[d.type]],
   ['Year', d.year],
   ['Runtime', d.runtime],
   ['Rabii’s role', d.role],
-  [d.type === 'brand-film' ? 'Client' : 'With', d.partners.join(', ')],
+  ['Commissioned by', d.commissioner],
+  [d.type === 'brand-film' ? 'Client' : 'With', d.commissioner ? '' : d.partners.join(', ')],
+  ['Filmed in', places.map((p) => p.name).join(', ')],
+  ['Language', d.language],
+  ['Available on', d.youtube ? `YouTube, ${d.youtube.channel}` : ''],
 ].filter(([, v]) => v) as [string, string | number][];
+const mapIds = d.filmedIn.filter((id) => mappable.some((p) => p.id === id));
+const thin = !hasBody(film) && d.stills.length === 0;
+const [bleed, ...restStills] = d.stills.length >= 4 && d.stills[0].kind === 'film-frame' ? d.stills : [undefined, ...d.stills];
+const br = bleed ? responsive(bleed.src) : undefined;
 const portrait = d.stills.length > 0 && (responsive(d.stills[0].src).height ?? 0) > (responsive(d.stills[0].src).width ?? 1);
 const nextImg = next.data.card ?? (next.data.hero.image ? { image: next.data.hero.image, alt: next.data.hero.alt } : undefined);
 const nr = nextImg ? responsive(nextImg.image) : undefined;
@@ -38,6 +51,11 @@ const playerInHero = d.hero.mode === 'framed' && !!d.youtube && !d.hero.video;
 const watchHref = d.youtube && !playerInHero ? '#watch' : undefined;
 const watchCaption = d.youtube && `${d.youtube.label === 'Watch the trailer' ? 'Trailer' : 'Full film'}, published on YouTube by ${d.youtube.channel}. Plays with sound when you press play.`;
 const ogImage = `/media/og/film-${film.id}.jpg`;
+// Meta description (AUDIT step 91): the logline plus the facts we have, never padded with claims.
+const description = [d.logline, [typeLabel[d.type], d.year, d.runtime].filter(Boolean).join(', ') + '.',
+  places.length ? `Filmed in ${places.map((p) => p.name).join(', ')}.` : '',
+  d.partners.length ? `With ${d.partners.join(' and ')}.` : '',
+  'By The Dreamer, Rabii Ben Brahim, Tunisian wildlife and documentary filmmaker.'].filter(Boolean).join(' ');
 const site = Astro.site ?? new URL('https://fifty.ink');
 // schema.org VideoObject: only documented values. TODO(client): uploadDate per film (required by Google for video rich results).
 const videoLd = d.youtube ? [{
@@ -49,9 +67,16 @@ const videoLd = d.youtube ? [{
   ...(d.runtime ? { duration: `PT${parseInt(d.runtime)}M` } : {}),
   ...(d.credits.some((c) => /director|film by/i.test(c.role)) ? { director: { '@type': 'Person', name: 'Rabii Ben Brahim' } } : {}),
   ...(d.year ? { dateCreated: String(d.year) } : {}),
+  ...(d.uploadDate ? { uploadDate: d.uploadDate } : {}),
 }] : [];
+// Screenings as schema.org Event, only when the date is a real day (YYYY-MM-DD).
+const eventLd = d.screenings.filter((e) => e.date && /^\d{4}-\d{2}-\d{2}$/.test(e.date)).map((e) => ({
+  '@context': 'https://schema.org', '@type': 'ScreeningEvent', name: `${d.title}: ${e.event}`, startDate: e.date,
+  location: { '@type': 'Place', name: e.place }, workPresented: { '@type': 'Movie', name: fullTitle(film) },
+}));
+const nextMeta = [typeLabel[next.data.type], next.data.year, next.data.runtime].filter(Boolean).join(', ');
 ---
-<Base title={fullTitle(film)} description={d.logline} image={ogImage} type="video.movie" jsonLd={videoLd} overlayHeader current="/films/" noindex={d.status === 'draft'}>
+<Base title={fullTitle(film)} description={description} image={ogImage} type="video.movie" jsonLd={[...videoLd, ...eventLd]} overlayHeader current="/films/" noindex={d.status === 'draft'}>
   {d.hero.mode === 'full' && d.hero.image ? (
     <HeroFilm height="tall" poster={d.hero.image} posterMobile={d.hero.imageMobile} posterAlt={d.hero.alt}
       video={d.hero.video} videoMobile={d.hero.videoMobile}
@@ -61,19 +86,13 @@ const videoLd = d.youtube ? [{
   ) : (
     <FilmHeroFramed kicker={kicker} title={d.title} subtitle={d.subtitle} dek={d.logline}
       image={d.hero.image} alt={d.hero.alt} video={d.hero.video} ratio={d.hero.ratio} caption={playerInHero ? watchCaption : d.hero.caption}
-      watch={watchHref}>
+      watch={watchHref} stacked={thin}>
       {playerInHero && d.youtube && (
         <YouTubeFacade slot="player" eager id={d.youtube.id} title={fullTitle(film)} poster={d.youtube.poster}
           label={d.youtube.label === 'Watch the trailer' ? 'Play trailer' : 'Play film'} />
       )}
     </FilmHeroFramed>
   )}
-
-  {facts.length > 1 && <div class="wrap">
-    <dl class="facts">
-      {facts.map(([k, v]) => (<div><dt class="kicker">{k}</dt><dd>{v}</dd></div>))}
-    </dl>
-  </div>}
 
   {d.youtube && !playerInHero && (
     <section id="watch" class="section--tight wrap watch">
@@ -82,17 +101,76 @@ const videoLd = d.youtube ? [{
     </section>
   )}
 
-  {hasBody(film) && (
+  {(facts.length > 1 || hasBody(film)) && (
     <section class="section--tight wrap story">
-      <p class="kicker" data-reveal>About the {d.type === 'field-story' ? 'story' : 'film'}</p>
-      <div class="prose" data-reveal><Content /></div>
+      {facts.length > 1 && (
+        <dl class="facts">
+          {facts.map(([k, v]) => (<div><dt class="kicker">{k}</dt><dd>{v}</dd></div>))}
+        </dl>
+      )}
+      {hasBody(film) && <div class="prose" data-reveal><Content /></div>}
+      {(d.species.length > 0 || mapIds.length > 0) && (
+        <aside class="side">
+          {d.species.map((id) => <SpeciesBox id={id} />)}
+          {mapIds.length > 0 && <RegionMap only={mapIds} compact label={`Map of the places in ${d.title}`} />}
+        </aside>
+      )}
     </section>
   )}
 
-  {d.stills.length > 0 && (
+  {d.making && (
+    <section class="section--tight wrap making">
+      <h2 class="h2">How it was made</h2>
+      <dl class="facts">
+        {([['Kit', d.making.kit], ['Crew', d.making.crew], ['Days in the field', d.making.days], ['Season', d.making.season]] as [string, string | undefined][])
+          .filter(([, v]) => v).map(([k, v]) => (<div><dt class="kicker">{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+      {d.making.note && <p class="prose">{d.making.note}</p>}
+    </section>
+  )}
+
+  {bleed && br && (
+    <figure class="bleed-still">
+      <button class="item" data-lightbox={bleed.src} data-caption={bleed.caption ?? ''} aria-label={`View larger: ${bleed.alt}`}>
+        <img src={bleed.src} srcset={br.srcset} width={br.width} height={br.height} sizes="100vw" alt={bleed.alt} loading="lazy" decoding="async" />
+      </button>
+      {bleed.caption && <figcaption class="wrap caption">{bleed.caption}</figcaption>}
+    </figure>
+  )}
+
+  {restStills.filter(Boolean).length > 0 && (
     <section class="section--tight wrap">
-      <p class="kicker block-label">{d.stills.every((s) => s.kind === 'film-frame') ? 'Film frames' : 'Photographs'}</p>
-      <StillsGrid stills={d.stills} portrait={portrait} />
+      <h2 class="h3 block-label">{d.stills.every((s) => s.kind === 'film-frame')
+        ? `${d.stills.length} frames from the film`
+        : `${d.stills.length} photographs from the shoot`}</h2>
+      <StillsGrid stills={restStills.filter(Boolean) as typeof d.stills} portrait={portrait} />
+    </section>
+  )}
+
+  {(d.screenings.length > 0 || d.press.length > 0) && (
+    <section class="section--tight wrap record">
+      {d.screenings.length > 0 && (
+        <div>
+          <h2 class="h3">Screenings</h2>
+          <ul class="rows">
+            {d.screenings.map((e) => (
+              <li><span class="meta num">{e.date ?? ''}</span><span class="t">{e.event}</span><span class="meta">{e.place}</span>
+                {e.href && <a class="link" href={e.href} target="_blank" rel="noopener">Source</a>}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {d.press.length > 0 && (
+        <div>
+          <h2 class="h3">Press</h2>
+          <ul class="rows">
+            {d.press.map((pr) => (
+              <li><span class="meta num">{pr.date ?? ''}</span><a class="t" href={pr.href} target="_blank" rel="noopener" lang={pr.lang === 'In French' ? 'fr' : pr.lang === 'In Italian' ? 'it' : undefined}>{pr.title}</a>
+                <span class="meta">{pr.outlet}{pr.lang && `, ${pr.lang.replace('In ', 'in ')}`}</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   )}
 
@@ -107,7 +185,7 @@ const videoLd = d.youtube ? [{
       <span class="next-text">
         <span class="kicker">Next</span>
         <span class="h1">{next.data.title}</span>
-        <span class="meta">{[typeLabel[next.data.type], next.data.year].filter(Boolean).join(', ')}</span>
+        <span class="meta">{nextMeta}</span>
       </span>
       {nextImg && nr && (
         <span class="frame r-16x9 next-img"><img src={nextImg.image} srcset={nr.srcset} width={nr.width} height={nr.height}
@@ -119,14 +197,30 @@ const videoLd = d.youtube ? [{
 </Base>
 
 <style>
-  .facts { margin: 0; display: flex; flex-wrap: wrap; gap: 0 clamp(32px, 5vw, 80px); border-top: 1px solid var(--ink-2); padding-top: 20px; }
-  .facts div { display: grid; gap: 6px; padding-bottom: 12px; }
+  .facts { margin: 0; display: grid; gap: 0; align-content: start; }
+  .facts div { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--ink-2); }
   .facts dd { margin: 0; font-family: var(--serif); font-size: 1.125rem; }
   .watch { display: grid; gap: 14px; scroll-margin-top: 96px; }
-  .story { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 20px; }
-  .story .kicker { grid-column: 1 / span 3; padding-top: 0.5em; }
-  .story .prose { grid-column: 4 / span 7; font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem); line-height: 1.65; }
+  .story { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: start; }
+  .story .facts { grid-column: 1 / span 3; }
+  .story .prose { grid-column: 4 / span 6; font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem); line-height: 1.65; }
+  .story .side { grid-column: 10 / -1; display: grid; gap: 32px; }
+  .story:not(:has(.prose)) .facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; column-gap: clamp(32px, 5vw, 80px); }
+  .story:not(:has(.prose)) .side { grid-column: 1 / span 4; }
+  .making { display: grid; gap: 24px; border-top: 1px solid var(--ink-2); }
+  .making .facts { display: flex; flex-wrap: wrap; column-gap: clamp(32px, 5vw, 80px); }
+  .bleed-still { margin: 0 0 clamp(24px, 3vw, 48px); display: grid; gap: 12px; }
+  .bleed-still .item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .bleed-still img { width: 100%; max-height: 88vh; object-fit: cover; }
   .block-label { margin-bottom: 28px; }
+  .record { display: grid; grid-template-columns: 1fr 1fr; gap: 48px var(--gutter); border-top: 1px solid var(--ink-2); }
+  .record > div { display: grid; gap: 16px; align-content: start; }
+  .record > div:only-child { grid-column: 1 / -1; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { display: grid; grid-template-columns: 9em 1fr; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--ink-2); }
+  .rows .t { grid-column: 2; font-family: var(--serif); font-size: 1.0625rem; }
+  .rows .meta:not(.num), .rows .link { grid-column: 2; justify-self: start; }
+  a.t:hover { color: var(--olive); }
   .next { display: grid; gap: 32px; justify-items: start; border-top: 1px solid var(--ink-2); }
   .next-link { width: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 24px; align-items: end; }
   .next-text { grid-column: 1 / span 6; display: grid; gap: 14px; }
@@ -134,7 +228,15 @@ const videoLd = d.youtube ? [{
   .next-img img { transition: transform 1.2s var(--ease); }
   .next-link:hover .h1 { color: var(--olive); }
   .next-link:hover img { transform: scale(1.02); }
+  @media (max-width: 1100px) {
+    .story .facts { grid-column: 1 / span 4; }
+    .story .prose { grid-column: 5 / -1; }
+    .story .side { grid-column: 1 / span 6; }
+  }
   @media (max-width: 880px) {
-    .story .kicker, .story .prose, .next-text, .next-img { grid-column: 1 / -1; }
+    .story .facts, .story .prose, .story .side, .next-text, .next-img { grid-column: 1 / -1; }
+    .record { grid-template-columns: 1fr; }
+    .rows li { grid-template-columns: 1fr; }
+    .rows .t, .rows .meta:not(.num), .rows .link { grid-column: 1; }
   }
 </style>

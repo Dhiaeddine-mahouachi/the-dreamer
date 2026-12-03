@@ -1,0 +1,38 @@
+---
+/**
+ * Tunisia, with the places in the work as region dots (AUDIT step 79). No coordinates are printed and no habitat
+ * is located (CLAUDE.md rule 4). `only` limits the dots to some place ids (e.g. the places in one film).
+ */
+import { W, H, outline, project } from '../data/tunisia-map';
+import { mappable } from '../data/places';
+interface Props { only?: string[]; label?: string; compact?: boolean }
+const { only, label = 'Map of Tunisia showing the places named in the work', compact = false } = Astro.props;
+const list = mappable.filter((p) => !only || only.includes(p.id));
+// Places that share a dot (Cap Blanc is beside Bizerte) get one label.
+const dots = new Map<string, { x: number; y: number; names: string[] }>();
+for (const p of list) {
+  const [x, y] = project(p.lon, p.lat); const k = `${x},${y}`;
+  dots.has(k) ? dots.get(k)!.names.push(p.name) : dots.set(k, { x, y, names: [p.name] });
+}
+const top = compact ? 0 : 0, h = compact ? 260 : H;
+---
+<figure class:list={['rmap', { compact }]}>
+  <svg viewBox={`0 ${top} ${W} ${h}`} role="img" aria-label={`${label}: ${list.map((p) => p.name).join(', ')}.`}>
+    <path d={outline} class="land" />
+    {[...dots.values()].map((d) => (
+      <g class="pt">
+        <circle cx={d.x} cy={d.y} r="4.5" />
+        <text x={d.x + (d.x > 300 ? -9 : 9)} y={d.y + 4} text-anchor={d.x > 300 ? 'end' : 'start'}>{d.names.join(' · ')}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption class="caption">Places are shown at town or region level only.</figcaption>
+</figure>
+<style>
+  .rmap { margin: 0; display: grid; gap: 12px; }
+  svg { width: 100%; height: auto; max-height: 80vh; overflow: visible; }
+  .compact svg { max-height: none; }
+  .land { fill: var(--ink-1); stroke: var(--stone-faint); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  circle { fill: var(--olive); }
+  text { fill: var(--stone); font-family: var(--sans); font-size: 13px; font-stretch: 92%; }
+</style>

@@ -5,6 +5,7 @@ interface Props { id: string; title: string; poster?: string; label?: string; ea
 const { id, title, eager = false, sizes = '(max-width: 880px) 100vw, 60vw', label = 'Play film', poster = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` } = Astro.props;
 ---
 <div class="yt frame r-16x9" data-yt={id} data-yt-title={title}>
+  {poster === 'none' && <span class="card" aria-hidden="true"><span class="card-t">{title}</span><span class="card-m">The Dreamer Wild and Free, on YouTube</span></span>}
   {poster !== 'none' && <img src={poster} srcset={poster.startsWith('/') ? responsive(poster).srcset : undefined} sizes={sizes} alt="" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />}
   <button class="play" aria-label={`Play ${title}`}>
     <span class="row"><span class="tri" aria-hidden="true"></span><span class="lbl">{label}</span></span>
@@ -12,6 +13,10 @@ const { id, title, eager = false, sizes = '(max-width: 880px) 100vw, 60vw', labe
 </div>
 <style>
   .yt { background: var(--ink-1); }
+  /* No approved poster yet: a plain title card, never an empty box (AUDIT step 41). */
+  .card { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 10px; border: 1px solid var(--ink-2); }
+  .card-t { font-family: var(--serif); font-size: clamp(2.5rem, 2rem + 3vw, 5rem); letter-spacing: -0.02em; color: var(--stone); }
+  .card-m { font-size: var(--fs-caption); color: var(--stone-dim); font-stretch: 92%; }
   .yt img { opacity: 0.85; transition: opacity var(--t-fast); }
   .yt:hover img { opacity: 1; }
   .play { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: clamp(20px, 3vw, 40px); background: linear-gradient(to top, rgb(8 10 9 / 0.6), transparent 45%); border: 0; cursor: pointer; color: var(--stone); }

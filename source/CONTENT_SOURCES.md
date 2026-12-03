@@ -192,3 +192,32 @@ Nothing was copied from it unchecked. Each fact used on the site was re-checked 
   `assets/documentaries-poster.jpg` as a full-width still. Captions describe only what is visible; places unknown.
 - Not used: collages with children's faces (`assets/impact/photography-workshop.webp`, `field-mentoring.webp`),
   pending consent; vertical clips with a watermark or burned-in Arabic text.
+
+## Phase 8: the 100-step audit (December 2026)
+
+Sources re-read on 3 December 2026 for the new content:
+- **WWF Italia press release**, published 28 Oct 2021 (from the page's `datePublished`): three young protagonists from
+  Croatia, Tunisia and Italy. Marina, a researcher, rebuilding langoustine (*scampo*) stocks. Rania, an entrepreneur
+  launching ecotourism on Tunisia's northern coast. Simone, an engineer working on wave and current energy. The release
+  was timed with COP26. Subtitles in English, French, Spanish, Greek, Turkish, Italian and Croatian. Written and shot by
+  Ante Gugić, Rabii Ben Brahim, Emanuele Quartarone and Beatrice Surano. Financed by The COGITO Project (MedPAN,
+  Conservatoire du littoral, PIM, WWF Mediterranean). Mediterranean sea-linked activities: about 450 billion US
+  dollars a year. https://www.wwf.it/area-stampa/blue-future-il-documentario-wwf-sui-lavori-blu/
+- **WebManagerCenter**, 6 Oct 2021, page title « "Blue Future", un documentaire sur l'avenir bleu durable en
+  Méditerranée ». It gives:
+  - the release date, 28 October 2021;
+  - Rabii's motto « ne jamais cesser d'explorer », and "camera and backpack";
+  - "Marina, Rania et Simone ne se connaissent pas…";
+  - COGITO pilot sites in Tunisia: Galite, Zembra, Cap Bon, Kuriat and the bay of Monastir, Gremdi, Tabarka;
+  - Mediterranean warming 20% faster than the global average;
+  - 730 tonnes of plastic reaching the sea a day.
+- **Jninet El Hafsia**: the community garden's own page title, "Jninet El Hafsia - Community Garden".
+- **Places** (`src/data/places.ts`): names from the Tunisia film's on-screen labels, film titles and CinémaJet.
+  Map dots are at town or cape level, from public gazetteer positions rounded to 0.1°. No wildlife site is located.
+- **Species** (`src/data/species.ts`): identified from the photographs only where unambiguous, for example lion,
+  leopard, savanna elephant and black-winged stilt. The others are named only as far as the picture allows, such as
+  owl or ibis. The otter in Wildlife Wonders is listed as the Eurasian otter, the only otter species in Tunisia.
+  IUCN categories are the global Red List assessments. TODO(client): confirm every identification in the photo sheet.
+- **Field notes** (`src/content/stories/`): written only from the sources listed in each note; `status: draft`
+  (live, `noindex`) until Rabii approves them.
+- **Tunisia map outline**: Natural Earth 1:10m via the `world-atlas` package (public domain), projected once.

@@ -45,7 +45,40 @@ const films = defineCollection({
     stills: z.array(still).default([]),
     credits: z.array(credit).default([]),
     sources: z.array(z.url()).default([]),
+    // Editorial data (AUDIT-100-STEPS §4). All optional: empty rows are hidden, never guessed.
+    commissioner: z.string().optional(),     // who commissioned or produced it
+    filmedIn: z.array(z.string()).default([]),// place ids from src/data/places.ts (region level only)
+    species: z.array(z.string()).default([]),// species ids from src/data/species.ts
+    language: z.string().optional(),
+    uploadDate: z.string().optional(),       // YYYY-MM-DD, the YouTube publish date (VideoObject)
+    making: z.object({                       // "How it was made", only from the client's answers
+      kit: z.string().optional(),
+      crew: z.string().optional(),
+      days: z.string().optional(),
+      season: z.string().optional(),
+      note: z.string().optional(),
+    }).optional(),
+    screenings: z.array(z.object({ date: z.string().optional(), event: z.string(), place: z.string(), href: z.url().optional() })).default([]),
+    press: z.array(z.object({ outlet: z.string(), title: z.string(), date: z.string().optional(), lang: z.string().optional(), href: z.url() })).default([]),
     order: z.number().default(100),
+    status: z.enum(['draft', 'published']).default('draft'),
+  }),
+});
+
+/** Field notes: long-form, datelined stories (AUDIT-100-STEPS §6). Same truth rules as films. */
+const stories = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/stories' }),
+  schema: z.object({
+    title: z.string(),
+    dek: z.string(),
+    dateline: z.string(),                    // "Zaghouan, September 2026"
+    date: z.coerce.date(),
+    byline: z.string().default('Rabii Ben Brahim'),
+    lead: still,
+    film: z.string().optional(),             // film id
+    places: z.array(z.string()).default([]),
+    species: z.array(z.string()).default([]),
+    sources: z.array(z.url()).default([]),
     status: z.enum(['draft', 'published']).default('draft'),
   }),
 });
@@ -61,4 +94,4 @@ const photoSeries = defineCollection({
   }),
 });
 
-export const collections = { films, photoSeries };
+export const collections = { films, photoSeries, stories };

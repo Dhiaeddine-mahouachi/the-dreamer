@@ -79,17 +79,45 @@ if (!reduce && window.matchMedia('(hover: hover)').matches) {
   });
 }
 
-// Lightbox
+// Lightbox (structured caption, shareable #hash, arrow keys)
 const dlg = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
 if (dlg) {
   const img = dlg.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
-  const cap = dlg.querySelector<HTMLElement>('[data-lightbox-cap]')!;
+  const q = (k: string) => dlg.querySelector<HTMLElement>(`[data-lb-${k}]`)!;
+  const prev = q('prev'), next = q('next');
+  let items: HTMLElement[] = []; let at = -1; let opener: HTMLElement | null = null;
+  const visible = () => Array.from(document.querySelectorAll<HTMLElement>('[data-lightbox]')).filter((el) => !el.closest('[hidden]'));
+  const show = (trg: HTMLElement) => {
+    items = visible(); at = items.indexOf(trg);
+    img.src = trg.dataset.lightbox!; img.alt = trg.querySelector('img')?.alt ?? '';
+    q('what').textContent = trg.dataset.caption ?? '';
+    q('latin').textContent = trg.dataset.latin ?? '';
+    q('place').textContent = trg.dataset.place ?? '';
+    q('story').textContent = trg.dataset.story ?? '';
+    q('credit').textContent = trg.dataset.credit ?? '';
+    prev.hidden = at <= 0; next.hidden = at < 0 || at >= items.length - 1;
+    if (trg.dataset.lbId) history.replaceState(null, '', `#${trg.dataset.lbId}`);
+    if (!dlg.open) dlg.showModal();
+  };
+  const step = (d: number) => { const t = items[at + d]; if (t) show(t); };
   document.addEventListener('click', (ev) => {
     const trg = (ev.target as Element).closest<HTMLElement>('[data-lightbox]'); if (!trg) return;
-    img.src = trg.dataset.lightbox!; img.alt = trg.querySelector('img')?.alt ?? '';
-    cap.textContent = trg.dataset.caption ?? ''; dlg.showModal();
+    opener = trg; show(trg);
   });
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  dlg.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowLeft') step(-1); if (ev.key === 'ArrowRight') step(1); });
   dlg.addEventListener('click', (ev) => { if (ev.target === dlg || (ev.target as Element).closest('[data-lightbox-close]')) dlg.close(); });
+  dlg.addEventListener('close', () => {
+    if (location.hash.startsWith('#p-')) history.replaceState(null, '', location.pathname + location.search);
+    (items[at] ?? opener)?.focus();
+  });
+  // Deep link: /photography/#p-<file> opens that photograph.
+  const h = location.hash.slice(1);
+  if (h.startsWith('p-')) {
+    const trg = document.querySelector<HTMLElement>(`[data-lb-id="${CSS.escape(h)}"]`);
+    if (trg) { trg.closest('li')?.scrollIntoView({ block: 'center' }); show(trg); }
+  }
 }
 
 // YouTube facade

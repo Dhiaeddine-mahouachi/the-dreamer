@@ -13,6 +13,7 @@ card:
   image: /media/films/el-kef-yt.jpg
   alt: Title card over a green reservoir between folded hills
 order: 6
+filmedIn: [el-kef]
 status: draft
 ---
 

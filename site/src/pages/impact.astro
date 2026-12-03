@@ -12,7 +12,7 @@ const ww = responsive('/media/films/wildlife-wonders-otter.jpg');
 const bf = responsive('/media/films/blue-future-yt.jpg');
 ---
 <Base title="Impact" image="/media/og/impact.jpg" current="/impact/" overlayHeader footerCta={false}
-  description="Screenings, photography walks and conservation films: how The Dreamer’s work goes back to the places it comes from.">
+  description="Screenings, photography walks, workshops and conservation films with WWF: how The Dreamer’s work goes back to the Tunisian places and people it comes from.">
 
   <section class="wrap head">
     <h1 class="display">Every place has a story worth protecting.</h1>
@@ -68,6 +68,19 @@ const bf = responsive('/media/films/blue-future-yt.jpg');
     </div>
   </section>
 
+  <!-- Dated record (AUDIT step 69): real entries only. TODO(client): add every screening, walk and workshop with its date. -->
+  <section class="section--tight wrap record" aria-labelledby="rec-t">
+    <h2 class="h2" id="rec-t">The record</h2>
+    <table class="tbl">
+      <thead><tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Where</th><th scope="col">With</th></tr></thead>
+      <tbody>
+        <tr><td class="num">September 2026</td><td><a href="/stories/zaghouan-a-walk-with-a-camera/">Ciné-Balade, photography workshop and screening of Wildlife Wonders</a></td><td>Zaghouan</td><td>CinémaJet, second edition</td></tr>
+        <tr><td>—</td><td><a href="/films/wildlife-wonders/">Community screening of Wildlife Wonders</a></td><td>Jninet El Hafsia community garden</td><td>—</td></tr>
+        <tr><td class="num">28 October 2021</td><td><a href="/films/blue-future/">Blue Future released</a></td><td>Online, with subtitles in seven languages</td><td>WWF Mediterranean Marine Initiative, COGITO</td></tr>
+      </tbody>
+    </table>
+  </section>
+
   <section class="section wrap close" data-reveal>
     <h2 class="h1">Planning a screening, a walk or a workshop?</h2>
     <a class="btn" href="/contact/">Start a conversation</a>
@@ -93,6 +106,13 @@ const bf = responsive('/media/films/blue-future-yt.jpg');
   .frame { display: block; }
   .frame img { transition: transform 1.2s var(--ease); }
   .frame:hover img { transform: scale(1.02); }
+  .record { display: grid; gap: 24px; border-top: 1px solid var(--ink-2); overflow-x: auto; }
+  .tbl { width: 100%; border-collapse: collapse; min-width: 640px; }
+  .tbl th, .tbl td { text-align: left; padding: 14px 20px 14px 0; border-bottom: 1px solid var(--ink-2); font-weight: 400; font-size: var(--fs-caption); vertical-align: baseline; }
+  .tbl thead th { font-size: var(--fs-kicker); letter-spacing: var(--track-kicker); text-transform: uppercase; color: var(--stone-dim); font-weight: 500; }
+  .tbl td:nth-child(2) { font-family: var(--serif); font-size: 1.125rem; }
+  .tbl a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); }
+  .tbl a:hover { color: var(--olive); }
   .close { display: grid; gap: 28px; justify-items: start; border-top: 1px solid var(--ink-2); }
   @media (max-width: 880px) {
     .media, .media.single, .media.single.wide, .text, .item--rev .media.single, .item--rev .text { grid-column: 1 / -1; grid-row: auto; }

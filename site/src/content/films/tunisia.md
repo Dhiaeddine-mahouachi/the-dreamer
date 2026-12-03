@@ -4,7 +4,7 @@ subtitle: Like you’ve never seen before
 type: place-film
 runtime: 6 min
 logline: A cinematic journey across Tunisia, filmed largely from the air.
-youtube: { id: OtJVufo3IrA, channel: The Dreamer Wild and Free, poster: /media/films/tunisia-yt.jpg }
+youtube: { id: OtJVufo3IrA, channel: The Dreamer Wild and Free, poster: /media/films/tunisia/frame-14.jpg }
 hero:
   mode: full
   image: /media/films/tunisia/poster.jpg
@@ -27,6 +27,7 @@ stills:
 credits:
   - { role: Director, name: Rabii Ben Brahim }
 order: 1
+filmedIn: [cap-negro, cap-blanc, houaria, dar-el-janna]   # on-screen labels in the film
 status: draft
 ---
 

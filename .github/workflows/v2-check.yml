@@ -25,3 +25,4 @@ jobs:
       - run: npx astro check
       - run: npx astro build
       - run: python3 ../scripts/assemble-media.py --out _site --media-only
+      - run: node ../scripts/check-links.mjs ../_site

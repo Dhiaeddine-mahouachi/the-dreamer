@@ -35,6 +35,7 @@ jobs:
       - run: npx astro check
       - run: npx astro build                                        # writes ../_site (incl. CNAME, robots.txt, sitemap.xml, 404.html)
       - run: python3 ../scripts/assemble-media.py --out _site --media-only   # rebuilds split videos, verifies checksums
+      - run: node ../scripts/check-links.mjs ../_site                # fails the deploy on any broken internal link or anchor
       - uses: actions/upload-pages-artifact@v4
         with:
           path: '_site'

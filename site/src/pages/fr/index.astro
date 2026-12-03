@@ -1,0 +1,76 @@
+---
+/**
+ * Version française, brouillon (AUDIT step 89). Une page de présentation en français : la presse de Rabii est
+ * francophone, comme beaucoup de ses partenaires tunisiens. Les citations sont les originaux d'Arab News (édition
+ * française) et de Managers ; le reste est traduit des pages anglaises. noindex tant que Rabii n'a pas relu le texte.
+ * TODO(client): relire et approuver la traduction ; dire s'il faut traduire tout le site, et l'arabe (step 90).
+ */
+import Base from '../../layouts/Base.astro';
+import { responsive } from '../../lib/img';
+import { allFilms, filmHref } from '../../lib/films';
+import { socials } from '../../data/site';
+
+const films = await allFilms();
+const type: Record<string, string> = { documentary: 'Documentaire', 'place-film': 'Film', 'brand-film': 'Film de marque', 'field-story': 'Reportage' };
+const hero = responsive('/media/films/tunisia/frame-09.jpg');
+---
+<Base title="En français" lang="fr" noindex current="/fr/" image="/media/og/default.jpg"
+  alternates={[{ hreflang: 'en', href: '/' }, { hreflang: 'fr', href: '/fr/' }]}
+  description="The Dreamer, Rabii Ben Brahim : réalisateur et photographe tunisien. Films, photographies et carnets de terrain sur la nature et le patrimoine de la Tunisie.">
+  <section class="wrap head">
+    <h1 class="display">Le monde est encore sauvage.</h1>
+    <p class="dek">Films, photographies et carnets de terrain, des côtes, des forêts et des déserts de Tunisie, par Rabii Ben Brahim, « The Dreamer ».</p>
+    <p class="meta"><a class="link" href="/" hreflang="en" lang="en">English</a></p>
+  </section>
+
+  <figure class="lead">
+    <img src="/media/films/tunisia/frame-09.jpg" srcset={hero.srcset} width={hero.width} height={hero.height} sizes="100vw"
+      alt="Une crique de sable sous un cap verdoyant, vue du ciel" fetchpriority="high" decoding="async" />
+    <figcaption class="wrap caption">Cap Blanc. Image extraite du film Tunisia.</figcaption>
+  </figure>
+
+  <section class="section wrap bio">
+    <blockquote>
+      <p class="h1">« Ma mission est de contribuer à la préservation du patrimoine naturel et culturel de la Tunisie. »</p>
+      <footer class="caption">Rabii Ben Brahim, <a href="https://www.arabnews.fr/culture/rabii-ben-brahim-the-dreamer-une-mission-de-vie-au-service-de-lenvironnement-194521" target="_blank" rel="noopener">Arab News</a>, janvier 2022.</footer>
+    </blockquote>
+    <div class="prose">
+      <p>Rabii Ben Brahim a grandi en regardant des documentaires avec son père et en passant du temps en forêt avec son oncle. Sa carrière démarre en 2014 ; il crée ensuite son entreprise, The Dreamer, qui produit des documentaires et des messages de sensibilisation.</p>
+      <p>Il a filmé des réserves naturelles en Tunisie, au Liban, au Maroc et en France. En 2021, il est l’un des quatre réalisateurs de <em>Blue Future</em>, documentaire du WWF sur les métiers durables liés à la mer. En 2023, il reçoit le prix du meilleur contenu touristique sur YouTube aux Arab Tourism Media Awards, à Salalah (Oman).</p>
+    </div>
+  </section>
+
+  <section class="section--tight wrap">
+    <h2 class="h2">Les films</h2>
+    <ul class="films">
+      {films.map((f) => (
+        <li><a href={filmHref(f)}><span class="t" lang="en">{f.data.title}</span><span class="meta num">{[type[f.data.type], f.data.year].filter(Boolean).join(', ')}</span></a></li>
+      ))}
+    </ul>
+    <p class="caption">Les pages des films sont en anglais.</p>
+  </section>
+
+  <section class="section wrap contact">
+    <h2 class="h1">Une histoire à raconter ?</h2>
+    <p class="dek">Documentaires, tournages nature et aériens, films de marque, conférences et projections.</p>
+    <ul class="direct">{socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+    <a class="btn" href="/contact/">Écrire</a>
+  </section>
+</Base>
+<style>
+  .head { padding-top: calc(76px + clamp(56px, 10vh, 140px)); padding-bottom: clamp(32px, 4vw, 64px); display: grid; gap: 22px; }
+  .lead { margin: 0; display: grid; gap: 12px; }
+  .lead img { width: 100%; max-height: 80vh; object-fit: cover; }
+  .bio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; }
+  .bio blockquote { grid-column: 1 / span 6; margin: 0; display: grid; gap: 16px; }
+  .bio blockquote a { text-decoration: underline; text-underline-offset: 3px; }
+  .bio .prose { grid-column: 8 / -1; display: grid; gap: 1em; }
+  .films { list-style: none; margin: 24px 0 16px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); }
+  .films a { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--ink-2); align-items: baseline; }
+  .films .t { font-family: var(--serif); font-size: 1.25rem; }
+  .films a:hover .t { color: var(--olive); }
+  .contact { display: grid; gap: 24px; justify-items: start; border-top: 1px solid var(--ink-2); }
+  .direct { list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; }
+  .direct a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 880px) { .bio blockquote, .bio .prose { grid-column: 1 / -1; } .films { grid-template-columns: 1fr; } }
+</style>

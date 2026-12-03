@@ -14,6 +14,7 @@ card:
   image: /media/films/bizerte-yt.jpg
   alt: Title card over a pine-covered headland and open sea
 order: 5
+filmedIn: [bizerte]
 status: draft
 ---
 

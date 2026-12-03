@@ -1,11 +1,25 @@
 ---
-/** One shared dialog. Any element with data-lightbox="src" data-caption="…" opens it. */
+/**
+ * One shared dialog. Any element with data-lightbox="src" opens it, with data-caption (what), and optionally
+ * data-latin, data-place, data-story, data-credit (AUDIT step 22). Elements with data-lb-id get a shareable
+ * #hash while open, and opening the page at that hash opens the photo (step 23). Arrow keys move within the page.
+ */
 ---
 <dialog class="lightbox" data-lightbox-dialog aria-label="Image viewer">
   <figure>
     <img alt="" data-lightbox-img />
-    <figcaption class="caption" data-lightbox-cap></figcaption>
+    <figcaption class="cap lb-cap">
+      <span class="cap-what" data-lb-what></span>
+      <span class="cap-latin" data-lb-latin></span>
+      <span class="cap-meta" data-lb-place></span>
+      <span class="cap-story" data-lb-story></span>
+      <span class="cap-meta lb-credit" data-lb-credit></span>
+    </figcaption>
   </figure>
+  <div class="lb-nav">
+    <button class="meta" data-lb-prev aria-label="Previous image">Previous</button>
+    <button class="meta" data-lb-next aria-label="Next image">Next</button>
+  </div>
   <button class="close meta" data-lightbox-close>Close</button>
 </dialog>
 <style>
@@ -13,7 +27,14 @@
   .lightbox[open] { display: grid; place-items: center; }
   .lightbox::backdrop { background: transparent; }
   figure { margin: 0; display: grid; gap: 16px; justify-items: center; max-height: 100%; }
-  img { max-height: calc(100vh - 160px); width: auto; object-fit: contain; }
-  .close { position: absolute; top: 24px; right: var(--margin); background: none; border: 0; cursor: pointer; text-transform: uppercase; letter-spacing: var(--track-ui); }
-  .close:hover { color: var(--stone); }
+  img { max-height: calc(100vh - 220px); width: auto; object-fit: contain; }
+  .lb-cap { justify-items: center; text-align: center; }
+  .lb-cap span:empty { display: none; }
+  .lb-credit { color: var(--stone-faint); margin-top: 6px; }
+  .lb-nav { position: absolute; bottom: 24px; right: var(--margin); display: flex; gap: 24px; }
+  .lb-nav button, .close { background: none; border: 0; cursor: pointer; text-transform: uppercase; letter-spacing: var(--track-ui); padding: 8px 0; }
+  .lb-nav button:hover, .close:hover { color: var(--stone); }
+  .lb-nav button[hidden] { display: none; }
+  .close { position: absolute; top: 24px; right: var(--margin); }
+  @media (max-width: 640px) { .lb-nav { left: var(--margin); justify-content: space-between; } img { max-height: calc(100vh - 260px); } }
 </style>

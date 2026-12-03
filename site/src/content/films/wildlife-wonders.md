@@ -21,6 +21,10 @@ sources:
   - https://jninetelhafsia.bluefish.me/
   - https://www.facebook.com/cinematdour/posts/-cin%C3%A9-balade-avec-the-dreamer-cin%C3%A9majet-2%E1%B5%89-%C3%A9ditionce-jeudi-on-troque-la-salle-ob/122273262584089082/
 order: 2
+species: [eurasian-otter]   # the otter in the key art; the only otter in Tunisia
+screenings:
+  - { date: September 2026, event: 'CinémaJet, second edition: Ciné-Balade with The Dreamer, then the screening', place: Zaghouan, href: 'https://www.facebook.com/cinematdour/posts/-cin%C3%A9-balade-avec-the-dreamer-cin%C3%A9majet-2%E1%B5%89-%C3%A9ditionce-jeudi-on-troque-la-salle-ob/122273262584089082/' }
+  - { event: 'Community screening at Jninet El Hafsia, a community garden', place: Tunisia, href: 'https://jninetelhafsia.bluefish.me/' }
 status: draft
 ---
 

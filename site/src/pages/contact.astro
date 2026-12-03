@@ -6,10 +6,9 @@ import LogoRow from '../components/LogoRow.astro';
 import { services, partners, socials } from '../data/site';
 ---
 <Base title="Work with us" image="/media/og/contact.jpg" current="/contact/" overlayHeader footerCta={false}
-  description="Commission a documentary, wildlife or aerial filming, a brand film or a talk from The Dreamer, Rabii Ben Brahim.">
+  description="Commission a documentary, wildlife or aerial filming, a brand film, a talk or a screening from The Dreamer, Rabii Ben Brahim, filmmaker and photographer in Tunisia.">
 
   <section class="wrap head">
-    <p class="kicker">Work with The Dreamer</p>
     <h1 class="display">Start a conversation.</h1>
     <p class="dek">Documentaries, field and aerial filming, brand films, talks and screenings. Tell us about the place, the people and the story.</p>
   </section>
@@ -18,6 +17,16 @@ import { services, partners, socials } from '../data/site';
     <div class="form-col">
       <!-- TODO(client): receiving email, form handler (Formspree / Cloudflare Worker), privacy notice, and whether a budget field is wanted. -->
       <InquiryForm />
+      <!-- TODO(client): reply time (AUDIT step 73). Not promised until Rabii sets it. -->
+      <div class="recent">
+        <h2 class="h3">Recent commissions and collaborations</h2>
+        <ul>
+          <li><a href="/films/wildlife-wonders/"><span class="t">Wildlife Wonders</span><span class="meta">Documentary with ecologist Zakher Bouragaoui, 2025</span></a></li>
+          <li><a href="/films/blue-future/"><span class="t">Blue Future</span><span class="meta">For WWF, with the COGITO project, 2021</span></a></li>
+          <li><a href="/films/defender/"><span class="t">Defender</span><span class="meta">For Land Rover, with YKONE Tunis</span></a></li>
+          <li><a href="/impact/"><span class="t">CinémaJet</span><span class="meta">Walk, workshop and screening, Zaghouan, 2026</span></a></li>
+        </ul>
+      </div>
     </div>
     <aside class="side">
       <div>
@@ -36,7 +45,7 @@ import { services, partners, socials } from '../data/site';
     </aside>
   </section>
 
-  <section class="section wrap">
+  <section class="section--tight wrap">
     <LogoRow label="Films and talks with" names={partners} />
   </section>
 </Base>
@@ -44,7 +53,12 @@ import { services, partners, socials } from '../data/site';
 <style>
   .head { padding-top: calc(76px + clamp(56px, 10vh, 140px)); padding-bottom: clamp(32px, 4vw, 64px); display: grid; gap: 22px; }
   .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 64px; }
-  .form-col { grid-column: 1 / span 7; }
+  .form-col { grid-column: 1 / span 7; display: grid; gap: clamp(56px, 7vw, 96px); align-content: start; }
+  .recent ul { list-style: none; margin: 16px 0 0; padding: 0; }
+  .recent a { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4px var(--gutter); padding: 16px 0; border-top: 1px solid var(--ink-2); align-items: baseline; }
+  .recent .t { font-family: var(--serif); font-size: 1.1875rem; }
+  .recent a:hover .t { color: var(--olive); }
+  @media (max-width: 640px) { .recent a { grid-template-columns: 1fr; } }
   .side { grid-column: 9 / -1; display: grid; gap: 56px; align-content: start; }
   .services, .direct { list-style: none; margin: 16px 0 0; padding: 0; }
   .services li { padding: 18px 0; border-top: 1px solid var(--ink-2); display: grid; gap: 6px; }

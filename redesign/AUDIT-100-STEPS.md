@@ -241,3 +241,134 @@ reader nothing a Nat Geo caption would: species, place, season, behaviour, the p
    portrait (63), consent (67), email and form handler (71), and a request for a 60-minute interview (51).
 3. **When the answers come back**: captions (21), fact panels (31), descriptions (33), stills (34), publish films (86).
 4. **Then the editorial layer**: field stories (52–53, 61), species and places lists (8–9), timeline (6), French (89).
+
+---
+
+## Status after Phase 8 (3 December 2026)
+
+**Done** = built and live on the branch. **Built, waiting** = the structure is in place and fills itself when the
+client's data arrives. **Client** = only Rabii can do it; it is in `redesign/client-packet/`. **Not done** = needs
+an account or consent we do not have.
+
+| # | Status | What was done |
+|---|---|---|
+| 1 | Client | `client-packet/film-fact-sheet.csv`, 8 films, pre-filled |
+| 2 | Client | The 7 dossier questions, packet §2 |
+| 3 | Client | Packet question 8; nothing about Nat Geo on the site |
+| 4 | Client | `client-packet/photo-sheet.csv`, 44 photos, our identification pre-filled |
+| 5 | Done | Schema: films (commissioner, filmedIn, species, language, uploadDate, making, screenings, press); photos (species, region, country, year, story, sensitive); stories collection |
+| 6 | Done | About: "Since 2014" timeline, 9 dated entries, each linked to its source |
+| 7 | Client | Packet question 12 |
+| 8 | Done | `/species/`: 16 kinds of animal, 5 named to species with IUCN Red List status |
+| 9 | Done | `/places/`: 7 places with the films and events made there |
+| 10 | Done | `source/CONTENT_SOURCES.md`, Phase 8 |
+| 11 | Done | Homepage "Now" line (CinémaJet, September 2026) |
+| 12 | Client | Packet §3 |
+| 13 | Client | Packet question 9 |
+| 14 | Done | Homepage featured field note, on the road footage |
+| 15 | Done | Homepage photograph of the week, caption built from the photo data |
+| 16 | Done | Homepage film cards read year and runtime from the data; "More films" notes |
+| 17 | Done | Award stated in the homepage statement, linked from the About timeline |
+| 18 | Client | Packet §3 |
+| 19 | Done | Homepage order: hero, now, statement, films, field note, photograph, impact, partners, work |
+| 20 | Done | Homepage meta description |
+| 21 | Built, waiting | Caption structure (what · Latin name · place, year · story); fills from the photo sheet |
+| 22 | Done | Lightbox: structured caption, credit, previous/next, arrow keys |
+| 23 | Done | Every photo has an address (`/photography/#p-<file>`); 44 `ImageObject`s with creator and copyright |
+| 24 | Client | Packet question 16 |
+| 25 | Client | Packet question 16 |
+| 26 | Done | Five layouts: lead, pair, lead-right, wide, rows of five |
+| 27 | Done | New caption style, at least 14 px |
+| 28 | Done | The black-and-white lioness now sits beside the lead portrait |
+| 29 | Client | Packet question 11; print copy improved |
+| 30 | Done | Species filter on Photography. A place filter can follow once regions are filled in |
+| 31 | Done | Film fact panel: type, year, runtime, role, commissioned by, with, filmed in, language, available on |
+| 32 | Client | Film sheet |
+| 33 | Partly | Blue Future description rewritten from the WWF and WebManagerCenter sources (about 150 words); the rest need the client |
+| 34 | Client | Packet §3 |
+| 35 | Done | Tunisia player uses a clean frame, not the thumbnail with burned-in text |
+| 36 | Client | Packet question 9 |
+| 37 | Built, waiting | "How it was made" block appears when `making:` is filled |
+| 38 | Done | Credits block (already in place) |
+| 39 | Done | Wildlife Wonders: 2 screenings. Blue Future: 2 press articles, dates checked |
+| 40 | Built, waiting | `uploadDate` field goes into the VideoObject when filled |
+| 41 | Done | Torda: a title card instead of an empty box |
+| 42 | Client | Packet question 5 |
+| 43 | Done | "Next" shows type, year and runtime |
+| 44 | Client | Packet question 6 |
+| 45 | Client | Needs his approval per film |
+| 46 | Done | Films: sortable archive table |
+| 47 | Done | Films list grouped by type |
+| 48 | Done | Cards and list read year and runtime from the data |
+| 49 | Done | "If you watch three" on Films |
+| 50 | Done | Films meta description names every film |
+| 51 | Client | `client-packet/interview-guide.md` |
+| 52 | Done | `/stories/` field notes section, in the main navigation |
+| 53 | Done | Story template: dateline, byline, lead image, paper body, pull quotes, related film, map, sources, `Article` data |
+| 54 | Done | Caption rules in `02-DESIGN-SYSTEM.md` |
+| 55 | Done | House style in `02-DESIGN-SYSTEM.md` |
+| 56 | Done | Species box (Wildlife Wonders: Eurasian otter, Near Threatened) |
+| 57 | Done | Kickers removed on Photography, Films, Contact and About (14 → 1), and on film pages |
+| 58 | Done | "About the film" replaced by a fact sidebar; "Film frames" by "6 frames from the film" |
+| 59 | Done | The places page is the glossary |
+| 60 | Client | Packet §4 |
+| 61 | Done, waiting | 3 field notes written from published sources only; `noindex` until Rabii approves (packet question 17) |
+| 62 | Done | `EDITORIAL-OPS.md` |
+| 63 | Client | Packet §3 |
+| 64 | Partly | Timeline and field-note link on About. The opening scene needs the portrait and the interview |
+| 65 | Done | Press list with date and language; WebManagerCenter added |
+| 66 | Client | Packet §3 |
+| 67 | Client | Packet §3 |
+| 68 | Client | Packet question 12 |
+| 69 | Done | Impact: "The record", a dated table, real entries only |
+| 70 | Client | Packet §3 |
+| 71 | Client | Packet §3 |
+| 72 | Done | Contact: "Recent commissions and collaborations" fills the column; tighter spacing |
+| 73 | Client | Packet question 14 |
+| 74 | Client | Packet question 10 |
+| 75 | Client | Kept as text until there are logo files and permission (packet question 15) |
+| 76 | Done | Serif caption, italic Latin name (Newsreader italic subset, 46 KB, loaded only where used), sans place and year |
+| 77 | Done | Field notes use the paper theme |
+| 78 | Done | Tabular figures in tables, dates and counts |
+| 79 | Done | SVG map of Tunisia (Natural Earth), town-level dots, on Places, film pages and field notes |
+| 80 | Done | Full-bleed frame on film pages with 4+ frames (Tunisia, Defender) |
+| 81 | Done | Captions at least 14 px at 390 wide |
+| 82 | Done | Stacked hero for short film pages (Torda, Bizerte, El Kef) |
+| 83 | Done | Footer: Index column (places, species, archive, French) and Latest (field note, film) |
+| 84 | Client | Logo approval |
+| 85 | Done | Checked in the Phase 8 screenshots: no gradients, glass, emoji, fake numbers or numbered sections |
+| 86 | Client | Needs his approval per film |
+| 87 | Partly | Sitemap now lists Species and Places. Submitting to Search Console needs the owner's Google account |
+| 88 | Done | JSON-LD: Person, VideoObject, ImageObject ×44, Article, ScreeningEvent (exact dates only) |
+| 89 | Built, waiting | `/fr/` French page (draft, `noindex`, hreflang); full translation after his approval |
+| 90 | Client | Packet question 18 |
+| 91 | Done | Film descriptions built from their facts; every page is at least 104 characters |
+| 92 | Not done | Needs his consent and a newsletter account |
+| 93 | Done | Open Graph images for each field note, Species, Places and Field notes |
+| 94 | Done | Lighthouse below |
+| 95 | Client | Packet §3 |
+| 96 | Done | Alt text checked; updates with the captions |
+| 97 | Done | `scripts/check-links.mjs` in both workflows; the deploy fails on a broken internal link |
+| 98 | Not done | Needs his consent and an analytics account |
+| 99 | Done | Monthly review in `EDITORIAL-OPS.md` |
+| 100 | Done | Quarterly re-audit in `EDITORIAL-OPS.md` |
+
+**Totals:**
+- Done: 58 steps, plus 1 written and waiting for his approval (step 61).
+- Built, waiting for data: 4.
+- Partly done: 3.
+- Client only: 32.
+- Not done (account or consent needed): 2.
+
+**Lighthouse, mobile, local preview (Phase 8):**
+
+| Page | Perf | A11y | LCP |
+|---|---|---|---|
+| Home | 99 | 100 | 2.2 s |
+| Photography | 98 | 100 | 2.3 s |
+| Films | 98 | 100 | 2.4 s |
+| Blue Future | 99 | 100 | 2.0 s |
+| Field note | 99 | 100 | 2.1 s |
+| Species | 98 | 100 | 2.3 s |
+
+All 27 pages: 0 broken internal links and no console errors at 390, 1440 and 1920.

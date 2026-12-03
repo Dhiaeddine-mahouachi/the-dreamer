@@ -1,42 +1,84 @@
 ---
-/** Photography — series, not one grid (redesign/03-PAGE-BLUEPRINTS.md "Photography"). */
+/**
+ * Photography — series, not one grid (redesign/03-PAGE-BLUEPRINTS.md "Photography").
+ * AUDIT-100-STEPS §3: every photo has its own address (#p-<file>), a structured caption (what · Latin name · place,
+ * year · story) in the grid and the lightbox, and an ImageObject. Place, year and story appear only once the client
+ * has supplied them in the photo sheet; until then the caption says what is visible and nothing more.
+ */
 import Base from '../layouts/Base.astro';
 import { responsive } from '../lib/img';
-import { series } from '../data/photography';
+import { series, photoId, placeLine } from '../data/photography';
+import { speciesById } from '../data/species';
+
+const site = Astro.site ?? new URL('https://fifty.ink');
+const all = series.flatMap((s) => s.photos);
+const present = [...new Set(all.map((p) => p.species).filter(Boolean))].map((id) => speciesById[id!]).filter(Boolean)
+  .sort((a, b) => a.common.localeCompare(b.common));
+const imageLd = all.map((ph) => {
+  const sp = ph.species ? speciesById[ph.species] : undefined;
+  return {
+    '@context': 'https://schema.org', '@type': 'ImageObject',
+    contentUrl: new URL(ph.src, site).href,
+    url: new URL(`/photography/#p-${photoId(ph)}`, site).href,
+    name: ph.caption.replace(/\.$/, ''),
+    description: ph.alt,
+    ...(sp?.latin ? { about: { '@type': 'Taxon', name: sp.latin } } : {}),
+    creator: { '@type': 'Person', name: 'Rabii Ben Brahim' },
+    creditText: 'Rabii Ben Brahim, The Dreamer',
+    copyrightNotice: '© Rabii Ben Brahim, The Dreamer. All rights reserved.',
+    ...(ph.year ? { dateCreated: String(ph.year) } : {}),
+  };
+});
 ---
-<Base title="Photography" image="/media/og/photography.jpg" current="/photography/" overlayHeader footerCta={false}
-  description="Photographs by The Dreamer, Rabii Ben Brahim: wildlife, small lives, birds, the coast from above and people of the sea.">
+<Base title="Photography" image="/media/og/photography.jpg" current="/photography/" overlayHeader footerCta={false} jsonLd={imageLd}
+  description="44 wildlife and documentary photographs by Rabii Ben Brahim, The Dreamer: lions and elephants, owls and spiders, waterbirds, Tunisia’s coast from the air, and the people of the sea.">
 
   <section class="wrap head">
-    <p class="kicker">Photography</p>
     <h1 class="display">The smallest lives, up close.</h1>
     <p class="dek">Five series from years in the field: big animals and small ones, birds over water, the coast from the air, and the people who live by it.</p>
     <nav class="toc" aria-label="Series">
-      {series.map((s) => (<a href={`#${s.id}`}><span>{s.title}</span><span class="meta">{s.photos.length}</span></a>))}
+      {series.map((s) => (<a href={`#${s.id}`}><span>{s.title}</span><span class="meta num">{s.photos.length}</span></a>))}
     </nav>
+    <div class="filter">
+      <label class="meta" for="species-filter">Show</label>
+      <select id="species-filter" data-species-filter>
+        <option value="">All {all.length} photographs</option>
+        {present.map((sp) => <option value={sp.id}>{sp.common}</option>)}
+      </select>
+      <a class="link" href="/species/">Species index</a>
+    </div>
   </section>
 
-  {series.map((s, si) => (
-    <section class="section--tight wrap series" id={s.id} aria-labelledby={`${s.id}-t`}>
+  {series.map((s) => (
+    <section class:list={['section--tight wrap series', `series--${s.layout}`]} id={s.id} aria-labelledby={`${s.id}-t`} data-series>
       <header class="series-head" data-reveal>
         <h2 class="h1" id={`${s.id}-t`}>{s.title}</h2>
         <p class="dek">{s.intro}</p>
-        <p class="meta">{s.photos.length} photographs</p>
+        <p class="meta num">{s.photos.length} photographs</p>
       </header>
       <ul class="grid">
         {s.photos.map((ph, i) => {
           const r = responsive(ph.src);
-          const lead = i === 0;
+          const id = photoId(ph);
+          const sp = ph.species ? speciesById[ph.species] : undefined;
+          const where = placeLine(ph);
+          const big = (s.layout === 'lead' || s.layout === 'lead-right' || s.layout === 'wide') && i === 0 || s.layout === 'pair' && i < 2;
+          const sizes = s.layout === 'wide' && i === 0 ? '100vw' : big ? '(max-width: 640px) 100vw, 50vw' : s.layout === 'strip' || s.layout === 'wide' ? '(max-width: 640px) 50vw, 20vw' : '(max-width: 640px) 50vw, 25vw';
           return (
-            <li class:list={{ lead }}>
-              <button class="item" data-lightbox={ph.src} data-caption={`${ph.caption} Photo: The Dreamer.`} aria-label={`View larger: ${ph.alt}`}>
-                <span class="frame r-4x5" data-reveal-image>
+            <li class:list={{ big }} id={`p-${id}`} data-species={ph.species ?? ''}>
+              <button class="item" data-lightbox={ph.src} data-lb-id={`p-${id}`} data-caption={ph.caption}
+                data-latin={sp?.latin} data-place={where || undefined} data-story={ph.story} data-credit="Photograph by Rabii Ben Brahim"
+                aria-label={`View larger: ${ph.alt}`}>
+                <span class:list={['frame', s.layout === 'wide' && i === 0 ? 'r-wide' : 'r-4x5']} data-reveal-image>
                   <img src={ph.src} srcset={r.srcset} width={r.width} height={r.height} alt={ph.alt}
-                    loading="lazy" decoding="async"
-                    sizes={lead ? '(max-width: 640px) 100vw, 50vw' : '(max-width: 640px) 50vw, 25vw'} />
+                    loading="lazy" decoding="async" sizes={sizes} />
                 </span>
               </button>
-              <p class="caption">{ph.caption}</p>
+              <p class="cap">
+                <span class="cap-what">{ph.caption}</span>
+                {sp?.latin && <span class="cap-latin">{sp.latin}</span>}
+                {where && <span class="cap-meta">{where}</span>}
+              </p>
             </li>
           );
         })}
@@ -45,12 +87,27 @@ import { series } from '../data/photography';
   ))}
 
   <section class="section wrap prints" id="prints" data-reveal>
-    <p class="kicker">Prints</p>
     <h2 class="h1">Selected images are available as prints.</h2>
-    <!-- TODO(client): formats, papers, editions and prices, or keep "ask us" for now. -->
-    <a class="btn" href="/contact/">Ask us</a>
+    <p class="prose">Tell us which photograph, and where it will hang. We will reply with the sizes and papers available.</p>
+    <!-- TODO(client): formats, papers, editions and prices (AUDIT step 29), or keep "ask us" for now. -->
+    <a class="btn" href="/contact/">Ask about a print</a>
   </section>
 </Base>
+
+<script>
+  const sel = document.querySelector<HTMLSelectElement>('[data-species-filter]');
+  sel?.addEventListener('change', () => {
+    const v = sel.value;
+    document.querySelectorAll<HTMLElement>('[data-series]').forEach((sec) => {
+      let n = 0;
+      sec.querySelectorAll<HTMLElement>('li[data-species]').forEach((li) => {
+        const show = !v || li.dataset.species === v; li.hidden = !show; if (show) n++;
+      });
+      sec.hidden = n === 0;
+      sec.classList.toggle('is-filtered', !!v);
+    });
+  });
+</script>
 
 <style>
   .head { padding-top: calc(76px + clamp(56px, 10vh, 140px)); padding-bottom: clamp(32px, 4vw, 64px); display: grid; gap: 22px; }
@@ -58,16 +115,29 @@ import { series } from '../data/photography';
   .toc { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 3vw, 44px); margin-top: 24px; border-top: 1px solid var(--ink-2); padding-top: 18px; }
   .toc a { display: inline-flex; gap: 8px; align-items: baseline; padding: 6px 0; font-family: var(--serif); font-size: 1.0625rem; transition: color var(--t-fast); }
   .toc a:hover { color: var(--olive); }
+  .filter { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .filter select { font: inherit; font-family: var(--serif); font-size: 1.0625rem; color: var(--stone); background: var(--ink-1); border: 1px solid var(--ink-3);
+    padding: 8px 36px 8px 12px; border-radius: 0; appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--stone-dim) 50%), linear-gradient(135deg, var(--stone-dim) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
   .series { border-top: 1px solid var(--ink-2); scroll-margin-top: 80px; }
   /* Off-screen series are not laid out (or their images fetched) until the reader nears them. */
-  .series + .series { content-visibility: auto; contain-intrinsic-size: auto 1800px; }
+  .series + .series:not(.is-filtered) { content-visibility: auto; contain-intrinsic-size: auto 1800px; }
   .series-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 12px; align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
   .series-head .h1 { grid-column: 1 / span 6; }
   .series-head .dek { grid-column: 8 / span 4; }
   .series-head .meta { grid-column: 12 / -1; justify-self: end; white-space: nowrap; }
   .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) var(--gutter); align-items: start; }
-  .lead { grid-column: span 2; grid-row: span 2; }
-  li { display: grid; gap: 10px; }
+  /* Five layouts, so the page never repeats one template (AUDIT step 26). */
+  .series--lead .big { grid-column: 1 / span 2; grid-row: span 2; }
+  .series--lead-right .big { grid-column: 3 / span 2; grid-row: 1 / span 2; }
+  .series--pair .big { grid-column: span 2; }
+  .series--wide .big { grid-column: 1 / -1; }
+  /* Coast (1 + 5) and people (10) fill whole rows of five. */
+  .series--strip .grid, .series--wide .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .r-wide { aspect-ratio: 21 / 9; }
+  li { display: grid; gap: 10px; scroll-margin-top: 96px; }
+  li[hidden], .series[hidden] { display: none; }
   .item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
   .item .frame { display: block; }
   .item img { transition: transform 1.2s var(--ease); }
@@ -76,6 +146,8 @@ import { series } from '../data/photography';
   @media (max-width: 880px) {
     .series-head .h1, .series-head .dek { grid-column: 1 / -1; }
     .series-head .meta { grid-column: 1 / -1; justify-self: start; }
-    .grid { grid-template-columns: 1fr 1fr; }
+    .grid, .series--strip .grid, .series--wide .grid { grid-template-columns: 1fr 1fr; }
+    .series--lead .big, .series--lead-right .big, .series--pair .big, .series--wide .big { grid-column: 1 / -1; grid-row: auto; }
+    .r-wide { aspect-ratio: 4 / 3; }
   }
 </style>

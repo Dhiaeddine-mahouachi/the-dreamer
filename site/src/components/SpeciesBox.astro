@@ -1,0 +1,22 @@
+---
+/** "About the species" box (AUDIT step 56): common and Latin name, IUCN Red List status with a link. No locations. */
+import { speciesById, iucnLabel } from '../data/species';
+interface Props { id: string }
+const sp = speciesById[Astro.props.id];
+---
+{sp && (
+  <aside class="sbox" aria-label={`About the species: ${sp.common}`}>
+    <p class="kicker">The species</p>
+    <p class="h3">{sp.common}</p>
+    {sp.latin && <p class="latin">{sp.latin}</p>}
+    {sp.iucn && <p class="meta">IUCN Red List: <a href={sp.iucnUrl} target="_blank" rel="noopener">{iucnLabel[sp.iucn]}</a></p>}
+    <a class="meta more" href={`/species/#${sp.id}`}>All species in the work</a>
+  </aside>
+)}
+<style>
+  .sbox { display: grid; gap: 6px; padding: 20px 0; border-top: 1px solid var(--stone-faint); border-bottom: 1px solid var(--ink-2); }
+  .latin { font-family: var(--serif); font-style: italic; color: var(--stone-dim); }
+  a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); }
+  a:hover { color: var(--olive); }
+  .more { margin-top: 8px; }
+</style>

@@ -38,6 +38,15 @@ p { margin: 0; }
 .meta { font-family: var(--sans); font-size: var(--fs-caption); color: var(--stone-dim); font-stretch: 92%; }
 .caption { font-family: var(--sans); font-size: var(--fs-caption); line-height: 1.5; color: var(--stone-dim); max-width: 72ch; }
 .caption .credit { color: var(--stone-faint); white-space: nowrap; }
+/* Editorial caption (AUDIT step 76): the "what" in the serif, the Latin name in italic, place and year in the sans. */
+.cap { display: grid; gap: 2px; max-width: 60ch; }
+.cap-what { font-family: var(--serif); font-size: 1.0625rem; line-height: 1.35; color: var(--stone); font-variation-settings: 'opsz' 18; }
+.cap-latin { font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--stone-dim); }
+.cap-meta { font-family: var(--sans); font-size: var(--fs-caption); color: var(--stone-dim); font-stretch: 92%; }
+.cap-story { font-family: var(--serif); font-size: 1rem; line-height: 1.5; color: var(--stone); margin-top: 6px; }
+/* Data (AUDIT step 78): years, runtimes and counts line up. */
+.num, table, time, .facts dd { font-variant-numeric: tabular-nums lining-nums; }
+em, i, .latin { font-style: italic; }
 
 /* Text link: underline grows on hover; accent only on interaction */
 .link {

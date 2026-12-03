@@ -87,3 +87,31 @@ marquee tickers, counters that count up.
 `SiteHeader` (transparent over hero → solid on scroll) · `HeroFilm` · `SectionIntro` · `FeatureFilm`
 · `FilmCard` (lg / md / sm) · `SplitFrame` · `Diptych` · `PhotoSeriesStrip` · `Lightbox` · `CreditBlock`
 · `QuoteBlock` · `LogoRow` · `InquiryForm` · `SiteFooter` · `YouTubeFacade`.
+
+## Editorial style (Phase 8, AUDIT steps 54–55, 76–78)
+
+### Captions: what, who, where, when, then why
+Write captions in this order, and only with facts from `source/CONTENT_SOURCES.md` or the client's sheets:
+1. **What** (serif, `.cap-what`): the animal, person or place, as a short sentence.
+2. **Latin name** (serif italic, `.cap-latin`): only when the species is certain.
+3. **Where and when** (sans, `.cap-meta`): region, country, year. Sensitive species: country only.
+4. **Why** (serif, `.cap-story`, lightbox only): one sentence in Rabii's words.
+
+Examples:
+- *Lion.* · *Panthera leo* · [region], [country], [year] · "[his sentence]"
+- *Cap Negro. Film frame.* (film frames always say so)
+- *The Ciné-Balade, Zaghouan. CinémaJet, second edition.*
+
+### House style
+- **Spelling:** British English (colour, programme, organiser).
+- **Commas:** the serial comma is used only when a list would be ambiguous without it.
+- **Dates:** "3 December 2026"; "September 2026"; years alone as "2021". Never "Dec. 3rd".
+- **Numbers:** words for one to nine in prose, numerals from 10; always numerals for runtimes ("6 min"),
+  counts in data ("44 photographs") and money. Tabular figures (`.num`) in tables and lists.
+- **Species:** common names in lower case in prose ("a little owl"), capitalised in headings and tables; Latin names
+  in italics with a capital genus (*Lutra lutra*).
+- **French titles** in « » with narrow no-break spaces (U+202F) inside; quotes from French sources are translated and
+  marked "translated from French".
+- **Names:** "Rabii Ben Brahim" on first mention, then "Rabii"; "The Dreamer" for the company and the channel.
+- **Kickers:** at most one small uppercase label per screen. A heading that says something true is better than a label.
+- **Long reading** (field notes) uses the paper theme (`--paper`, `--paper-ink`). Galleries and films stay dark.

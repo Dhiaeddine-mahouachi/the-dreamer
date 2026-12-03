@@ -7,32 +7,59 @@ import Base from '../../layouts/Base.astro';
 import FilmCard from '../../components/FilmCard.astro';
 import { responsive } from '../../lib/img';
 import { allFilms, filmHref, typeLabel } from '../../lib/films';
+import { placeById } from '../../data/places';
 
 const films = (await allFilms()).map((f) => {
   const card = f.data.card ?? (f.data.hero.image ? { image: f.data.hero.image, alt: f.data.hero.alt, preview: undefined } : undefined);
-  return { f, card, meta: [typeLabel[f.data.type], f.data.year].filter(Boolean).join(', ') };
+  return { f, card, meta: [typeLabel[f.data.type], f.data.year, f.data.runtime].filter(Boolean).join(', ') };
 });
+const groupLabel: Record<string, string> = {
+  documentary: 'Documentaries', 'place-film': 'Films of place', 'brand-film': 'Commissioned films', 'field-story': 'Field stories',
+};
+const order = ['documentary', 'place-film', 'brand-film', 'field-story'] as const;
+const groups = order.map((t) => ({ t, rows: films.map((x, i) => ({ ...x, i })).filter((x) => x.f.data.type === t) })).filter((g) => g.rows.length);
+const byId = Object.fromEntries(films.map((x) => [x.f.id, x.f]));
+// Where to start (AUDIT step 49): three films, each for a reason stated in its own facts.
+const start = [
+  { id: 'tunisia', why: 'Six minutes, the whole country from the air.' },
+  { id: 'wildlife-wonders', why: 'The documentary on Tunisia’s wildlife, made with an ecologist.' },
+  { id: 'blue-future', why: 'A WWF documentary from 2021, one of three Mediterranean stories.' },
+].filter((s) => byId[s.id]);
+const names = films.map(({ f }) => f.data.title);
 ---
 <Base title="Films" image="/media/og/films.jpg" current="/films/" overlayHeader
-  description="Documentaries, films of place and commissions by The Dreamer, filmed across Tunisia.">
+  description={`${films.length} films by The Dreamer, Rabii Ben Brahim: ${names.slice(0, -1).join(', ')} and ${names.at(-1)}. Documentaries, films of place and commissions from Tunisia.`}>
   <section class="wrap head">
-    <p class="kicker">Films</p>
     <h1 class="display">Stories in motion</h1>
     <p class="dek">Documentaries, films of place and commissions, filmed across Tunisia’s coasts, forests and deserts.</p>
   </section>
 
-  <section class="wrap index-wrap">
-    <ol class="list" data-film-list>
-      {films.map(({ f, meta }, i) => (
-        <li>
-          <a href={filmHref(f)} data-film-row={i} data-caption={f.data.logline} class:list={{ 'is-active': i === 0 }}>
-            <span class="t h2">{f.data.title}</span>
-            <span class="p meta">{f.data.partners.join(', ')}</span>
-            <span class="y meta">{meta}</span>
-          </a>
-        </li>
-      ))}
+  <section class="wrap start" aria-labelledby="start-t">
+    <h2 class="h3" id="start-t">If you watch three</h2>
+    <ol>
+      {start.map((s) => (<li><a href={filmHref(byId[s.id])} class="h2">{byId[s.id].data.title}</a><span class="caption">{s.why}</span></li>))}
     </ol>
+  </section>
+
+  <section class="wrap index-wrap">
+    <div class="list" data-film-list>
+      {groups.map((g) => (
+        <section aria-labelledby={`g-${g.t}`}>
+          <h2 class="kicker glabel" id={`g-${g.t}`}>{groupLabel[g.t]}</h2>
+          <ol>
+            {g.rows.map(({ f, i }) => (
+              <li>
+                <a href={filmHref(f)} data-film-row={i} data-caption={f.data.logline} class:list={{ 'is-active': i === 0 }}>
+                  <span class="t h2">{f.data.title}</span>
+                  <span class="p meta">{f.data.partners.join(', ')}</span>
+                  <span class="y meta num">{[f.data.year, f.data.runtime].filter(Boolean).join(', ')}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
     <div class="preview" aria-hidden="true">
       <div class="frame r-16x9 stage">
         {films.map(({ card }, i) => card && (() => {
@@ -55,6 +82,36 @@ const films = (await allFilms()).map((f) => {
       <a class="card-text" href={filmHref(f)}><span class="h2">{f.data.title}</span><span class="meta">{meta}</span></a>
     ))}
   </section>
+  <section class="wrap archive" aria-labelledby="arch-t">
+    <h2 class="h2" id="arch-t">The archive</h2>
+    <div class="tbl-wrap">
+      <table class="tbl" data-sortable>
+        <thead><tr>
+          <th scope="col"><button data-sort="0">Title</button></th>
+          <th scope="col"><button data-sort="1">Year</button></th>
+          <th scope="col"><button data-sort="2">Runtime</button></th>
+          <th scope="col"><button data-sort="3">Type</button></th>
+          <th scope="col">Filmed in</th>
+          <th scope="col">With</th>
+        </tr></thead>
+        <tbody>
+          {films.map(({ f }) => (
+            <tr>
+              <th scope="row" data-v={f.data.title}><a href={filmHref(f)}>{f.data.title}</a></th>
+              <td class="num" data-v={f.data.year ?? 0}>{f.data.year ?? '—'}</td>
+              <td class="num" data-v={parseInt(f.data.runtime ?? '0')}>{f.data.runtime ?? '—'}</td>
+              <td data-v={typeLabel[f.data.type]}>{typeLabel[f.data.type]}</td>
+              <td>{f.data.filmedIn.map((id) => placeById[id]?.name).filter(Boolean).join(', ') || '—'}</td>
+              <td>{(f.data.commissioner ?? f.data.partners.join(', ')) || '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">A dash means the fact is not confirmed yet. <a class="u" href="/places/">Places on a map</a></p>
+    <!-- TODO(client): years and runtimes for each film (redesign/client-packet/film-fact-sheet.csv). -->
+  </section>
+
 </Base>
 
 <script>
@@ -66,6 +123,18 @@ const films = (await allFilms()).map((f) => {
     imgs.forEach((im) => im.classList.toggle('is-active', im.dataset.filmImg === String(i)));
     if (cap) cap.textContent = rows[i]?.dataset.caption ?? '';
   };
+  // Sortable archive table (no library): click a header to sort by it, again to reverse.
+  document.querySelectorAll<HTMLTableElement>('[data-sortable]').forEach((t) => {
+    const body = t.tBodies[0];
+    t.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((b) => b.addEventListener('click', () => {
+      const c = Number(b.dataset.sort); const dir = b.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+      t.querySelectorAll('th').forEach((th) => th.removeAttribute('aria-sort'));
+      b.closest('th')!.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending'); b.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+      const val = (tr: HTMLTableRowElement) => tr.cells[c].dataset.v ?? '';
+      [...body.rows].sort((a, z) => { const x = val(a), y = val(z); const n = Number(x) - Number(y);
+        return dir * (isNaN(n) ? x.localeCompare(y) : n); }).forEach((tr) => body.append(tr));
+    }));
+  });
   rows.forEach((r) => {
     const i = Number(r.dataset.filmRow);
     r.addEventListener('mouseenter', () => show(i));
@@ -76,7 +145,25 @@ const films = (await allFilms()).map((f) => {
 <style>
   .head { padding-top: calc(76px + clamp(56px, 10vh, 140px)); padding-bottom: clamp(48px, 6vw, 96px); display: grid; gap: 22px; }
   .index-wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-bottom: var(--section); }
-  .list { grid-column: 1 / span 6; list-style: none; margin: 0; padding: 0; counter-reset: none; }
+  .list { grid-column: 1 / span 6; display: grid; gap: 40px; }
+  .list ol { list-style: none; margin: 0; padding: 0; }
+  .glabel { margin-bottom: 10px; }
+  .start { display: grid; gap: 20px; padding-bottom: clamp(48px, 6vw, 96px); }
+  .start ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .start li { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--stone-faint); align-content: start; }
+  .start a:hover { color: var(--olive); }
+  .archive { display: grid; gap: 24px; padding-bottom: var(--section); }
+  .tbl-wrap { overflow-x: auto; }
+  .tbl { width: 100%; border-collapse: collapse; min-width: 720px; }
+  .tbl th, .tbl td { text-align: left; padding: 14px 20px 14px 0; border-bottom: 1px solid var(--ink-2); font-weight: 400; font-size: var(--fs-caption); vertical-align: baseline; }
+  .tbl thead th, .tbl thead button { font-family: var(--sans); font-size: var(--fs-kicker); letter-spacing: var(--track-kicker); text-transform: uppercase; color: var(--stone-dim); font-weight: 500; }
+  .tbl thead button { background: none; border: 0; padding: 0; cursor: pointer; }
+  .tbl thead button:hover { color: var(--stone); }
+  .tbl thead th[aria-sort='ascending'] button::after { content: ' ↑'; }
+  .tbl thead th[aria-sort='descending'] button::after { content: ' ↓'; }
+  .tbl tbody th { font-family: var(--serif); font-size: 1.1875rem; }
+  .tbl tbody th a:hover { color: var(--olive); }
+  .u { text-decoration: underline; text-underline-offset: 3px; }
   .list a { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; row-gap: 4px; padding: 22px 0; border-top: 1px solid var(--ink-2);
     color: var(--stone-dim); transition: color var(--t-fast); }
   .list li:last-child a { border-bottom: 1px solid var(--ink-2); }
@@ -90,8 +177,9 @@ const films = (await allFilms()).map((f) => {
   .stage img.is-active { opacity: 1; }
   .cards { display: none; }
   @media (max-width: 880px) {
+    .start ol { grid-template-columns: 1fr; }
     .index-wrap { display: none; }
-    .cards { display: grid; gap: 56px; padding-bottom: var(--section); }
+    .cards { display: grid; gap: 56px; padding-bottom: clamp(64px, 10vw, 120px); }
     .card-text { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--ink-2); }
   }
 </style>

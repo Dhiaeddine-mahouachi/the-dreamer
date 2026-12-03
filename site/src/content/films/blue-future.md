@@ -25,11 +25,25 @@ sources:
   - https://www.wwf.it/area-stampa/blue-future-il-documentario-wwf-sui-lavori-blu/
   - https://www.webmanagercenter.com/2021/10/06/473385/blue-future-un-documentaire-sur-lavenir-bleu-durable-en-mediterranee/
 order: 3
+commissioner: WWF Mediterranean Marine Initiative, with the COGITO project
+language: Subtitled in English, French, Spanish, Greek, Turkish, Italian and Croatian
+press:
+  - { outlet: WebManagerCenter, title: '« Blue Future », un documentaire sur l’avenir bleu durable en Méditerranée', date: 6 October 2021, lang: In French, href: 'https://www.webmanagercenter.com/2021/10/06/473385/blue-future-un-documentaire-sur-lavenir-bleu-durable-en-mediterranee/' }
+  - { outlet: WWF Italia, title: 'Blue Future, il documentario WWF sui “lavori blu”', date: 28 October 2021, lang: In Italian, href: 'https://www.wwf.it/area-stampa/blue-future-il-documentario-wwf-sui-lavori-blu/' }
 status: draft
 ---
 
-A WWF documentary in three stories from around the Mediterranean: people whose work depends on the sea, in tourism,
-fishing and renewable energy. One of them is Rania’s story, in Tunisia.
+A collective documentary from the WWF Mediterranean Marine Initiative, produced with the COGITO project and released
+on 28 October 2021, as the COP26 climate talks opened. It follows three young people from Croatia, Tunisia and Italy
+whose lives and work are tied to the sea.
+
+Marina is a researcher gathering data to help fishermen rebuild stocks of langoustine after years of overfishing.
+Rania is an entrepreneur who set out to bring ecotourism to Tunisia’s northern coast, to support local economies and
+traditions. Simone is an engineer in Italy developing renewable energy from waves and sea currents.
+
+The film was written and shot by four filmmakers who share a concern for the Mediterranean: Ante Gugić from Croatia,
+Rabii Ben Brahim, The Dreamer, from Tunisia, and Emanuele Quartarone and Beatrice Surano from Italy. It was released
+with subtitles in seven languages.
 
 <!-- Released 28 October 2021 (WebManagerCenter, 6 Oct 2021). TODO(client): runtime (sources say 35 or 36 min), and whether the full film can be embedded
 (only the trailer is public). -->

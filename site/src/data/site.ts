@@ -45,8 +45,23 @@ export const press = [
     lang: 'In French', href: 'https://managers.tn/2023/08/02/le-youtubeur-tunisien-the-dreamer-remporte-le-prix-du-meilleur-contenu-touristique-au-sultanat-doman/' },
   { outlet: 'Managers', when: 'September 2022', title: 'The Dreamer : un influenceur green made in Tunisia',
     lang: 'In French', href: 'https://managers.tn/2022/09/02/the-dreamer-un-influenceur-green-made-in-tunisia/' },
+  { outlet: 'WebManagerCenter', when: 'October 2021', title: '« Blue Future », un documentaire sur l’avenir bleu durable en Méditerranée',
+    lang: 'In French', href: 'https://www.webmanagercenter.com/2021/10/06/473385/blue-future-un-documentaire-sur-lavenir-bleu-durable-en-mediterranee/' },
   { outlet: 'Discover Tunisia', title: 'Success stories: Rabii Ben Brahim', lang: 'In English',
     href: 'https://www.discovertunisia.com/en/success-stories/rabii-ben-brahim' },
+];
+
+/** Dated timeline for About (AUDIT step 6). Each entry has a source in source/CONTENT_SOURCES.md. */
+export const timeline: { when: string; what: string; href?: string }[] = [
+  { when: '2014', what: 'His career begins; he founds The Dreamer, producing documentaries and awareness films.', href: 'https://managers.tn/2024/02/24/rabii-ben-brahim-the-dreamer-au-pays-des-merveilles/' },
+  { when: 'October 2015', what: 'Speaks at TEDxTBS, El Mourouj.', href: 'https://www.ted.com/tedx/events/15237' },
+  { when: 'December 2017', what: 'Speaks at TEDxDjerba: “What I can do in Tunisia”.', href: 'https://www.ted.com/talks/rabii_ben_brahim_what_i_can_do_in_tunisia' },
+  { when: 'October 2021', what: 'Blue Future, the WWF documentary he co-filmed, is released.', href: '/films/blue-future/' },
+  { when: 'January 2022', what: 'Interviewed by Arab News about his mission.', href: 'https://www.arabnews.fr/culture/rabii-ben-brahim-the-dreamer-une-mission-de-vie-au-service-de-lenvironnement-194521' },
+  { when: '2023', what: 'Best tourism content on YouTube, Arab Tourism Media Awards, Salalah, Oman.', href: 'https://managers.tn/2023/08/02/le-youtubeur-tunisien-the-dreamer-remporte-le-prix-du-meilleur-contenu-touristique-au-sultanat-doman/' },
+  { when: '2024', what: 'Plays the lead in Where Is Diana?, a short by Samy Chaffaï.', href: 'https://www.marbellafilmfestival.com/film/where-is-diana/' },
+  { when: '2025', what: 'Wildlife Wonders, his documentary on Tunisia’s wildlife.', href: '/films/wildlife-wonders/' },
+  { when: 'September 2026', what: 'Walk, workshop and screening at the CinémaJet festival, Zaghouan.', href: '/stories/zaghouan-a-walk-with-a-camera/' },
 ];
 
 /** schema.org Person for every page. Only documented facts. */

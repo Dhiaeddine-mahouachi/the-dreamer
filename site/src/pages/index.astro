@@ -9,19 +9,36 @@ import HeroFilm from '../components/HeroFilm.astro';
 import SectionIntro from '../components/SectionIntro.astro';
 import FilmCard from '../components/FilmCard.astro';
 import SplitFrame from '../components/SplitFrame.astro';
-import Diptych from '../components/Diptych.astro';
 import LogoRow from '../components/LogoRow.astro';
 import { services, partners } from '../data/site';
+import { allStories, storyHref } from '../lib/stories';
+import { getEntry } from 'astro:content';
+import { series, photoId, placeLine } from '../data/photography';
+import { speciesById } from '../data/species';
+import { responsive } from '../lib/img';
+
+// "Now" (AUDIT step 11): the newest real event, by hand. Featured story (step 14): the newest field note.
+const now = { when: 'September 2026', text: 'A walk, a workshop and a screening at the CinémaJet festival in Zaghouan.', href: '/stories/zaghouan-a-walk-with-a-camera/' };
+const [featured] = await allStories();
+// Photograph of the week (step 15): change the id by hand; the caption is built from the photo data.
+const weekId = '700708021';
+const week = series.flatMap((s) => s.photos.map((p) => ({ p, s }))).find(({ p }) => photoId(p) === weekId)!;
+const weekSp = week.p.species ? speciesById[week.p.species] : undefined;
+const wr = responsive(week.p.src);
+const total = series.reduce((n, s) => n + s.photos.length, 0);
+const film = async (id: string) => (await getEntry('films', id))!.data;
+const [tn, ww, df, bf] = await Promise.all(['tunisia', 'wildlife-wonders', 'defender', 'blue-future'].map(film));
 
 const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 const moreFilms = [
   ['Bizerte', 'bizerte', 'Like you’ve never seen before'],
-  ['El Kef', 'el-kef', ''],
-  ['Torda', 'torda', ''],
+  ['El Kef', 'el-kef', 'North-west Tunisia'],
+  ['Torda', 'torda', 'Short film'],
+  ['Djerba', 'djerba', 'Field story'],
 ];
 ---
 <Base title="Home" overlayHeader footerCta={false}
-  description="The Dreamer — films, photographs and field stories about Tunisia’s wildlife, landscapes and people, by Rabii Ben Brahim.">
+  description="The Dreamer, Rabii Ben Brahim: Tunisian wildlife and documentary filmmaker. Drone, field and wildlife films, photographs and field notes from Tunisia’s coasts, forests and deserts.">
 
   <!-- 1. Opening -->
   <HeroFilm
@@ -38,6 +55,11 @@ const moreFilms = [
     primary={{ label: 'Watch the film', href: yt('OtJVufo3IrA'), play: true }}
     credit="Footage from The Dreamer’s Tunisia film"
   />
+
+  <!-- 1b. Now -->
+  <aside class="wrap now" aria-label="Latest">
+    <a href={now.href}><span class="kicker">Now</span><span class="meta num">{now.when}</span><span class="t">{now.text}</span><span class="link">Read</span></a>
+  </aside>
 
   <!-- 2. Statement -->
   <section class="section wrap statement">
@@ -59,21 +81,21 @@ const moreFilms = [
     <div class="films">
       <div class="f-feature">
         <!-- TODO(client): confirm this film's year. Title verified from YouTube (OtJVufo3IrA). -->
-        <FilmCard size="lg" ratio="scope" href="/films/tunisia/" title="Tunisia: Like you’ve never seen before" kind="Film"
+        <FilmCard size="lg" ratio="scope" href="/films/tunisia/" title="Tunisia: Like you’ve never seen before" kind={['Film', tn.runtime].filter(Boolean).join(', ')}
           image="/media/films/tunisia/frame-09.jpg" alt="Aerial view of a green headland above turquoise water"
           preview="/media/hero/preview-wildlife-960.mp4" />
       </div>
       <div class="f-a">
-        <FilmCard ratio="4x5" href="/films/wildlife-wonders/" title="Wildlife Wonders" kind="Documentary" year={2025}
+        <FilmCard ratio="4x5" href="/films/wildlife-wonders/" title="Wildlife Wonders" kind={['Documentary', ww.runtime].filter(Boolean).join(', ')} year={ww.year}
           image="/media/films/wildlife-wonders-otter.jpg" alt="An otter looks out from dark water among reeds" />
       </div>
       <div class="f-b">
-        <FilmCard href="/films/defender/" title="Defender" partner="Land Rover, YKONE" kind="Brand film"
+        <FilmCard href="/films/defender/" title="Defender" partner={df.partners.join(', ')} kind={['Brand film', df.runtime].filter(Boolean).join(', ')} year={df.year}
           image="/media/films/defender/still-15-2.jpg" alt="A Land Rover Defender splashes through a stream in a palm grove"
           preview="/media/films/defender-preview-960.mp4" />
       </div>
       <div class="f-c">
-        <FilmCard href="/films/blue-future/" title="Blue Future" partner="WWF" kind="Documentary" year={2021}
+        <FilmCard href="/films/blue-future/" title="Blue Future" partner="WWF" kind={['Documentary', bf.runtime].filter(Boolean).join(', ')} year={bf.year}
           image="/media/films/blue-future-yt.jpg" alt="Blue Future poster: a profile silhouette filled with sea" />
       </div>
       <div class="f-index">
@@ -87,32 +109,39 @@ const moreFilms = [
     </div>
   </section>
 
-  <!-- 4. In the field -->
+  <!-- 4. Featured field note (keeps the road footage: the note is about the journeys it shows) -->
+  {featured && (
   <section class="section surface-1 field">
     <div class="wrap">
       <SplitFrame trim video="/assets/story/desert-road.mp4" poster="/assets/story/desert-road.jpg"
         alt="A four-by-four crossing orange sand dunes, seen from above" caption="Desert crossing. Drone footage: The Dreamer.">
-        <h2 class="h1">Go where the story begins.</h2>
-        <div class="prose">
-          <p>Rabii’s first journeys crossed Tunisia with a camera and a backpack. The road is still part of the work: desert tracks, coastlines and forest edges.</p>
-        </div>
-        <a class="link" href="https://www.instagram.com/thedreamerwildandfree/" target="_blank" rel="noopener">Follow the journey on Instagram</a>
+        <p class="meta">Field note, {featured.data.dateline}</p>
+        <h2 class="h1"><a href={storyHref(featured)}>{featured.data.title}</a></h2>
+        <p class="dek">{featured.data.dek}</p>
+        <a class="link" href={storyHref(featured)}>Read the field note</a>
       </SplitFrame>
     </div>
   </section>
+  )}
 
-  <!-- 5. Photography -->
-  <section class="section wrap">
-    <SectionIntro kicker="Photography" title="The smallest lives, up close."
-      dek="Wildlife, coast and portraits from years in the field."
-      link={{ label: 'All photography', href: '/photography/' }} />
-    <!-- TODO(client): species names and places to be confirmed by Rabii. -->
-    <Diptych offset
-      images={[
-        { src: '/assets/photography/556626056.jpg', alt: 'A small owl perched on pale limestone', caption: 'A little owl on limestone. Photo: The Dreamer' },
-        { src: '/assets/photography/555826408.jpg', alt: 'A bright green lizard basking on granite', caption: 'A green lizard on granite. Photo: The Dreamer' },
-        { src: '/assets/photography/700708021.jpg', alt: 'An ibis with iridescent wings in flight', caption: 'An ibis in flight. Photo: The Dreamer' },
-      ]} />
+  <!-- 5. Photograph of the week -->
+  <section class="section wrap week">
+    <button class="item week-img" data-lightbox={week.p.src} data-caption={week.p.caption} data-latin={weekSp?.latin} data-place={placeLine(week.p) || undefined}
+      data-credit="Photograph by Rabii Ben Brahim" aria-label={`View larger: ${week.p.alt}`}>
+      <span class="frame r-4x5" data-reveal-image>
+        <img src={week.p.src} srcset={wr.srcset} width={wr.width} height={wr.height} sizes="(max-width: 880px) 100vw, 42vw" alt={week.p.alt} loading="lazy" decoding="async" />
+      </span>
+    </button>
+    <div class="week-text" data-reveal>
+      <p class="kicker">Photograph of the week</p>
+      <p class="cap">
+        <span class="h1">{week.p.caption}</span>
+        {weekSp?.latin && <span class="cap-latin">{weekSp.latin}</span>}
+        <span class="cap-meta">From the series “{week.s.title}”. {placeLine(week.p)}</span>
+      </p>
+      <!-- TODO(client): one sentence about this photograph, and its place and year, from the photo sheet. -->
+      <a class="link" href={`/photography/#p-${weekId}`}>All {total} photographs</a>
+    </div>
   </section>
 
   <!-- 6. Impact -->
@@ -170,8 +199,17 @@ const moreFilms = [
   .index a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1px solid var(--ink-2); transition: color var(--t-fast); }
   .index a:hover { color: var(--olive); }
 
+  .now { margin-top: 0; }
+  .now a { display: grid; grid-template-columns: auto auto 1fr auto; gap: 8px 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--ink-2); }
+  .now .t { font-family: var(--serif); font-size: 1.1875rem; }
+  .now a:hover .t { color: var(--olive); }
   .field { margin-top: var(--section); }
-  .field :global(.prose) { display: grid; gap: 1em; }
+  .field h2 a:hover { color: var(--olive); }
+  .week { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; align-items: end; }
+  .week-img { grid-column: 2 / span 5; display: block; padding: 0; border: 0; background: none; cursor: zoom-in; width: 100%; }
+  .week-img .frame { display: block; }
+  .week-text { grid-column: 8 / span 4; display: grid; gap: 24px; justify-items: start; }
+  .week-text .cap { gap: 8px; }
 
   .impact { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 48px; align-items: center; }
   .impact-media .over { position: absolute; inset: 0; }
@@ -187,7 +225,9 @@ const moreFilms = [
   @media (max-width: 880px) {
     .quote, .statement-foot { grid-column: 1 / -1; }
     .statement .line { text-indent: 0; }
-    .f-a, .f-b, .f-c, .f-index, .impact-media, .impact-text, .work-head, .services { grid-column: 1 / -1; }
+    .f-a, .f-b, .f-c, .f-index, .impact-media, .impact-text, .work-head, .services, .week-img, .week-text { grid-column: 1 / -1; }
+    .now a { grid-template-columns: auto 1fr; }
+    .now .t { grid-column: 1 / -1; }
     .f-a { max-width: 75%; }
   }
 </style>
