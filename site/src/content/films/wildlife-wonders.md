@@ -3,7 +3,6 @@ title: Wildlife Wonders
 subtitle: Tunisia, the fight to save it
 year: 2025
 type: documentary
-runtime: 30 min
 logline: A documentary about Tunisia’s wildlife and the fight to protect it.
 youtube: { id: oBRHiGLC0S4, channel: The Dreamer Wild and Free, poster: /media/films/wildlife-wonders-yt.jpg }
 hero:
@@ -28,6 +27,7 @@ status: draft
 Rabii made the film with wildlife ecologist Zakher Bouragaoui, within the Tunisian Wonders initiative.
 The film has been screened for the public, at a community garden and at the CinémaJet festival in Zaghouan.
 
-<!-- TODO(client): stills from the master, and the approved wording for the
+<!-- TODO(client): the runtime. A CinémaJet listing gave 30 min; a third-party dossier measured the YouTube upload
+at 26:44. Not shown until confirmed. Also: stills from the master, and the approved wording for the
 collaboration with Zakher Bouragaoui and Tunisian Wonders. Do not mention National Geographic until the client
 confirms the wording in writing. -->

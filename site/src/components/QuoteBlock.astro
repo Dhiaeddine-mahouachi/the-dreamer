@@ -6,7 +6,7 @@ const { text, by, context, href, isQuote = true } = Astro.props;
 <figure class="quote" data-reveal>
   <blockquote class="display">{isQuote ? <>&ldquo;{text}&rdquo;</> : text}</blockquote>
   <figcaption class="meta">
-    <span class="by">{by}</span>{context && <span> · {context}</span>}
+    <span class="by">{by}</span>{context && <span>, {context}</span>}
     {href && <> · <a class="link" href={href} target="_blank" rel="noopener">Watch</a></>}
   </figcaption>
 </figure>

@@ -16,20 +16,35 @@ export const socials = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rabii-ben-brahim-007309141', handle: 'Rabii Ben Brahim' },
 ];
 
-/** Talks, interviews and appearances (not films he made). */
+/** Talks, interviews and appearances (not films he made). Sources: source/CONTENT_SOURCES.md, Phase 7. */
 export const talks = [
   { title: 'What I can do in Tunisia', where: 'TEDxDjerba', when: 'December 2017', kind: 'Talk',
     href: 'https://www.ted.com/talks/rabii_ben_brahim_what_i_can_do_in_tunisia' },
+  { title: 'TEDxTBS', where: 'El Mourouj, Ben Arous', when: 'October 2015', kind: 'Talk',
+    href: 'https://www.ted.com/tedx/events/15237' },
+  { title: 'Hikmat Wehbi Podcast, episode 144', where: 'Hikmat Wehbi Podcast', kind: 'Podcast', href: 'https://www.youtube.com/watch?v=1G0s5EGNE9M' },
   { title: 'Kïff Dealer Podcast, episode 18', where: 'Kïff Dealer', kind: 'Podcast', href: 'https://youtu.be/AcNYeD8vvbw' },
   { title: 'Interview', where: 'Radio Cap FM', kind: 'Radio', href: 'https://youtu.be/5ZJtvU-VOjw' },
   { title: 'Sadeem', where: 'The Arab world’s digital creator competition', kind: 'Television', href: 'https://youtu.be/dT68BX8jonk' },
-  { title: 'Where Is Diana?', where: 'Short film directed by Sami Chaffai', when: '2024', kind: 'Acting',
-    href: 'https://www.imdb.com/title/tt35113069/' },
+  { title: 'Where Is Diana?', where: 'Lead role in a short film by Samy Chaffaï, winner of Best Short at the Marbella International Film Festival', when: '2024', kind: 'Acting',
+    href: 'https://www.marbellafilmfestival.com/film/where-is-diana/' },
+];
+
+/** Recognition. Only awards with an independent source. */
+export const awards = [
+  { title: 'Best tourism content on YouTube', where: 'Arab Tourism Media Awards, Salalah, Oman', when: '2023',
+    href: 'https://managers.tn/2023/08/02/le-youtubeur-tunisien-the-dreamer-remporte-le-prix-du-meilleur-contenu-touristique-au-sultanat-doman/' },
 ];
 
 export const press = [
-  { outlet: 'Arab News (French edition)', title: 'Rabii Ben Brahim « The Dreamer » : une mission de vie au service de l’environnement',
+  { outlet: 'Arab News (French edition)', when: 'January 2022', title: 'Rabii Ben Brahim « The Dreamer » : une mission de vie au service de l’environnement',
     lang: 'In French', href: 'https://www.arabnews.fr/culture/rabii-ben-brahim-the-dreamer-une-mission-de-vie-au-service-de-lenvironnement-194521' },
+  { outlet: 'Managers', when: 'February 2024', title: 'Rabii Ben Brahim : the ‘Dreamer’ au pays des merveilles',
+    lang: 'In French', href: 'https://managers.tn/2024/02/24/rabii-ben-brahim-the-dreamer-au-pays-des-merveilles/' },
+  { outlet: 'Managers', when: 'August 2023', title: 'Le youtubeur tunisien « The Dreamer » remporte le prix du meilleur contenu touristique au Sultanat d’Oman',
+    lang: 'In French', href: 'https://managers.tn/2023/08/02/le-youtubeur-tunisien-the-dreamer-remporte-le-prix-du-meilleur-contenu-touristique-au-sultanat-doman/' },
+  { outlet: 'Managers', when: 'September 2022', title: 'The Dreamer : un influenceur green made in Tunisia',
+    lang: 'In French', href: 'https://managers.tn/2022/09/02/the-dreamer-un-influenceur-green-made-in-tunisia/' },
   { outlet: 'Discover Tunisia', title: 'Success stories: Rabii Ben Brahim', lang: 'In English',
     href: 'https://www.discovertunisia.com/en/success-stories/rabii-ben-brahim' },
 ];
@@ -43,5 +58,6 @@ export const personLd = (siteUrl: string) => ({
   url: siteUrl,
   jobTitle: 'Filmmaker and photographer',
   homeLocation: { '@type': 'Country', name: 'Tunisia' },
+  award: awards.map((a) => `${a.title}, ${a.where}, ${a.when}`),
   sameAs: socials.map((s) => s.href),
 });

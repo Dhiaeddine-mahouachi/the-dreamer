@@ -132,3 +132,63 @@ The three landscape photographs show Tunisian places relevant to the editorial t
 - About: talks and appearances (TEDxDjerba 2017, Kïff Dealer EP 18, Radio Cap FM, Sadeem, Where Is Diana?) as listed
   above; press = Arab News (fr) and Discover Tunisia. Photo captions describe only what is visible.
 - Contact: the form is not connected; on submit it says so and points to Instagram. No reply-time promise.
+
+## Phase 7: research dossier (December 2026)
+
+Input: `source/research/2026-12-research-dossier.pdf`, a third-party research dossier supplied by AuraDigital.
+Nothing was copied from it unchecked. Each fact used on the site was re-checked against its source page on
+3 December 2026; the result is noted below. Facts that could not be re-checked are NOT on the site.
+
+### Used (re-checked against the source)
+- Mission quote, "Ma mission est de contribuer à la préservation du patrimoine naturel et culturel de la Tunisie."
+  and "Aujourd'hui, tout ce qui manque, c'est la volonté." Arab News (French edition), January 2022:
+  https://www.arabnews.fr/culture/rabii-ben-brahim-the-dreamer-une-mission-de-vie-au-service-de-lenvironnement-194521
+  Same article: "On a filmé au Liban, en Tunisie, au Maroc et en France. Le but est de promouvoir les réserves
+  naturelles au sein des pays méditerranéens." Used as "filmed nature reserves in Tunisia, Lebanon, Morocco and France".
+- 2014 career start and the company: "le départ effectif de sa carrière remonte à 2014. Suite à quoi, il a créé
+  son entreprise 'The Dreamer', spécialisée dans la communication sur les réseaux sociaux ainsi que dans la
+  production audiovisuelle de documentaires et de messages de sensibilisation." Managers, 24 Feb 2024:
+  https://managers.tn/2024/02/24/rabii-ben-brahim-the-dreamer-au-pays-des-merveilles/
+- Award: "prix du meilleur contenu touristique" at the Arab Tourism Media Awards 2023, Salalah, Oman.
+  Managers, 2 Aug 2023 (single source):
+  https://managers.tn/2023/08/02/le-youtubeur-tunisien-the-dreamer-remporte-le-prix-du-meilleur-contenu-touristique-au-sultanat-doman/
+- Press: Managers, 2 Sep 2022, "The Dreamer : un influenceur green made in Tunisia" (page title checked).
+- TEDxTBS, 24 Oct 2015, El Mourouj, Ben Arous: https://www.ted.com/tedx/events/15237 (speaker listing checked).
+- Hikmat Wehbi Podcast #144 with Rabii Ben Brahim: YouTube 1G0s5EGNE9M (title and channel via oEmbed).
+- Where Is Diana?: director spelled "Samy Chaffaï"; listed "Winner Short" at the Marbella International Film
+  Festival: https://www.marbellafilmfestival.com/film/where-is-diana/ . Rabii acts in it; it is not his film.
+- CinémaJet 2026 (second edition, Zaghouan, 3–13 Sep 2026): "photography with Rabii Ben Brahim – The Dreamer, to
+  discover Zaghouan through the eyes of its inhabitants." EU MedBridge, 7 Sep 2026:
+  https://www.eumedbridge.eu/news/jet-cinema-2026-in-zaghouan-and-jendouba-cinema-comes-to-meet-territories-generations-and-imaginations/
+  This agrees with the organiser's "Ciné-balade avec The Dreamer, CinémaJet 2e édition" post already cited, so the
+  dossier's claim that there was no screening is not followed: both the walk/screening and the workshop are stated.
+- Blue Future release date, 28 October 2021: WebManagerCenter, 6 Oct 2021 (shown as year 2021):
+  https://www.webmanagercenter.com/2021/10/06/473385/blue-future-un-documentaire-sur-lavenir-bleu-durable-en-mediterranee/
+
+### Where the dossier was wrong (checked)
+- Wildlife Wonders title: the dossier says the subtitle exists nowhere. YouTube oEmbed for oBRHiGLC0S4 returns
+  "Wildlife Wonders Tunisia: The Fight to Save It", channel The Dreamer Wild and Free. The site keeps the subtitle.
+- Torda: the dossier found no link to Rabii. YouTube oEmbed for 7ftfKXuN38o returns title "Torda" on The Dreamer Wild
+  and Free channel. The page stays (draft), with a neutral logline.
+
+### Changed because of the dossier
+- Wildlife Wonders runtime "30 min" removed: the CinémaJet listing says 30 min, the dossier measures the upload at
+  26:44, and YouTube could not be read to settle it. TODO(client).
+- El Kef and Torda loglines replaced with statements that are only descriptive.
+
+### Not used (source unreachable or unconfirmed)
+- Blue Future co-direction wording and "he filmed Rania's story" (WWF MMI page: 403), Sustainable Living Film Festival
+  selection (UNDP page: 403), Kapitalis article (404).
+- El Kef as part of the USAID Visit Tunisia / ONTT "Tounes Lik" campaign (page: 403).
+- YouTube publish dates and durations (YouTube refused automated reads), so no `uploadDate` was added.
+- Tunisie Télécom as a client (only his own video descriptions), Xposure Sharjah 2023 talk (name not found in the
+  fetched page), the 2022 equipment seizure (not relevant to the site), IMDb series entry.
+- National Geographic: the dossier quotes his own YouTube descriptions ("Produced within the framework of the National
+  Geographic Explorer Project"). Per CLAUDE.md rule 2 this stays off the site until the client confirms the wording
+  in writing.
+
+### Media added (client files already in the repo)
+- About: `assets/about/02.jpg`, `03.jpg`, `07.jpg`, `09.jpg` in the "From the road" strip, and
+  `assets/documentaries-poster.jpg` as a full-width still. Captions describe only what is visible; places unknown.
+- Not used: collages with children's faces (`assets/impact/photography-workshop.webp`, `field-mentoring.webp`),
+  pending consent; vertical clips with a watermark or burned-in Arabic text.

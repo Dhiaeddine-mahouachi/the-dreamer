@@ -1,6 +1,7 @@
 ---
 import { responsive } from '../lib/img';
-/** Film title page, framed: text on the left, key art in its own ratio on the right. */
+/** Film title page, framed: text on the left; on the right either key art in its own ratio, or the film itself
+ *  (slot "player") when the key art is just the video's poster — so the same image never appears twice. */
 interface Props {
   kicker?: string; title: string; subtitle?: string; dek?: string;
   image?: string; alt?: string; video?: string; ratio?: '16x9' | '4x5' | 'scope'; caption?: string;
@@ -9,7 +10,7 @@ interface Props {
 const { kicker, title, subtitle, dek, image, alt = '', video, ratio = '16x9', caption, watch } = Astro.props;
 const r = image ? responsive(image) : undefined;
 ---
-<section class:list={['fh', `fh--${ratio}`, { 'fh--text': !image }]}>
+<section class:list={['fh', `fh--${Astro.slots.has('player') ? '16x9' : ratio}`, { 'fh--text': !image && !Astro.slots.has('player') }]}>
   <div class="wrap grid">
     <div class="text">
       {kicker && <p class="kicker">{kicker}</p>}
@@ -17,7 +18,12 @@ const r = image ? responsive(image) : undefined;
       {dek && <p class="dek">{dek}</p>}
       {watch && <p><a class="btn" href={watch}><span class="play" aria-hidden="true"></span>Watch</a></p>}
     </div>
-    {image && r && (
+    {Astro.slots.has('player') ? (
+      <figure class="art art--player">
+        <slot name="player" />
+        {caption && <figcaption class="caption">{caption}</figcaption>}
+      </figure>
+    ) : image && r && (
       <figure class="art">
         <div class:list={['frame', `r-${ratio}`]}>
           <img src={image} srcset={r.srcset} width={r.width} height={r.height}

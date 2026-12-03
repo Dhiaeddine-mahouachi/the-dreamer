@@ -10,7 +10,7 @@ import { allFilms, filmHref, typeLabel } from '../../lib/films';
 
 const films = (await allFilms()).map((f) => {
   const card = f.data.card ?? (f.data.hero.image ? { image: f.data.hero.image, alt: f.data.hero.alt, preview: undefined } : undefined);
-  return { f, card, meta: [typeLabel[f.data.type], f.data.year].filter(Boolean).join(' · ') };
+  return { f, card, meta: [typeLabel[f.data.type], f.data.year].filter(Boolean).join(', ') };
 });
 ---
 <Base title="Films" image="/media/og/films.jpg" current="/films/" overlayHeader
@@ -49,7 +49,7 @@ const films = (await allFilms()).map((f) => {
 
   <section class="wrap cards">
     {films.map(({ f, card, meta }, i) => card ? (
-      <FilmCard eager={i === 0} href={filmHref(f)} title={f.data.title} partner={f.data.partners.join(' × ') || undefined} kind={meta}
+      <FilmCard eager={i === 0} href={filmHref(f)} title={f.data.title} partner={f.data.partners.join(', ') || undefined} kind={meta}
         image={card.image} alt={card.alt} sizes="100vw" />
     ) : (
       <a class="card-text" href={filmHref(f)}><span class="h2">{f.data.title}</span><span class="meta">{meta}</span></a>

@@ -22,7 +22,7 @@ interface Props { film: Film; next: Film }
 const { film, next } = Astro.props;
 const d = film.data;
 const { Content } = await render(film);
-const kicker = [typeLabel[d.type], d.year].filter(Boolean).join(' · ');
+const kicker = [typeLabel[d.type], d.year].filter(Boolean).join(', ');
 const facts = [
   ['Type', typeLabel[d.type]],
   ['Year', d.year],
@@ -33,7 +33,10 @@ const facts = [
 const portrait = d.stills.length > 0 && (responsive(d.stills[0].src).height ?? 0) > (responsive(d.stills[0].src).width ?? 1);
 const nextImg = next.data.card ?? (next.data.hero.image ? { image: next.data.hero.image, alt: next.data.hero.alt } : undefined);
 const nr = nextImg ? responsive(nextImg.image) : undefined;
-const watchHref = d.youtube ? '#watch' : undefined;
+// Framed films with a YouTube video: the player is the title-page image (key art = poster, never shown twice).
+const playerInHero = d.hero.mode === 'framed' && !!d.youtube && !d.hero.video;
+const watchHref = d.youtube && !playerInHero ? '#watch' : undefined;
+const watchCaption = d.youtube && `${d.youtube.label === 'Watch the trailer' ? 'Trailer' : 'Full film'}, published on YouTube by ${d.youtube.channel}. Plays with sound when you press play.`;
 const ogImage = `/media/og/film-${film.id}.jpg`;
 const site = Astro.site ?? new URL('https://fifty.ink');
 // schema.org VideoObject: only documented values. TODO(client): uploadDate per film (required by Google for video rich results).
@@ -57,20 +60,25 @@ const videoLd = d.youtube ? [{
       credit={d.hero.caption} />
   ) : (
     <FilmHeroFramed kicker={kicker} title={d.title} subtitle={d.subtitle} dek={d.logline}
-      image={d.hero.image} alt={d.hero.alt} video={d.hero.video} ratio={d.hero.ratio} caption={d.hero.caption}
-      watch={watchHref} />
+      image={d.hero.image} alt={d.hero.alt} video={d.hero.video} ratio={d.hero.ratio} caption={playerInHero ? watchCaption : d.hero.caption}
+      watch={watchHref}>
+      {playerInHero && d.youtube && (
+        <YouTubeFacade slot="player" eager id={d.youtube.id} title={fullTitle(film)} poster={d.youtube.poster}
+          label={d.youtube.label === 'Watch the trailer' ? 'Play trailer' : 'Play film'} />
+      )}
+    </FilmHeroFramed>
   )}
 
-  <div class="wrap">
+  {facts.length > 1 && <div class="wrap">
     <dl class="facts">
       {facts.map(([k, v]) => (<div><dt class="kicker">{k}</dt><dd>{v}</dd></div>))}
     </dl>
-  </div>
+  </div>}
 
-  {d.youtube && (
+  {d.youtube && !playerInHero && (
     <section id="watch" class="section--tight wrap watch">
       <YouTubeFacade id={d.youtube.id} title={fullTitle(film)} poster={d.youtube.poster} label={d.youtube.label === 'Watch the trailer' ? 'Play trailer' : 'Play film'} />
-      <p class="caption">{d.youtube.label === 'Watch the trailer' ? 'Trailer' : 'Full film'}, published on the {d.youtube.channel} YouTube channel. Plays with sound when you press play.</p>
+      <p class="caption">{watchCaption}</p>
     </section>
   )}
 
@@ -99,7 +107,7 @@ const videoLd = d.youtube ? [{
       <span class="next-text">
         <span class="kicker">Next</span>
         <span class="h1">{next.data.title}</span>
-        <span class="meta">{[typeLabel[next.data.type], next.data.year].filter(Boolean).join(' · ')}</span>
+        <span class="meta">{[typeLabel[next.data.type], next.data.year].filter(Boolean).join(', ')}</span>
       </span>
       {nextImg && nr && (
         <span class="frame r-16x9 next-img"><img src={nextImg.image} srcset={nr.srcset} width={nr.width} height={nr.height}

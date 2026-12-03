@@ -15,9 +15,9 @@ import { services, partners } from '../data/site';
 
 const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 const moreFilms = [
-  ['Bizerte', 'bizerte'],
-  ['El Kef', 'el-kef'],
-  ['Torda', 'torda'],
+  ['Bizerte', 'bizerte', 'Like you’ve never seen before'],
+  ['El Kef', 'el-kef', ''],
+  ['Torda', 'torda', ''],
 ];
 ---
 <Base title="Home" overlayHeader footerCta={false}
@@ -32,7 +32,7 @@ const moreFilms = [
     poster="/media/hero/poster.jpg"
     posterMobile="/media/hero/poster-mobile.jpg"
     posterAlt="Clouds over forested mountains at dawn"
-    kicker="Independent documentary · Tunisia"
+    kicker="Documentary filmmaker, Tunisia"
     title="The world is still wild."
     dek="Films, photographs and field stories from Tunisia’s coasts, forests and deserts."
     primary={{ label: 'Watch the film', href: yt('OtJVufo3IrA'), play: true }}
@@ -41,10 +41,12 @@ const moreFilms = [
 
   <!-- 2. Statement -->
   <section class="section wrap statement">
-    <p class="kicker" data-reveal>The Dreamer · Rabii Ben Brahim</p>
-    <p class="display line" data-reveal>A place becomes harder to ignore once its story is seen.</p>
-    <div class="statement-foot" data-reveal>
-      <p class="dek">Rabii grew up watching documentaries with his father and spending time in the forest with his uncle. Today he makes films and photographs that draw attention to Tunisia’s natural and cultural heritage.</p>
+    <blockquote class="quote">
+      <p class="display line" lang="en">“My mission is to contribute to the preservation of Tunisia’s natural and cultural heritage.”</p>
+      <footer class="caption">Rabii Ben Brahim to <a href="https://www.arabnews.fr/culture/rabii-ben-brahim-the-dreamer-une-mission-de-vie-au-service-de-lenvironnement-194521" target="_blank" rel="noopener">Arab News</a>, January 2022. Translated from French.</footer>
+    </blockquote>
+    <div class="statement-foot">
+      <p class="dek">Rabii grew up watching documentaries with his father and spending time in the forest with his uncle. He has since filmed nature reserves in Tunisia, Lebanon, Morocco and France, and in 2023 he received the prize for best tourism content on YouTube at the Arab Tourism Media Awards in Salalah, Oman.</p>
       <a class="link" href="/about/">About Rabii</a>
     </div>
   </section>
@@ -66,19 +68,19 @@ const moreFilms = [
           image="/media/films/wildlife-wonders-otter.jpg" alt="An otter looks out from dark water among reeds" />
       </div>
       <div class="f-b">
-        <FilmCard href="/films/defender/" title="Defender" partner="Land Rover × YKONE" kind="Brand film"
+        <FilmCard href="/films/defender/" title="Defender" partner="Land Rover, YKONE" kind="Brand film"
           image="/media/films/defender/still-15-2.jpg" alt="A Land Rover Defender splashes through a stream in a palm grove"
           preview="/media/films/defender-preview-960.mp4" />
       </div>
       <div class="f-c">
-        <FilmCard href="/films/blue-future/" title="Blue Future" partner="WWF" kind="Documentary"
+        <FilmCard href="/films/blue-future/" title="Blue Future" partner="WWF" kind="Documentary" year={2021}
           image="/media/films/blue-future-yt.jpg" alt="Blue Future poster: a profile silhouette filled with sea" />
       </div>
       <div class="f-index">
         <p class="kicker">More films</p>
         <ul class="index">
-          {moreFilms.map(([t, slug]) => (
-            <li><a href={`/films/${slug}/`}><span class="h3">{t}</span><span class="meta">Film</span></a></li>
+          {moreFilms.map(([t, slug, note]) => (
+            <li><a href={`/films/${slug}/`}><span class="h3">{t}</span><span class="meta">{note}</span></a></li>
           ))}
         </ul>
       </div>
@@ -90,11 +92,9 @@ const moreFilms = [
     <div class="wrap">
       <SplitFrame trim video="/assets/story/desert-road.mp4" poster="/assets/story/desert-road.jpg"
         alt="A four-by-four crossing orange sand dunes, seen from above" caption="Desert crossing. Drone footage: The Dreamer.">
-        <p class="kicker">In the field</p>
         <h2 class="h1">Go where the story begins.</h2>
         <div class="prose">
           <p>Rabii’s first journeys crossed Tunisia with a camera and a backpack. The road is still part of the work: desert tracks, coastlines and forest edges.</p>
-          <p>Wildlife stories ask for time, attention and the willingness to wait.</p>
         </div>
         <a class="link" href="https://www.instagram.com/thedreamerwildandfree/" target="_blank" rel="noopener">Follow the journey on Instagram</a>
       </SplitFrame>
@@ -127,10 +127,9 @@ const moreFilms = [
       <figcaption class="caption">Fieldwork scenes from The Dreamer’s Tunisia film.</figcaption>
     </figure>
     <div class="impact-text" data-reveal>
-      <p class="kicker">Impact</p>
-      <h2 class="h1">Every place has a story worth protecting.</h2>
-      <p class="prose">The films go back to the places they come from: community screenings of Wildlife Wonders, the CinémaJet programme, and photography sessions with young people.</p>
-      <a class="link" href="/impact/">See the work</a>
+      <h2 class="h1">Screenings, walks and workshops.</h2>
+      <p class="prose">Wildlife Wonders has been screened for the public in a community garden and at the CinémaJet festival in Zaghouan, where Rabii also led a photography workshop in 2026.</p>
+      <a class="link" href="/impact/">Impact</a>
     </div>
   </section>
 
@@ -142,13 +141,12 @@ const moreFilms = [
   <!-- 8. Work with us -->
   <section class="section wrap work">
     <div class="work-head" data-reveal>
-      <p class="kicker">Work with The Dreamer</p>
       <h2 class="display">Have a story that needs telling?</h2>
       <a class="btn btn--solid" href="/contact/">Start a conversation</a>
     </div>
     <ul class="services">
       {services.map(([t, d]) => (
-        <li data-reveal><h3>{t}</h3><p class="caption">{d}</p></li>
+        <li><h3>{t}</h3><p class="caption">{d}</p></li>
       ))}
     </ul>
   </section>
@@ -156,8 +154,9 @@ const moreFilms = [
 
 <style>
   .statement { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 36px; }
-  .statement .kicker { grid-column: 2 / -1; }
-  .statement .line { grid-column: 2 / span 9; max-width: 18ch; }
+  .quote { grid-column: 2 / span 10; margin: 0; display: grid; gap: 20px; }
+  .quote .caption a { text-decoration: underline; text-underline-offset: 3px; }
+  .statement .line { max-width: 22ch; text-indent: -0.4em; }
   .statement-foot { grid-column: 7 / span 5; display: grid; gap: 24px; justify-items: start; margin-top: 24px; }
 
   .films { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) var(--gutter); }
@@ -166,7 +165,7 @@ const moreFilms = [
   .f-b { grid-column: 5 / -1; }
   .f-a, .f-b { align-self: end; }
   .f-c { grid-column: 1 / span 7; }
-  .f-index { grid-column: 9 / -1; align-self: end; }
+  .f-index { grid-column: 9 / -1; align-self: start; }
   .index { list-style: none; margin: 16px 0 0; padding: 0; }
   .index a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1px solid var(--ink-2); transition: color var(--t-fast); }
   .index a:hover { color: var(--olive); }
@@ -186,7 +185,8 @@ const moreFilms = [
   .services li { padding: 22px 0; border-top: 1px solid var(--ink-2); display: grid; gap: 8px; }
 
   @media (max-width: 880px) {
-    .statement .kicker, .statement .line, .statement-foot { grid-column: 1 / -1; }
+    .quote, .statement-foot { grid-column: 1 / -1; }
+    .statement .line { text-indent: 0; }
     .f-a, .f-b, .f-c, .f-index, .impact-media, .impact-text, .work-head, .services { grid-column: 1 / -1; }
     .f-a { max-width: 75%; }
   }

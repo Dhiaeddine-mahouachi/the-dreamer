@@ -45,6 +45,18 @@ These are gaps where the site currently says less rather than guess. Each one ha
 - [ ] **`uploadDate` per film.** Google needs it for video rich results. Take it from each YouTube video's publish date,
       then add it to the VideoObject in `films/[slug].astro:39`.
 
+### Raised by the research dossier (Dec 2026); details in `source/CONTENT_SOURCES.md`, Phase 7
+- [ ] **National Geographic.** His own YouTube descriptions say Wildlife Wonders was "produced within the framework of
+      the National Geographic Explorer Project", with grantee Zakher Bouragaoui. If the client wants this on the site,
+      we need his written confirmation and the exact wording (CLAUDE.md rule 2). Until then nothing about it is shown.
+- [ ] **Wildlife Wonders runtime.** 30 min (CinémaJet listing) or 26:44 (the YouTube upload)?
+- [ ] **El Kef.** Was it made for the 2022 "Tounes Lik" campaign (USAID Visit Tunisia, ONTT)? Can we say so?
+- [ ] **Blue Future.** Runtime (35 or 36 min), and Rabii's exact credit (co-director, or one of four filmmakers).
+- [ ] **Tunisie Télécom.** Client for the "like you've never seen before" series (Bizerte, South Tunisia)? May we name them?
+- [ ] **Torda.** What the film is (the razorbill, *Alca torda*?), the year, and the region.
+- [ ] **More films on his channel** not yet on the site: *South Tunisia Like you've never seen before* (2021), *Mazel
+      el kheir fi Tounes* (2020), and the TV series *The Dreamer Wild and Free* (2015). Add them?
+
 ## B. Nice to have (can follow launch)
 - [ ] Showreel master without burned-in text (item 1) to replace the hero loop.
 - [ ] Behind-the-scenes clips (item 3).

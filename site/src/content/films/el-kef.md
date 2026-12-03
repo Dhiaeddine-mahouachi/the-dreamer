@@ -1,7 +1,7 @@
 ---
 title: El Kef
 type: place-film
-logline: A film connected to place and sustainable tourism in El Kef.
+logline: A film of El Kef, in north-west Tunisia.
 youtube: { id: xKpNfEQQrWE, channel: The Dreamer Wild and Free, poster: /media/films/el-kef-yt.jpg }
 hero:
   mode: framed
@@ -16,4 +16,5 @@ order: 6
 status: draft
 ---
 
-<!-- TODO(client): year, runtime, partners (if any), a short description in Rabii's words, and stills. -->
+<!-- A third-party dossier links this video to the 2022 "Tounes Lik" campaign (USAID Visit Tunisia, ONTT); the
+source page could not be opened to confirm, so it is not stated. TODO(client): confirm that, the year, runtime, a short description in Rabii's words, and stills. -->

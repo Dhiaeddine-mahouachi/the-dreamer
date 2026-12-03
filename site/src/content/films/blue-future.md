@@ -1,5 +1,6 @@
 ---
 title: Blue Future
+year: 2021
 type: documentary
 role: Co-filmmaker
 partners: [WWF, COGITO]
@@ -22,6 +23,7 @@ credits:
   - { role: Produced by, name: WWF with COGITO }
 sources:
   - https://www.wwf.it/area-stampa/blue-future-il-documentario-wwf-sui-lavori-blu/
+  - https://www.webmanagercenter.com/2021/10/06/473385/blue-future-un-documentaire-sur-lavenir-bleu-durable-en-mediterranee/
 order: 3
 status: draft
 ---
@@ -29,5 +31,5 @@ status: draft
 A WWF documentary in three stories from around the Mediterranean: people whose work depends on the sea, in tourism,
 fishing and renewable energy. One of them is Rania’s story, in Tunisia.
 
-<!-- TODO(client): year, runtime, and whether the full film can be embedded
+<!-- Released 28 October 2021 (WebManagerCenter, 6 Oct 2021). TODO(client): runtime (sources say 35 or 36 min), and whether the full film can be embedded
 (only the trailer is public). -->

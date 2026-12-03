@@ -1,6 +1,6 @@
 ---
 import { responsive } from '../lib/img';
-/** Film card. Caption follows the reference pattern: TITLE — PARTNER ……… YEAR (redesign/references/NOTES.md). */
+/** Film card. Caption: title in the serif with partners beneath it, type and year set as metadata on the right. */
 interface Props {
   href: string; title: string; image: string; alt?: string; partner?: string; year?: number | string;
   kind?: string; preview?: string; size?: 'lg' | 'md' | 'sm'; ratio?: 'scope' | '16x9' | '4x5'; trim?: boolean; sizes?: string; eager?: boolean;
@@ -16,9 +16,9 @@ const r = responsive(image);
   </div>
   <div class="cap">
     <p class="title">
-      <span class="t">{title}</span>{partner && <span class="p"> — {partner}</span>}
+      <span class="t">{title}</span>{partner && <span class="p">{partner}</span>}
     </p>
-    <p class="year">{[kind, year].filter(Boolean).join(' · ')}</p>
+    <p class="year">{[kind, year].filter(Boolean).join(', ')}</p>
   </div>
 </a>
 <style>
@@ -28,11 +28,11 @@ const r = responsive(image);
   .film:hover .frame:not(.trim) img { transform: scale(1.02); }
   .film.is-previewing video { opacity: 1; }
   .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-top: 14px; border-top: 1px solid var(--ink-2); }
-  .title { font-family: var(--sans); font-size: var(--fs-ui); letter-spacing: var(--track-ui); text-transform: uppercase; font-stretch: 92%; }
-  .t { color: var(--stone); font-weight: 500; }
-  .p { color: var(--stone-dim); }
+  .title { display: grid; gap: 4px; }
+  .t { color: var(--stone); font-family: var(--serif); font-size: var(--fs-h3); line-height: 1.25; transition: color var(--t-fast); }
+  .p { color: var(--stone-dim); font-size: var(--fs-caption); }
   .year { font-size: var(--fs-ui); color: var(--stone-dim); white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: var(--track-ui); text-transform: uppercase; font-stretch: 92%; }
   .film--lg .cap { padding-top: 18px; }
-  .film--lg .t { font-size: 1rem; }
+  .film--lg .t { font-size: var(--fs-h2); }
   .film:hover .t { color: var(--olive); }
 </style>

@@ -1,7 +1,7 @@
 ---
 title: Torda
 type: place-film
-logline: A field film connected to biodiversity.
+logline: A short film published on The Dreamer’s YouTube channel.
 youtube: { id: 7ftfKXuN38o, channel: The Dreamer Wild and Free, poster: none }
 hero:
   mode: framed

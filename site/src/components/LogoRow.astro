@@ -11,6 +11,7 @@ const { names, label = 'Worked with' } = Astro.props;
   .logos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; padding-block: 32px; border-block: 1px solid var(--ink-2); }
   .kicker { grid-column: 1 / span 2; }
   ul { grid-column: 3 / -1; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px clamp(28px, 4vw, 64px); }
-  li { font-family: var(--sans); font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem); font-weight: 600; font-stretch: 80%; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone-dim); }
+  /* Names in the serif, as written by each organisation (TEDxDjerba, CinémaJet) — never forced to caps. */
+  li { font-family: var(--serif); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem); line-height: 1.2; color: var(--stone-dim); }
   @media (max-width: 880px) { .kicker, ul { grid-column: 1 / -1; } ul { margin-top: 16px; } }
 </style>
