@@ -17,11 +17,15 @@ if (header?.classList.contains('is-overlay')) {
 }
 const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu]');
 const mobileNav = document.getElementById('mobile-nav');
-menuBtn?.addEventListener('click', () => {
-  const open = menuBtn.getAttribute('aria-expanded') === 'true';
-  menuBtn.setAttribute('aria-expanded', String(!open)); menuBtn.textContent = open ? 'Menu' : 'Close';
-  if (mobileNav) mobileNav.hidden = open;
-  header?.classList.toggle('is-solid', !open || window.scrollY > window.innerHeight * 0.6);
+const setMenu = (open: boolean) => {
+  if (!menuBtn) return;
+  menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? 'Close' : 'Menu';
+  if (mobileNav) mobileNav.hidden = !open;
+  header?.classList.toggle('is-solid', open || window.scrollY > window.innerHeight * 0.6);
+};
+menuBtn?.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && menuBtn?.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); }
 });
 
 // Hero video: load after first paint, never under reduced motion; pause button (WCAG 2.2.2)

@@ -13,7 +13,7 @@ const films = (await allFilms()).map((f) => {
   return { f, card, meta: [typeLabel[f.data.type], f.data.year].filter(Boolean).join(' · ') };
 });
 ---
-<Base title="Films" current="/films/" overlayHeader
+<Base title="Films" image="/media/og/films.jpg" current="/films/" overlayHeader
   description="Documentaries, films of place and commissions by The Dreamer, filmed across Tunisia.">
   <section class="wrap head">
     <p class="kicker">Films</p>

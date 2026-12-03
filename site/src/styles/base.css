@@ -69,6 +69,9 @@ p { margin: 0; }
 .surface-1 { background: var(--ink-1); }
 .rule { border: 0; border-top: 1px solid var(--ink-2); margin: 0; }
 .bleed { width: 100%; }
+.skip { position: fixed; top: 12px; left: 12px; z-index: 10000; padding: 0.8em 1.2em; background: var(--stone); color: var(--ink-0);
+  font-family: var(--sans); font-size: var(--fs-ui); text-transform: uppercase; letter-spacing: var(--track-ui); transform: translateY(-200%); }
+.skip:focus { transform: none; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Media frames — 0 radius, no shadows */

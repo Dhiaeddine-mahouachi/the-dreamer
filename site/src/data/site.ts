@@ -33,3 +33,15 @@ export const press = [
   { outlet: 'Discover Tunisia', title: 'Success stories: Rabii Ben Brahim', lang: 'In English',
     href: 'https://www.discovertunisia.com/en/success-stories/rabii-ben-brahim' },
 ];
+
+/** schema.org Person for every page. Only documented facts. */
+export const personLd = (siteUrl: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Rabii Ben Brahim',
+  alternateName: 'The Dreamer',
+  url: siteUrl,
+  jobTitle: 'Filmmaker and photographer',
+  homeLocation: { '@type': 'Country', name: 'Tunisia' },
+  sameAs: socials.map((s) => s.href),
+});

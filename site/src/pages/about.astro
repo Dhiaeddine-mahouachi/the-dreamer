@@ -10,7 +10,7 @@ import Diptych from '../components/Diptych.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
 import { talks, press } from '../data/site';
 ---
-<Base title="About" current="/about/" overlayHeader
+<Base title="About" image="/media/og/about.jpg" type="profile" current="/about/" overlayHeader
   description="Rabii Ben Brahim, The Dreamer: a Tunisian filmmaker and photographer drawing attention to his country’s natural and cultural heritage.">
 
   <section class="wrap opening">
@@ -53,7 +53,7 @@ import { talks, press } from '../data/site';
     ]} />
   </section>
 
-  <section class="section wrap talks">
+  <section class="section wrap talks" id="talks">
     <div class="talks-head" data-reveal>
       <p class="kicker">Talks and conversations</p>
       <h2 class="h1">On stage, on air, on screen.</h2>

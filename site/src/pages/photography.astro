@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import { responsive } from '../lib/img';
 import { series } from '../data/photography';
 ---
-<Base title="Photography" current="/photography/" overlayHeader footerCta={false}
+<Base title="Photography" image="/media/og/photography.jpg" current="/photography/" overlayHeader footerCta={false}
   description="Photographs by The Dreamer, Rabii Ben Brahim: wildlife, small lives, birds, the coast from above and people of the sea.">
 
   <section class="wrap head">
@@ -44,7 +44,7 @@ import { series } from '../data/photography';
     </section>
   ))}
 
-  <section class="section wrap prints" data-reveal>
+  <section class="section wrap prints" id="prints" data-reveal>
     <p class="kicker">Prints</p>
     <h2 class="h1">Selected images are available as prints.</h2>
     <!-- TODO(client): formats, papers, editions and prices, or keep "ask us" for now. -->

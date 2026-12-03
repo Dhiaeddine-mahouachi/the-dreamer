@@ -1,0 +1,18 @@
+---
+/** Static redirect for an old URL (GitHub Pages has no server redirects). Instant meta refresh + canonical + link. */
+interface Props { to: string; label: string }
+const { to, label } = Astro.props;
+const href = new URL(to, Astro.site ?? 'https://fifty.ink').href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{label} | The Dreamer</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={href} />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <style>body{margin:0;background:#080a09;color:#d9d7ce;font:16px/1.6 Georgia,serif;display:grid;place-items:center;min-height:100vh}a{color:inherit}</style>
+  </head>
+  <body><p>This page has moved to <a href={to}>{label}</a>.</p></body>
+</html>

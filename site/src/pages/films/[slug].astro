@@ -34,8 +34,21 @@ const portrait = d.stills.length > 0 && (responsive(d.stills[0].src).height ?? 0
 const nextImg = next.data.card ?? (next.data.hero.image ? { image: next.data.hero.image, alt: next.data.hero.alt } : undefined);
 const nr = nextImg ? responsive(nextImg.image) : undefined;
 const watchHref = d.youtube ? '#watch' : undefined;
+const ogImage = `/media/og/film-${film.id}.jpg`;
+const site = Astro.site ?? new URL('https://fifty.ink');
+// schema.org VideoObject: only documented values. TODO(client): uploadDate per film (required by Google for video rich results).
+const videoLd = d.youtube ? [{
+  '@context': 'https://schema.org', '@type': 'VideoObject',
+  name: fullTitle(film), description: d.logline,
+  thumbnailUrl: new URL(ogImage, site).href,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${d.youtube.id}`,
+  url: `https://www.youtube.com/watch?v=${d.youtube.id}`,
+  ...(d.runtime ? { duration: `PT${parseInt(d.runtime)}M` } : {}),
+  ...(d.credits.some((c) => /director|film by/i.test(c.role)) ? { director: { '@type': 'Person', name: 'Rabii Ben Brahim' } } : {}),
+  ...(d.year ? { dateCreated: String(d.year) } : {}),
+}] : [];
 ---
-<Base title={fullTitle(film)} description={d.logline} overlayHeader current="/films/" noindex={d.status === 'draft'}>
+<Base title={fullTitle(film)} description={d.logline} image={ogImage} type="video.movie" jsonLd={videoLd} overlayHeader current="/films/" noindex={d.status === 'draft'}>
   {d.hero.mode === 'full' && d.hero.image ? (
     <HeroFilm height="tall" poster={d.hero.image} posterMobile={d.hero.imageMobile} posterAlt={d.hero.alt}
       video={d.hero.video} videoMobile={d.hero.videoMobile}

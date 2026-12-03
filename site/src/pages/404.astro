@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" noindex overlayHeader footerCta={false}>
+  <section class="wrap nf">
+    <p class="kicker">404</p>
+    <h1 class="display">This trail ends here.</h1>
+    <p class="dek">The page you were looking for has moved or never existed. The films and photographs are still where they were.</p>
+    <p class="links"><a class="btn" href="/">Home</a> <a class="btn" href="/films/">Films</a> <a class="btn" href="/photography/">Photography</a></p>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 80svh; padding-top: calc(76px + clamp(56px, 12vh, 160px)); display: grid; gap: 24px; align-content: start; justify-items: start; }
+  .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+</style>
