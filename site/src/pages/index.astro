@@ -1,14 +1,198 @@
 ---
-// Phase 0 placeholder: proves the build, content collections and media paths work.
-// The real homepage is built in Phase 2 (redesign/06-BUILD-PROMPTS.md).
+/**
+ * Homepage — redesign/03-PAGE-BLUEPRINTS.md "Home".
+ * Copy rules: facts only from source/CONTENT_SOURCES.md; lines reused from the live site where possible.
+ * Film links point to YouTube until the film pages exist (Phase 3).
+ */
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-const films = (await getCollection('films')).sort((a, b) => a.data.order - b.data.order);
+import HeroFilm from '../components/HeroFilm.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import FilmCard from '../components/FilmCard.astro';
+import SplitFrame from '../components/SplitFrame.astro';
+import Diptych from '../components/Diptych.astro';
+import LogoRow from '../components/LogoRow.astro';
+
+const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+const moreFilms = [
+  ['Bizerte', 'uyeXpLjqgxw'],
+  ['El Kef', 'xKpNfEQQrWE'],
+  ['Sadeem', 'dT68BX8jonk'],
+  ['Radio Cap FM', '5ZJtvU-VOjw'],
+];
+// TODO(client): confirm the services list and wording.
+const services = [
+  ['Documentary films', 'Short and long-form documentaries about nature, people and place.'],
+  ['Wildlife and aerial cinematography', 'Field, drone and underwater filming across Tunisia.'],
+  ['Brand films', 'Campaigns shot on location, like Defender for Land Rover with YKONE.'],
+  ['Talks and screenings', 'From TEDxDjerba to community screenings of the films.'],
+];
 ---
-<Base title="Home">
-  <main style="font-family: system-ui; padding: 48px; background:#080A09; color:#D9D7CE; min-height:100vh">
-    <p>The Dreamer v2 — scaffold (Phase 0). Design starts in Phase 1.</p>
-    <img src="/assets/hero-new/poster.webp" alt="" width="480" />
-    <ul>{films.map((f) => <li>{f.data.title} — {f.data.status}</li>)}</ul>
-  </main>
+<Base title="Home" overlayHeader footerCta={false}
+  description="The Dreamer — films, photographs and field stories about Tunisia’s wildlife, landscapes and people, by Rabii Ben Brahim.">
+
+  <!-- 1. Opening -->
+  <HeroFilm
+    video="/media/hero/loop-1080.mp4"
+    videoMobile="/media/hero/loop-mobile.mp4"
+    poster="/media/hero/poster.jpg"
+    posterMobile="/media/hero/poster-mobile.jpg"
+    posterAlt="Clouds over forested mountains at dawn"
+    kicker="Independent documentary · Tunisia"
+    title="The world is still wild."
+    dek="Films, photographs and field stories from Tunisia’s coasts, forests and deserts."
+    primary={{ label: 'Watch the film', href: yt('OtJVufo3IrA'), play: true }}
+    credit="Footage from The Dreamer’s Tunisia film"
+  />
+
+  <!-- 2. Statement -->
+  <section class="section wrap statement">
+    <p class="kicker" data-reveal>The Dreamer · Rabii Ben Brahim</p>
+    <p class="display line" data-reveal>A place becomes harder to ignore once its story is seen.</p>
+    <div class="statement-foot" data-reveal>
+      <p class="dek">Rabii grew up watching documentaries with his father and spending time in the forest with his uncle. Today he makes films and photographs that draw attention to Tunisia’s natural and cultural heritage.</p>
+      <a class="link" href="/about/">About Rabii</a>
+    </div>
+  </section>
+
+  <!-- 3. Selected films -->
+  <section class="section--tight wrap">
+    <SectionIntro kicker="Films" title="Stories in motion"
+      dek="Documentaries, field films and commissions, shot in Tunisia’s wild places."
+      link={{ label: 'All films', href: '/films/' }} />
+    <div class="films">
+      <div class="f-feature">
+        <!-- TODO(client): confirm this film's exact title and year. -->
+        <FilmCard size="lg" ratio="scope" trim href={yt('OtJVufo3IrA')} title="Tunisia" partner="The Dreamer" kind="Film"
+          image="/assets/frames/tunisia-09.jpg" alt="Aerial view of a green headland above turquoise water"
+          preview="/media/hero/preview-wildlife-960.mp4" />
+      </div>
+      <div class="f-a">
+        <FilmCard ratio="4x5" href={yt('oBRHiGLC0S4')} title="Wildlife Wonders" kind="Documentary" year={2025}
+          image="/media/films/wildlife-wonders-otter.jpg" alt="An otter looks out from dark water among reeds" />
+      </div>
+      <div class="f-b">
+        <FilmCard href={yt('YkmgKAZFtXs')} title="Defender" partner="Land Rover × YKONE" kind="Brand film"
+          image="/media/films/defender-scope.jpg" alt="A Land Rover Defender drives through a wave of spray on a beach"
+          preview="/media/films/defender-preview-960.mp4" />
+      </div>
+      <div class="f-c">
+        <FilmCard href={yt('OyaSu8oF-D8')} title="Blue Future" partner="WWF" kind="Documentary"
+          image="/media/films/blue-future-yt.jpg" alt="Blue Future poster: a profile silhouette filled with sea" />
+      </div>
+      <div class="f-index">
+        <p class="kicker">More films</p>
+        <ul class="index">
+          {moreFilms.map(([t, id]) => (
+            <li><a href={yt(id)} target="_blank" rel="noopener"><span class="h3">{t}</span><span class="meta">Watch</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. In the field -->
+  <section class="section surface-1 field">
+    <div class="wrap">
+      <SplitFrame trim video="/assets/story/desert-road.mp4" poster="/assets/story/desert-road.jpg"
+        alt="A four-by-four crossing orange sand dunes, seen from above" caption="Desert crossing. Drone footage: The Dreamer.">
+        <p class="kicker">In the field</p>
+        <h2 class="h1">Go where the story begins.</h2>
+        <div class="prose">
+          <p>Rabii’s first journeys crossed Tunisia with a camera and a backpack. The road is still part of the work: desert tracks, coastlines and forest edges.</p>
+          <p>Wildlife stories ask for time, attention and the willingness to wait.</p>
+        </div>
+        <a class="link" href="https://www.instagram.com/thedreamerwildandfree/" target="_blank" rel="noopener">Follow the journey on Instagram</a>
+      </SplitFrame>
+    </div>
+  </section>
+
+  <!-- 5. Photography -->
+  <section class="section wrap">
+    <SectionIntro kicker="Photography" title="The smallest lives, up close."
+      dek="Wildlife, coast and portraits from years in the field."
+      link={{ label: 'All photography', href: '/photography/' }} />
+    <!-- TODO(client): species names and places to be confirmed by Rabii. -->
+    <Diptych offset
+      images={[
+        { src: '/assets/photography/556626056.jpg', alt: 'A small owl perched on pale limestone', caption: 'A little owl on limestone. Photo: The Dreamer' },
+        { src: '/assets/photography/555826408.jpg', alt: 'A bright green lizard basking on granite', caption: 'A green lizard on granite. Photo: The Dreamer' },
+        { src: '/assets/photography/700708021.jpg', alt: 'An ibis with iridescent wings in flight', caption: 'An ibis in flight. Photo: The Dreamer' },
+      ]} />
+  </section>
+
+  <!-- 6. Impact -->
+  <section class="section--tight wrap impact">
+    <figure class="impact-media">
+      <div class="frame r-16x9" data-reveal-image>
+        <img src="/media/impact/fieldwork-poster.jpg" alt="" loading="lazy" decoding="async" width="1280" height="720" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible
+          data-src="/media/impact/fieldwork-1280.mp4" aria-label="Montage of people working in the field: binoculars, plant surveys, a conversation on the grass"></video>
+      </div>
+      <!-- TODO(client): photos/footage of the community screenings and CinémaJet sessions would fit this section better. -->
+      <figcaption class="caption">Fieldwork scenes from The Dreamer’s Tunisia film.</figcaption>
+    </figure>
+    <div class="impact-text" data-reveal>
+      <p class="kicker">Impact</p>
+      <h2 class="h1">Every place has a story worth protecting.</h2>
+      <p class="prose">The films go back to the places they come from: community screenings of Wildlife Wonders, the CinémaJet programme, and photography sessions with young people.</p>
+      <a class="link" href="/impact/">See the work</a>
+    </div>
+  </section>
+
+  <!-- 7. Worked with -->
+  <section class="section--tight wrap">
+    <LogoRow label="Films and talks with" names={['WWF', 'COGITO', 'Land Rover', 'YKONE', 'TEDxDjerba']} />
+  </section>
+
+  <!-- 8. Work with us -->
+  <section class="section wrap work">
+    <div class="work-head" data-reveal>
+      <p class="kicker">Work with The Dreamer</p>
+      <h2 class="display">Have a story that needs telling?</h2>
+      <a class="btn btn--solid" href="/contact/">Start a conversation</a>
+    </div>
+    <ul class="services">
+      {services.map(([t, d]) => (
+        <li data-reveal><h3>{t}</h3><p class="caption">{d}</p></li>
+      ))}
+    </ul>
+  </section>
 </Base>
+
+<style>
+  .statement { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 36px; }
+  .statement .kicker { grid-column: 2 / -1; }
+  .statement .line { grid-column: 2 / span 9; max-width: 18ch; }
+  .statement-foot { grid-column: 7 / span 5; display: grid; gap: 24px; justify-items: start; margin-top: 24px; }
+
+  .films { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) var(--gutter); }
+  .f-feature { grid-column: 1 / -1; }
+  .f-a { grid-column: 1 / span 4; }
+  .f-b { grid-column: 5 / -1; }
+  .f-a, .f-b { align-self: end; }
+  .f-c { grid-column: 1 / span 7; }
+  .f-index { grid-column: 9 / -1; align-self: end; }
+  .index { list-style: none; margin: 16px 0 0; padding: 0; }
+  .index a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 1px solid var(--ink-2); transition: color var(--t-fast); }
+  .index a:hover { color: var(--olive); }
+
+  .field { margin-top: var(--section); }
+  .field :global(.prose) { display: grid; gap: 1em; }
+
+  .impact { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 48px; align-items: center; }
+  .impact-media .over { position: absolute; inset: 0; }
+  .impact-media { grid-column: 1 / span 7; margin: 0; display: grid; gap: 14px; }
+  .impact-text { grid-column: 9 / -1; display: grid; gap: 24px; justify-items: start; }
+
+  .work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 64px; }
+  .work-head { grid-column: 1 / span 7; display: grid; gap: 32px; justify-items: start; }
+  .work-head .display { max-width: 13ch; }
+  .services { grid-column: 9 / -1; align-self: end; list-style: none; margin: 0; padding: 0; }
+  .services li { padding: 22px 0; border-top: 1px solid var(--ink-2); display: grid; gap: 8px; }
+
+  @media (max-width: 880px) {
+    .statement .kicker, .statement .line, .statement-foot { grid-column: 1 / -1; }
+    .f-a, .f-b, .f-c, .f-index, .impact-media, .impact-text, .work-head, .services { grid-column: 1 / -1; }
+    .f-a { max-width: 75%; }
+  }
+</style>

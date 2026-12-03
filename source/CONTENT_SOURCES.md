@@ -78,3 +78,7 @@ The three landscape photographs show Tunisian places relevant to the editorial t
   TODO(client): approve the logo treatment.
 - Photography in the styleguide: no places or years are stated, because none are confirmed. Species names are marked
   "to be confirmed by Rabii".
+- Correction: `assets/projects/community-field.mp4` is Land Rover Defender campaign footage (dunes, Cap Bon, Land Rover
+  logo), not a community gathering. It is now used only as the Defender hover preview (`site/public/media/films/defender-preview-960.mp4`).
+- Hero loop, posters, previews and `site/public/media/impact/fieldwork-1280.mp4` (0:89–0:99 of the landing film) are
+  cropped to 1689×950 from (20,130) and rescaled, which removes the burned-in "The Dreamer" watermark (top right).

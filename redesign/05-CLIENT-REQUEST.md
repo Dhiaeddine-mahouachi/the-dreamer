@@ -31,6 +31,14 @@ cinematic the site can be. Could you send us the following via a shared Drive/We
 9. Contact email for inquiries, and whether you want a contact form.
 10. Do prints exist for sale? Formats/prices, or "ask us" only for now?
 
+**Added after the homepage build**
+13. Photos or short clips of the community screenings, CinémaJet sessions and photography workshops
+    (the Impact section currently uses fieldwork scenes from the Tunisia film).
+14. The exact title and year of the Tunisia film used on the homepage (YouTube OtJVufo3IrA), and of the
+    film the landing footage comes from.
+15. Approval of the logo treatment on the new site (elephant symbol + "THE DREAMER" set in type).
+16. Confirmation of the four services listed on the homepage.
+
 **Decisions**
 11. Is the site's first language English, French or both? (Arabic later?)
 12. Three websites you like and one you dislike — and why.

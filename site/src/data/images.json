@@ -1,0 +1,272 @@
+{
+ "/assets/frames/tunisia-09.jpg": {
+  "width": 1600,
+  "height": 900,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/b03299e3e7-tunisia-09-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/b03299e3e7-tunisia-09-960.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/media/r/b03299e3e7-tunisia-09-1600.webp"
+   }
+  ]
+ },
+ "/assets/photography/555826408.jpg": {
+  "width": 900,
+  "height": 1125,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/a2f08be300-555826408-480.webp"
+   }
+  ]
+ },
+ "/assets/photography/556626056.jpg": {
+  "width": 900,
+  "height": 1125,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/6a846c9a52-556626056-480.webp"
+   }
+  ]
+ },
+ "/assets/photography/655081329.jpg": {
+  "width": 900,
+  "height": 1125,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/7d4a14b30f-655081329-480.webp"
+   }
+  ]
+ },
+ "/assets/photography/655487978.jpg": {
+  "width": 900,
+  "height": 1125,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/22d631f7cd-655487978-480.webp"
+   }
+  ]
+ },
+ "/assets/photography/700708021.jpg": {
+  "width": 900,
+  "height": 1125,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/66ce14db77-700708021-480.webp"
+   }
+  ]
+ },
+ "/assets/projects/djerba/01-seaside-portrait.webp": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/1b89d713a4-01-seaside-portrait-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/1b89d713a4-01-seaside-portrait-960.webp"
+   }
+  ]
+ },
+ "/assets/projects/djerba/02-blue-door.webp": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/83bd59a0b0-02-blue-door-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/83bd59a0b0-02-blue-door-960.webp"
+   }
+  ]
+ },
+ "/assets/projects/djerba/03-coastal-courtyard.webp": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/4db09160f8-03-coastal-courtyard-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/4db09160f8-03-coastal-courtyard-960.webp"
+   }
+  ]
+ },
+ "/assets/projects/djerba/04-rabii-filming.webp": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/8019851641-04-rabii-filming-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/8019851641-04-rabii-filming-960.webp"
+   }
+  ]
+ },
+ "/assets/projects/djerba/05-interview.webp": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/0d6139bf68-05-interview-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/0d6139bf68-05-interview-960.webp"
+   }
+  ]
+ },
+ "/assets/projects/djerba/06-land-rover.webp": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/730d6d8f62-06-land-rover-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/730d6d8f62-06-land-rover-960.webp"
+   }
+  ]
+ },
+ "/assets/projects/djerba/07-team.webp": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/57713b938d-07-team-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/57713b938d-07-team-960.webp"
+   }
+  ]
+ },
+ "/assets/projects/djerba/08-camera-and-guest.webp": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/158e4ca575-08-camera-and-guest-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/158e4ca575-08-camera-and-guest-960.webp"
+   }
+  ]
+ },
+ "/assets/story/desert-road.jpg": {
+  "width": 720,
+  "height": 1280,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/77e5bd402a-desert-road-480.webp"
+   }
+  ]
+ },
+ "/media/films/blue-future-yt.jpg": {
+  "width": 1280,
+  "height": 720,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/f9dd26a206-blue-future-yt-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/f9dd26a206-blue-future-yt-960.webp"
+   }
+  ]
+ },
+ "/media/films/defender-scope.jpg": {
+  "width": 1280,
+  "height": 532,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/2b1f464c8d-defender-scope-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/2b1f464c8d-defender-scope-960.webp"
+   }
+  ]
+ },
+ "/media/films/wildlife-wonders-otter.jpg": {
+  "width": 660,
+  "height": 720,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/e5c2e4f25a-wildlife-wonders-otter-480.webp"
+   }
+  ]
+ },
+ "/media/hero/poster-mobile.jpg": {
+  "width": 720,
+  "height": 1280,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/cebc9b96b1-poster-mobile-480.webp"
+   }
+  ]
+ },
+ "/media/hero/poster.jpg": {
+  "width": 1920,
+  "height": 1080,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/be3e112b23-poster-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/be3e112b23-poster-960.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/media/r/be3e112b23-poster-1600.webp"
+   }
+  ]
+ },
+ "/media/impact/fieldwork-poster.jpg": {
+  "width": 1280,
+  "height": 720,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/e65bb8e0af-fieldwork-poster-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/e65bb8e0af-fieldwork-poster-960.webp"
+   }
+  ]
+ }
+}

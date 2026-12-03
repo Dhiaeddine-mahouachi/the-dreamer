@@ -1,13 +1,17 @@
 ---
+interface Props { cta?: boolean }
+const { cta = true } = Astro.props;
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="wrap">
+    {cta && (<>
     <div class="top">
       <p class="h1 line">Have a story that<br />needs telling?</p>
       <a class="btn" href="/contact/">Start a conversation</a>
     </div>
     <hr class="rule" />
+    </>)}
     <div class="cols">
       <div><p class="kicker">Explore</p><ul><li><a href="/films/">Films</a></li><li><a href="/photography/">Photography</a></li><li><a href="/impact/">Impact</a></li><li><a href="/about/">About</a></li></ul></div>
       <div><p class="kicker">Follow</p><ul>
@@ -24,6 +28,7 @@ const year = new Date().getFullYear();
 </footer>
 <style>
   .footer { background: var(--ink-1); padding-top: var(--section); }
+  .footer:not(:has(.top)) { padding-top: 0; }
   .top { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; padding-bottom: clamp(56px, 7vw, 112px); }
   .cols { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: var(--gutter); padding-block: 56px; }
   ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }

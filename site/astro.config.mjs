@@ -8,6 +8,7 @@ export default defineConfig({
   site: 'https://fifty.ink',
   outDir: '../_site',
   trailingSlash: 'always',
-  build: { format: 'directory' },
   devToolbar: { enabled: false },
+  // Inline CSS: removes the render-blocking stylesheet request (the whole design system is small).
+  build: { format: 'directory', inlineStylesheets: 'always' },
 });

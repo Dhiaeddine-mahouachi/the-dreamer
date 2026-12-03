@@ -27,10 +27,18 @@ menuBtn?.addEventListener('click', () => {
 // Hero video: load after first paint, never under reduced motion; pause button (WCAG 2.2.2)
 const hero = document.querySelector<HTMLVideoElement>('[data-hero-video]');
 const pauseBtn = document.querySelector<HTMLButtonElement>('[data-hero-pause]');
-if (hero && !reduce) {
-  hero.src = (narrow ? hero.dataset.srcMobile : hero.dataset.src) ?? '';
-  hero.addEventListener('playing', () => hero.classList.add('is-playing'), { once: true });
-  requestIdleCallback?.(() => hero.play().catch(() => {})) ?? hero.play().catch(() => {});
+type Conn = { saveData?: boolean; effectiveType?: string };
+const conn = (navigator as Navigator & { connection?: Conn }).connection;
+const slow = !!conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType ?? ''));
+if (hero && !reduce && !slow) {
+  const start = () => {
+    hero.src = (narrow ? hero.dataset.srcMobile : hero.dataset.src) ?? '';
+    hero.addEventListener('playing', () => hero.classList.add('is-playing'), { once: true });
+    hero.play().catch(() => {});
+  };
+  // The poster is the LCP; the film fades in once the page has finished loading.
+  const later = () => setTimeout(start, 1200);
+  document.readyState === 'complete' ? later() : window.addEventListener('load', later, { once: true });
   pauseBtn?.addEventListener('click', () => {
     if (hero.paused) { hero.play(); pauseBtn.textContent = 'Pause'; pauseBtn.setAttribute('aria-pressed', 'false'); }
     else { hero.pause(); pauseBtn.textContent = 'Play'; pauseBtn.setAttribute('aria-pressed', 'true'); }
@@ -39,7 +47,10 @@ if (hero && !reduce) {
 
 // Inline vertical clips play only while visible
 const vis = new IntersectionObserver((entries) => {
-  for (const e of entries) { const v = e.target as HTMLVideoElement; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }
+  for (const e of entries) {
+    const v = e.target as HTMLVideoElement;
+    if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }
 }, { threshold: 0.35 });
 if (!reduce) document.querySelectorAll('video[data-autoplay-visible]').forEach((v) => vis.observe(v));
 
