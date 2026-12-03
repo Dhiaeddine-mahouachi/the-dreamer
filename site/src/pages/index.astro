@@ -11,19 +11,13 @@ import FilmCard from '../components/FilmCard.astro';
 import SplitFrame from '../components/SplitFrame.astro';
 import Diptych from '../components/Diptych.astro';
 import LogoRow from '../components/LogoRow.astro';
+import { services, partners } from '../data/site';
 
 const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 const moreFilms = [
   ['Bizerte', 'bizerte'],
   ['El Kef', 'el-kef'],
   ['Torda', 'torda'],
-];
-// TODO(client): confirm the services list and wording.
-const services = [
-  ['Documentary films', 'Short and long-form documentaries about nature, people and place.'],
-  ['Wildlife and aerial cinematography', 'Field, drone and underwater filming across Tunisia.'],
-  ['Brand films', 'Campaigns shot on location, like Defender for Land Rover with YKONE.'],
-  ['Talks and screenings', 'From TEDxDjerba to community screenings of the films.'],
 ];
 ---
 <Base title="Home" overlayHeader footerCta={false}
@@ -140,7 +134,7 @@ const services = [
 
   <!-- 7. Worked with -->
   <section class="section--tight wrap">
-    <LogoRow label="Films and talks with" names={['WWF', 'COGITO', 'Land Rover', 'YKONE', 'TEDxDjerba']} />
+    <LogoRow label="Films and talks with" names={partners} />
   </section>
 
   <!-- 8. Work with us -->

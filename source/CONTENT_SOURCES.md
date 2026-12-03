@@ -117,3 +117,18 @@ The three landscape photographs show Tunisian places relevant to the editorial t
 - Torda: its YouTube thumbnail (a razorbill, "Lost in the Med") is not shown until the client confirms it is Rabii's image.
 - Djerba: the eight photos carry no photographer credit until the client supplies one; captions only describe what is visible.
 - Sadeem and Radio Cap FM were removed from the homepage film list (they are appearances, not films).
+
+## 2026-12-03 — Phase 4 (About, Impact, Contact)
+
+- CinémaJet programme poster (supplied, `assets/impact/cinemajet-program.webp`): "Sortie nature avec The Dreamer:
+  16:00 Ciné-Balade avec The Dreamer (sortie nature & initiation à l'image); 19:30 « Wildlife Wonders », court
+  métrage de Rabii Ben Brahim / The Dreamer, 30 min"; "Une balade au cœur du patrimoine de Zaghouan, guidée par le
+  regard du réalisateur animalier Rabii Ben Brahim". Organiser's post (2nd edition):
+  https://www.facebook.com/cinematdour/posts/-cin%C3%A9-balade-avec-the-dreamer-cin%C3%A9majet-2%E1%B5%89-%C3%A9ditionce-jeudi-on-troque-la-salle-ob/122273262584089082/
+  → Wildlife Wonders runtime 30 min and "Film by Rabii Ben Brahim".
+- `site/public/media/impact/cinemajet-walk.jpg` and `workshop-field.jpg` are single panels cropped from the supplied
+  collages, chosen so no child's face is the subject. TODO(client): confirm consent for publication.
+- `site/public/media/about/wildlife-540.mp4` re-encodes the supplied `assets/about/wildlife.mp4` (muted, 540 wide).
+- About: talks and appearances (TEDxDjerba 2017, Kïff Dealer EP 18, Radio Cap FM, Sadeem, Where Is Diana?) as listed
+  above; press = Arab News (fr) and Discover Tunisia. Photo captions describe only what is visible.
+- Contact: the form is not connected; on submit it says so and points to Instagram. No reply-time promise.

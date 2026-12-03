@@ -1,0 +1,125 @@
+---
+/**
+ * About — redesign/03-PAGE-BLUEPRINTS.md "About".
+ * Biography from Arab News (childhood, father, uncle, mission) and Discover Tunisia (early travels),
+ * paraphrased; see source/CONTENT_SOURCES.md. No quotes are attributed to Rabii.
+ */
+import Base from '../layouts/Base.astro';
+import SplitFrame from '../components/SplitFrame.astro';
+import Diptych from '../components/Diptych.astro';
+import PhotoStrip from '../components/PhotoStrip.astro';
+import { talks, press } from '../data/site';
+---
+<Base title="About" current="/about/" overlayHeader
+  description="Rabii Ben Brahim, The Dreamer: a Tunisian filmmaker and photographer drawing attention to his country’s natural and cultural heritage.">
+
+  <section class="wrap opening">
+    <!-- TODO(client): an approved portrait (landscape + vertical) with photographer credit would replace this clip. -->
+    <SplitFrame reverse video="/media/about/wildlife-540.mp4" poster="/media/about/wildlife-poster.jpg"
+      alt="Rabii crouches on a riverbank with a long lens, then a kingfisher lands on a reed" caption="Rabii in the field.">
+      <p class="kicker">About</p>
+      <h1 class="display">Rabii Ben Brahim</h1>
+      <p class="dek">Filmmaker and photographer, known as The Dreamer. His films and photographs draw attention to Tunisia’s natural and cultural heritage.</p>
+    </SplitFrame>
+  </section>
+
+  <section class="section wrap chapters">
+    <article class="chapter" data-reveal>
+      <p class="kicker">The beginning</p>
+      <h2 class="h1">Documentaries at home, the forest outside.</h2>
+      <p class="prose">Rabii grew up watching documentaries with his father and spending time in the forest with his uncle. Those early experiences shaped the stories he would later choose to tell.</p>
+      <a class="link" href="https://www.arabnews.fr/culture/rabii-ben-brahim-the-dreamer-une-mission-de-vie-au-service-de-lenvironnement-194521" target="_blank" rel="noopener">Arab News interview</a>
+    </article>
+    <article class="chapter" data-reveal>
+      <p class="kicker">The road</p>
+      <h2 class="h1">A camera and a backpack.</h2>
+      <p class="prose">His first journeys crossed Tunisia with a camera and a backpack, and the road is still part of the work.</p>
+      <a class="link" href="https://www.discovertunisia.com/en/success-stories/rabii-ben-brahim" target="_blank" rel="noopener">Discover Tunisia profile</a>
+    </article>
+    <article class="chapter" data-reveal>
+      <p class="kicker">The work</p>
+      <h2 class="h1">Make a place impossible to overlook.</h2>
+      <p class="prose">Rabii describes his work as a way to draw attention to Tunisia’s natural and cultural heritage. The films and photographs travel further than he can, and some of them go back to the places they came from, through screenings and photography walks.</p>
+      <a class="link" href="/impact/">Impact</a>
+    </article>
+  </section>
+
+  <section class="section--tight wrap">
+    <!-- TODO(client): places and years for these photographs. Captions describe only what is visible. -->
+    <Diptych offset images={[
+      { src: '/assets/about/04.jpg', alt: 'A man in a red jacket stands in a pool below a forest waterfall', caption: 'Below a waterfall.' },
+      { src: '/assets/about/08.jpg', alt: 'A man sits beneath a ruined ancient arch against a blue sky', caption: 'Beneath an ancient arch.' },
+      { src: '/assets/about/13.jpg', alt: 'A sleeping bag on a clifftop above a blue bay', caption: 'A night on the cliffs.' },
+    ]} />
+  </section>
+
+  <section class="section wrap talks">
+    <div class="talks-head" data-reveal>
+      <p class="kicker">Talks and conversations</p>
+      <h2 class="h1">On stage, on air, on screen.</h2>
+    </div>
+    <ul class="talk-list">
+      {talks.map((t) => (
+        <li data-reveal>
+          <a href={t.href} target="_blank" rel="noopener">
+            <span class="kicker">{t.kind}</span>
+            <span class="h3">{t.title}</span>
+            <span class="meta">{[t.where, t.when].filter(Boolean).join(' · ')}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section--tight wrap press">
+    <p class="kicker" data-reveal>Written about</p>
+    <ul class="press-list">
+      {press.map((p) => (
+        <li data-reveal>
+          <a href={p.href} target="_blank" rel="noopener" lang={p.lang === 'In French' ? 'fr' : undefined}>
+            <span class="meta">{p.outlet} · {p.lang}</span>
+            <span class="h2">{p.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <!-- TODO(client): press kit (bio, approved portraits, logo) for download. -->
+  </section>
+
+  <section class="section">
+    <PhotoStrip title="From the road" images={[
+      { src: '/assets/about/01.jpg', alt: 'A man sits on the bonnet of a Land Rover with a camera in hand', caption: 'On the bonnet of the Land Rover.' },
+      { src: '/assets/about/05.jpg', alt: 'A man looks out to sea from rocks at sunset', caption: 'Watching the sea at sunset.' },
+      { src: '/assets/about/06.jpg', alt: 'A campfire seen from inside a tent at dusk', caption: 'Camp at dusk.' },
+      { src: '/assets/about/10.jpg', alt: 'A snorkeller swims over a reef in clear blue water', caption: 'Under the surface.' },
+      { src: '/assets/about/11.jpg', alt: 'Sunrise seen through the open back of a vehicle with a bed inside', caption: 'Sunrise from the back of the car.' },
+      { src: '/assets/about/12.jpg', alt: 'A man and an elderly woman share a meal on the floor by a blue door', caption: 'A meal by a blue door.' },
+    ]} />
+  </section>
+</Base>
+
+<style>
+  .opening { padding-top: calc(76px + clamp(40px, 7vh, 96px)); }
+  .opening .display { max-width: 9ch; }
+  .chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px) var(--gutter); }
+  .chapter { display: grid; gap: 20px; align-content: start; justify-items: start; padding-top: 24px; border-top: 1px solid var(--ink-2); }
+  .chapter .h1 { font-size: var(--fs-h2); }
+  .talks { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; }
+  .talks-head { grid-column: 1 / span 4; display: grid; gap: 16px; align-content: start; }
+  .talk-list { grid-column: 6 / -1; list-style: none; margin: 0; padding: 0; }
+  .talk-list a { display: grid; grid-template-columns: 9rem 1fr; column-gap: 24px; row-gap: 4px; padding: 20px 0; border-top: 1px solid var(--ink-2); transition: color var(--t-fast); }
+  .talk-list .kicker { grid-row: 1 / span 2; padding-top: 0.45em; }
+  .talk-list a:hover .h3 { color: var(--olive); }
+  .talk-list .h3::after { content: ' ↗'; font-size: 0.7em; color: var(--stone-dim); }
+  .press-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+  .press-list a { display: grid; gap: 14px; padding: 28px 0; border-top: 1px solid var(--ink-2); }
+  .press-list .h2 { max-width: 24ch; transition: color var(--t-fast); }
+  .press-list a:hover .h2 { color: var(--olive); }
+  .block-label { margin-bottom: 28px; }
+  @media (max-width: 880px) {
+    .chapters, .press-list { grid-template-columns: 1fr; }
+    .talks-head, .talk-list { grid-column: 1 / -1; }
+    .talk-list a { grid-template-columns: 1fr; }
+    .talk-list .kicker { grid-row: auto; }
+  }
+</style>

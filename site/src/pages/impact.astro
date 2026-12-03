@@ -1,0 +1,99 @@
+---
+/**
+ * Impact — only documented work (redesign/03-PAGE-BLUEPRINTS.md "Impact"). No numbers.
+ * CinémaJet facts: the organiser's post and the supplied programme poster (assets/impact/cinemajet-program.webp).
+ */
+import Base from '../layouts/Base.astro';
+import Diptych from '../components/Diptych.astro';
+import { responsive } from '../lib/img';
+
+const cinemajetSrc = 'https://www.facebook.com/cinematdour/posts/-cin%C3%A9-balade-avec-the-dreamer-cin%C3%A9majet-2%E1%B5%89-%C3%A9ditionce-jeudi-on-troque-la-salle-ob/122273262584089082/';
+const ww = responsive('/media/films/wildlife-wonders-otter.jpg');
+const bf = responsive('/media/films/blue-future-yt.jpg');
+---
+<Base title="Impact" current="/impact/" overlayHeader footerCta={false}
+  description="Screenings, photography walks and conservation films: how The Dreamer’s work goes back to the places it comes from.">
+
+  <section class="wrap head">
+    <p class="kicker">Impact</p>
+    <h1 class="display">Every place has a story worth protecting.</h1>
+    <p class="dek">The films go back to the places they come from: screenings for the public, walks with a camera, and documentaries made with conservation partners.</p>
+  </section>
+
+  <section class="section--tight wrap item">
+    <div class="media">
+      <!-- TODO(client): confirm both photos are from the CinémaJet walk, and that the families agreed to publication. -->
+      <Diptych images={[
+        { src: '/media/impact/cinemajet-walk.jpg', alt: 'Rabii walks with a group of children along a dirt track at sunset, a long lens in his hand', caption: 'The Ciné-Balade, Zaghouan.' },
+        { src: '/media/impact/workshop-field.jpg', alt: 'Rabii kneels in dry grass photographing three children posing in the evening light', caption: 'Photographing in the field.' },
+      ]} />
+    </div>
+    <div class="text" data-reveal>
+      <p class="kicker">CinémaJet · Zaghouan · 2026</p>
+      <h2 class="h1">A walk through Zaghouan, with a camera.</h2>
+      <p class="prose">At the second edition of the CinémaJet festival, Rabii led a Ciné-Balade: a nature walk through Zaghouan’s heritage and an introduction to making images. The evening ended with a screening of Wildlife Wonders.</p>
+      <a class="link" href={cinemajetSrc} target="_blank" rel="noopener">The organiser’s post</a>
+    </div>
+  </section>
+
+  <section class="section--tight wrap item item--rev">
+    <figure class="media single">
+      <a class="frame r-4x5" href="/films/wildlife-wonders/" data-reveal-image>
+        <img src="/media/films/wildlife-wonders-otter.jpg" srcset={ww.srcset} width={ww.width} height={ww.height} sizes="(max-width: 880px) 100vw, 34vw"
+          alt="An otter looks out from dark water among reeds" loading="lazy" decoding="async" />
+      </a>
+      <figcaption class="caption">Wildlife Wonders, from the film’s key art.</figcaption>
+      <!-- TODO(client): a photo of the garden screening would replace this. -->
+    </figure>
+    <div class="text" data-reveal>
+      <p class="kicker">Wildlife Wonders · Community screening</p>
+      <h2 class="h1">Shown to the community.</h2>
+      <p class="prose">Wildlife Wonders, made with wildlife ecologist Zakher Bouragaoui, was screened for the public in a community garden.</p>
+      <p class="links"><a class="link" href="/films/wildlife-wonders/">The film</a> <a class="link" href="https://jninetelhafsia.bluefish.me/" target="_blank" rel="noopener">The screening</a></p>
+    </div>
+  </section>
+
+  <section class="section--tight wrap item">
+    <figure class="media single wide">
+      <a class="frame r-16x9" href="/films/blue-future/" data-reveal-image>
+        <img src="/media/films/blue-future-yt.jpg" srcset={bf.srcset} width={bf.width} height={bf.height} sizes="(max-width: 880px) 100vw, 55vw"
+          alt="Blue Future poster, a profile silhouette filled with sea" loading="lazy" decoding="async" />
+      </a>
+      <figcaption class="caption">Blue Future poster.</figcaption>
+    </figure>
+    <div class="text" data-reveal>
+      <p class="kicker">Blue Future · WWF</p>
+      <h2 class="h1">Work that depends on the sea.</h2>
+      <p class="prose">A WWF documentary, produced with COGITO, in three Mediterranean stories about sustainable work in tourism, fishing and renewable energy. Rabii is one of its four filmmakers; one of the stories is Rania’s, in Tunisia.</p>
+      <p class="links"><a class="link" href="/films/blue-future/">The film</a> <a class="link" href="https://www.wwf.it/area-stampa/blue-future-il-documentario-wwf-sui-lavori-blu/" target="_blank" rel="noopener">WWF</a></p>
+    </div>
+  </section>
+
+  <section class="section wrap close" data-reveal>
+    <h2 class="h1">Planning a screening, a walk or a workshop?</h2>
+    <a class="btn" href="/contact/">Start a conversation</a>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: calc(76px + clamp(56px, 10vh, 140px)); padding-bottom: clamp(40px, 5vw, 80px); display: grid; gap: 22px; }
+  .head .display { max-width: 15ch; }
+  .item { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: center;
+    border-top: 1px solid var(--ink-2); }
+  .media { grid-column: 1 / span 7; margin: 0; }
+  .media.single { grid-column: 2 / span 4; display: grid; gap: 12px; }
+  .media.single.wide { grid-column: 1 / span 7; }
+  .text { grid-column: 9 / -1; display: grid; gap: 20px; justify-items: start; }
+  .item--rev .media.single { grid-column: 8 / span 4; grid-row: 1; }
+  .item--rev .text { grid-column: 2 / span 5; grid-row: 1; }
+  .text .h1 { font-size: var(--fs-h2); }
+  .links { display: flex; gap: 28px; flex-wrap: wrap; }
+  .frame { display: block; }
+  .frame img { transition: transform 1.2s var(--ease); }
+  .frame:hover img { transform: scale(1.02); }
+  .close { display: grid; gap: 28px; justify-items: start; border-top: 1px solid var(--ink-2); }
+  @media (max-width: 880px) {
+    .media, .media.single, .media.single.wide, .text, .item--rev .media.single, .item--rev .text { grid-column: 1 / -1; grid-row: auto; }
+    .media.single:not(.wide) { max-width: 80%; }
+  }
+</style>

@@ -1,4 +1,130 @@
 {
+ "/assets/about/01.jpg": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/6f2857f368-01-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/6f2857f368-01-960.webp"
+   }
+  ]
+ },
+ "/assets/about/04.jpg": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/73a2fa26d2-04-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/73a2fa26d2-04-960.webp"
+   }
+  ]
+ },
+ "/assets/about/05.jpg": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/62fff68280-05-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/62fff68280-05-960.webp"
+   }
+  ]
+ },
+ "/assets/about/06.jpg": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/2b8893bf87-06-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/2b8893bf87-06-960.webp"
+   }
+  ]
+ },
+ "/assets/about/08.jpg": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/c7f9eb2dfe-08-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/c7f9eb2dfe-08-960.webp"
+   }
+  ]
+ },
+ "/assets/about/10.jpg": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/505482631d-10-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/505482631d-10-960.webp"
+   }
+  ]
+ },
+ "/assets/about/11.jpg": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/b48f0b0fe0-11-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/b48f0b0fe0-11-960.webp"
+   }
+  ]
+ },
+ "/assets/about/12.jpg": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/dece296b92-12-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/dece296b92-12-960.webp"
+   }
+  ]
+ },
+ "/assets/about/13.jpg": {
+  "width": 1170,
+  "height": 1463,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/e0536f565d-13-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/e0536f565d-13-960.webp"
+   }
+  ]
+ },
  "/assets/frames/tunisia-09.jpg": {
   "width": 1600,
   "height": 900,
@@ -186,6 +312,16 @@
    {
     "w": 480,
     "src": "/media/r/77e5bd402a-desert-road-480.webp"
+   }
+  ]
+ },
+ "/media/about/wildlife-poster.jpg": {
+  "width": 720,
+  "height": 1280,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/d265607ebb-wildlife-poster-480.webp"
    }
   ]
  },
@@ -559,6 +695,16 @@
    }
   ]
  },
+ "/media/impact/cinemajet-walk.jpg": {
+  "width": 438,
+  "height": 588,
+  "variants": [
+   {
+    "w": 438,
+    "src": "/media/r/a5911a5493-cinemajet-walk-438.webp"
+   }
+  ]
+ },
  "/media/impact/fieldwork-poster.jpg": {
   "width": 1280,
   "height": 720,
@@ -570,6 +716,16 @@
    {
     "w": 960,
     "src": "/media/r/e65bb8e0af-fieldwork-poster-960.webp"
+   }
+  ]
+ },
+ "/media/impact/workshop-field.jpg": {
+  "width": 438,
+  "height": 574,
+  "variants": [
+   {
+    "w": 438,
+    "src": "/media/r/f53e1eeff9-workshop-field-438.webp"
    }
   ]
  }

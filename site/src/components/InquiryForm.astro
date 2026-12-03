@@ -4,7 +4,7 @@ interface Props { action?: string }
 const { action = '#' } = Astro.props;
 const types = ['Documentary production', 'Wildlife cinematography', 'Brand film', 'Photography', 'Talk or screening', 'Something else'];
 ---
-<form class="form" method="post" action={action} data-inquiry>
+<form class="form" method="post" action={action} data-inquiry data-connected={action !== '#' ? 'true' : 'false'}>
   <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required /></div>
   <div class="field"><label for="f-org">Organisation</label><input id="f-org" name="organisation" autocomplete="organization" /></div>
   <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
@@ -14,8 +14,18 @@ const types = ['Documentary production', 'Wildlife cinematography', 'Brand film'
     <div class="chips">{types.map((t) => <label class="chip"><input type="radio" name="type" value={t} /><span>{t}</span></label>)}</div>
   </fieldset>
   <div class="field wide"><label for="f-msg">Tell us about the story</label><textarea id="f-msg" name="message" rows="5" required></textarea></div>
-  <div class="wide submit"><button class="btn btn--solid" type="submit">Send inquiry</button><p class="caption">We reply within a few working days.</p></div>
+  <div class="wide submit"><button class="btn btn--solid" type="submit">Send inquiry</button><p class="caption" data-inquiry-status role="status">{action === '#' ? 'The form is not connected yet. Until it is, please write on Instagram.' : ''}</p></div>
 </form>
+<script>
+  // Until a handler exists (TODO(client)), never pretend a message was sent.
+  document.querySelectorAll<HTMLFormElement>('form[data-inquiry][data-connected="false"]').forEach((f) => {
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const s = f.querySelector<HTMLElement>('[data-inquiry-status]');
+      if (s) s.textContent = 'Not sent: the form is not connected yet. Please message @thedreamerwildandfree on Instagram.';
+    });
+  });
+</script>
 <style>
   .form { display: grid; grid-template-columns: 1fr 1fr; gap: 28px var(--gutter); }
   .wide { grid-column: 1 / -1; }

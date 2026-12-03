@@ -50,6 +50,11 @@ cinematic the site can be. Could you send us the following via a shared Drive/We
 19. Djerba: is the place right, which project were these photos taken for, what year, and who took them?
 20. Defender: the year, and place names for the locations in the film, if you are happy to share them.
 
+**Added after About / Impact / Contact**
+21. Consent: may we publish the CinémaJet and workshop photos that include children (faces kept out of focus where possible)?
+22. A public contact email, and which form service you prefer (we suggest Formspree), plus a short privacy notice.
+23. A press kit (bio, two approved portraits, logo) for download on the About page.
+
 Thank you — with these, we can make it feel like a film, not a portfolio.
 
 ---
