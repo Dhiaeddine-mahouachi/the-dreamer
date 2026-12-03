@@ -1,6 +1,7 @@
 # Launch checklist: fifty.ink v2
 
-Branch: `claude/admiring-bardeen-ie6mth`. **Not merged.** `main` is still the live legacy site.
+**Launched 3 Dec 2026**: the new site went live on fifty.ink with the films kept as drafts (`noindex`). Section A is still open: these are
+the client answers needed to finish the site after launch.
 Last QA pass: Phase 6 (3 Dec 2026). Screens in `redesign/screens/phase6/`.
 
 ---
@@ -86,9 +87,8 @@ because the first frame of the decorative clip counts as LCP.
 
 1. Review the branch preview and sign off.
 2. Flip the approved films to `published`, and add `uploadDate` for each.
-3. Copy `redesign/deploy/static.astro.yml` over `.github/workflows/static.yml`. The current workflow publishes the
-   legacy files; the new one builds `site/` with Astro, then rebuilds the split videos with `assemble-media.py --media-only`.
-4. Merge to `main` in one PR (new site plus workflow). GitHub Pages deploys automatically. `CNAME` (`fifty.ink`) is in `site/public/`.
+3. ~~Switch the deploy workflow~~ Done: `.github/workflows/static.yml` now builds `site/` with Astro, then rebuilds the split videos with `assemble-media.py --media-only`.
+4. ~~Merge to `main`~~ Done. GitHub Pages deploys automatically. `CNAME` (`fifty.ink`) is in `site/public/`.
 5. After the deploy:
    - [ ] Open the 4 old URLs and check the redirects.
    - [ ] Check the 404 on a random path.

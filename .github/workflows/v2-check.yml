@@ -1,5 +1,5 @@
 # Builds the new Astro site (site/) on every non-main push. Does NOT deploy.
-# Production (fifty.ink) is still the legacy site, deployed by static.yml from main.
+# Production (fifty.ink) is deployed by static.yml from main.
 name: v2 build check
 
 on:
