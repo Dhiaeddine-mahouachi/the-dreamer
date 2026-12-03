@@ -1,0 +1,19 @@
+---
+interface Props { credits: { role: string; name: string }[]; title?: string; source?: string }
+const { credits, title = 'Credits', source } = Astro.props;
+---
+<section class="credits">
+  <p class="kicker">{title}</p>
+  <dl>
+    {credits.map((c) => (<div><dt>{c.role}</dt><dd>{c.name}</dd></div>))}
+  </dl>
+  {source && <p class="caption">Source: <a class="src" href={source} target="_blank" rel="noopener">{new URL(source).hostname.replace('www.', '')}</a></p>}
+</section>
+<style>
+  .credits { display: grid; gap: 24px; }
+  dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: var(--gutter); }
+  dl div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--ink-2); }
+  dt { font-size: var(--fs-caption); color: var(--stone-dim); text-transform: uppercase; letter-spacing: var(--track-ui); font-stretch: 92%; }
+  dd { margin: 0; font-family: var(--serif); font-size: 1.0625rem; }
+  .src { text-decoration: underline; text-underline-offset: 3px; }
+</style>

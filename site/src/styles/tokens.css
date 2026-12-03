@@ -1,0 +1,49 @@
+/* The Dreamer — design tokens. Source of truth: redesign/02-DESIGN-SYSTEM.md */
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource-variable/archivo/wdth.css';
+
+:root {
+  /* Colour — ~80% ink, ~15% stone, ≤5% olive. Footage supplies the rest. */
+  --ink-0: #080a09;
+  --ink-1: #111613;
+  --ink-2: #1d2620;
+  --ink-3: #2a352d;
+  --stone: #d9d7ce;
+  --stone-dim: #8e8f87;   /* 6.1:1 on ink-0, 5.6:1 on ink-1 */
+  --stone-faint: #7a7d74; /* 4.7:1 on ink-0 — small print only (credits, numbering) */
+  --olive: #9dab8b;
+  --paper: #efece4;
+  --paper-ink: #1a1d1a;
+  --scrim: linear-gradient(to top, rgb(8 10 9 / 0.82) 0%, rgb(8 10 9 / 0.35) 38%, transparent 62%);
+  --scrim-top: linear-gradient(to bottom, rgb(8 10 9 / 0.55), transparent 22%);
+
+  /* Type */
+  --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --fs-display: clamp(2.5rem, 1.4rem + 3.9vw, 4.5rem);  /* 40 → 72 */
+  --fs-h1: clamp(2rem, 1.45rem + 1.9vw, 3rem);          /* 32 → 48 */
+  --fs-h2: clamp(1.625rem, 1.35rem + 0.95vw, 2.125rem); /* 26 → 34 */
+  --fs-h3: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem); /* 19 → 22 */
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem); /* 17 → 18 */
+  --fs-caption: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem); /* 14 → 15 */
+  --fs-kicker: 0.75rem; /* 12 */
+  --fs-ui: 0.875rem;
+
+  --track-kicker: 0.2em;
+  --track-ui: 0.06em;
+
+  /* Grid & space */
+  --max: 1680px;
+  --margin: clamp(20px, 5vw, 96px);
+  --gutter: clamp(16px, 2vw, 40px);
+  --section: clamp(96px, 12vw, 200px);
+  --measure: 68ch;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 200ms;
+  --t-reveal: 700ms;
+  --t-image: 900ms;
+}

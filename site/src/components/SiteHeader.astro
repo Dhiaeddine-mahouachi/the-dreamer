@@ -1,0 +1,54 @@
+---
+interface Props { overlay?: boolean; current?: string }
+const { overlay = false, current = '' } = Astro.props;
+const nav = [
+  ['Films', '/films/'], ['Photography', '/photography/'], ['Impact', '/impact/'], ['About', '/about/'],
+];
+---
+<header class:list={['site-header', { 'is-overlay': overlay }]} data-header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="The Dreamer — home">
+      <img src="/media/mark-sm.png" alt="" width="40" height="30" />
+      <span>The Dreamer</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map(([label, href]) => (
+          <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></li>
+        ))}
+      </ul>
+      <a class="cta" href="/contact/">Work with us</a>
+    </nav>
+    <button class="menu" aria-expanded="false" aria-controls="mobile-nav" data-menu>Menu</button>
+  </div>
+  <div id="mobile-nav" class="mobile" hidden>
+    <ul>
+      {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+      <li><a href="/contact/">Work with us</a></li>
+    </ul>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--ink-0); border-bottom: 1px solid var(--ink-2);
+    transition: background var(--t-fast), border-color var(--t-fast); }
+  .site-header.is-overlay { position: fixed; inset: 0 0 auto 0; background: transparent; border-color: transparent; }
+  .site-header.is-overlay::before { content: ''; position: absolute; inset: 0 0 -40px 0; background: var(--scrim-top); pointer-events: none; transition: opacity var(--t-fast); }
+  .site-header.is-solid { background: rgb(8 10 9 / 0.94); border-color: var(--ink-2); backdrop-filter: none; }
+  .site-header.is-solid::before { opacity: 0; }
+  .bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 40px; height: auto; }
+  .brand span { font-family: var(--sans); font-size: 0.9375rem; font-weight: 600; font-stretch: 85%; letter-spacing: 0.22em; text-transform: uppercase; }
+  nav { display: flex; align-items: center; gap: clamp(24px, 3vw, 48px); }
+  nav ul { display: flex; gap: clamp(20px, 2.4vw, 40px); list-style: none; margin: 0; padding: 0; }
+  nav a { font-size: var(--fs-ui); letter-spacing: var(--track-ui); font-stretch: 92%; text-transform: uppercase; color: var(--stone); transition: color var(--t-fast); }
+  nav a:hover, nav a[aria-current='page'] { color: var(--olive); }
+  .cta { padding: 0.6em 1.1em; border: 1px solid rgb(217 215 206 / 0.45); }
+  .cta:hover { border-color: var(--olive); }
+  .menu { display: none; background: none; border: 0; text-transform: uppercase; letter-spacing: var(--track-ui); font-size: var(--fs-ui); cursor: pointer; padding: 8px 0; }
+  .mobile { background: var(--ink-0); border-top: 1px solid var(--ink-2); }
+  .mobile ul { list-style: none; margin: 0; padding: 24px var(--margin) 40px; }
+  .mobile a { display: block; padding: 14px 0; font-family: var(--serif); font-size: 1.75rem; border-bottom: 1px solid var(--ink-2); }
+  @media (max-width: 880px) { nav { display: none; } .menu { display: block; } .bar { height: 64px; } }
+</style>

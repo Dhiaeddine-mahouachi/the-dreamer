@@ -1,0 +1,18 @@
+---
+/** Only for real, sourced words: a quote, or a talk/press title. Never invent a quote. */
+interface Props { text: string; by: string; context?: string; href?: string; isQuote?: boolean }
+const { text, by, context, href, isQuote = true } = Astro.props;
+---
+<figure class="quote" data-reveal>
+  <blockquote class="display">{isQuote ? <>&ldquo;{text}&rdquo;</> : text}</blockquote>
+  <figcaption class="meta">
+    <span class="by">{by}</span>{context && <span> · {context}</span>}
+    {href && <> · <a class="link" href={href} target="_blank" rel="noopener">Watch</a></>}
+  </figcaption>
+</figure>
+<style>
+  .quote { margin: 0; display: grid; gap: 28px; }
+  blockquote { margin: 0; max-width: 16ch; font-style: italic; font-variation-settings: 'opsz' 72; }
+  .by { color: var(--stone); }
+  .quote :global(.link) { font-size: 0.75rem; }
+</style>

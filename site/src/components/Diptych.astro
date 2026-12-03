@@ -1,0 +1,27 @@
+---
+/** 2–3 tall images side by side = a wide composition built from vertical pieces. */
+interface Img { src: string; alt: string; caption?: string }
+interface Props { images: Img[]; caption?: string; offset?: boolean }
+const { images, caption, offset = false } = Astro.props;
+---
+<figure class:list={['set', `set--${images.length}`, { 'set--offset': offset }]}>
+  <div class="row">
+    {images.map((im) => (
+      <button class="item" data-lightbox={im.src} data-caption={im.caption ?? caption ?? ''} aria-label={`View larger: ${im.alt}`}>
+        <span class="frame r-4x5" data-reveal-image><img src={im.src} alt={im.alt} loading="lazy" /></span>
+      </button>
+    ))}
+  </div>
+  {caption && <figcaption class="caption">{caption}</figcaption>}
+</figure>
+<style>
+  .set { margin: 0; display: grid; gap: 16px; }
+  .row { display: grid; gap: var(--gutter); grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: start; }
+  .set--2 { --n: 2; } .set--3 { --n: 3; }
+  .set--offset .item:nth-child(2) { margin-top: clamp(40px, 8vw, 140px); }
+  .item { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; }
+  .item .frame { display: block; }
+  .item img { transition: transform 1.2s var(--ease); }
+  .item:hover img { transform: scale(1.02); }
+  @media (max-width: 640px) { .set--3 .row { grid-template-columns: 1fr 1fr; } .set--3 .item:last-child { display: none; } }
+</style>

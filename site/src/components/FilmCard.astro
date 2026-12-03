@@ -1,0 +1,35 @@
+---
+/** Film card. Caption follows the reference pattern: TITLE — PARTNER ……… YEAR (redesign/references/NOTES.md). */
+interface Props {
+  href: string; title: string; image: string; alt?: string; partner?: string; year?: number | string;
+  kind?: string; preview?: string; size?: 'lg' | 'md' | 'sm'; ratio?: 'scope' | '16x9' | '4x5'; trim?: boolean;
+}
+const { href, title, image, alt = '', partner, year, kind, preview, size = 'md', ratio = '16x9', trim = false } = Astro.props;
+---
+<a class:list={['film', `film--${size}`]} href={href} data-film>
+  <div class:list={['frame', `r-${ratio}`, { trim }]} data-reveal-image>
+    <img src={image} alt={alt} loading="lazy" />
+    {preview && <video muted playsinline loop preload="none" data-preview={preview} aria-hidden="true"></video>}
+  </div>
+  <div class="cap">
+    <p class="title">
+      <span class="t">{title}</span>{partner && <span class="p"> — {partner}</span>}
+    </p>
+    <p class="year">{[kind, year].filter(Boolean).join(' · ')}</p>
+  </div>
+</a>
+<style>
+  .film { display: grid; gap: 16px; }
+  .frame img { transition: transform 1.2s var(--ease), opacity var(--t-reveal); }
+  .frame video { position: absolute; inset: 0; opacity: 0; transition: opacity 500ms var(--ease); }
+  .film:hover .frame:not(.trim) img { transform: scale(1.02); }
+  .film.is-previewing video { opacity: 1; }
+  .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-top: 14px; border-top: 1px solid var(--ink-2); }
+  .title { font-family: var(--sans); font-size: var(--fs-ui); letter-spacing: var(--track-ui); text-transform: uppercase; font-stretch: 92%; }
+  .t { color: var(--stone); font-weight: 500; }
+  .p { color: var(--stone-dim); }
+  .year { font-size: var(--fs-ui); color: var(--stone-dim); white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: var(--track-ui); text-transform: uppercase; font-stretch: 92%; }
+  .film--lg .cap { padding-top: 18px; }
+  .film--lg .t { font-size: 1rem; }
+  .film:hover .t { color: var(--olive); }
+</style>

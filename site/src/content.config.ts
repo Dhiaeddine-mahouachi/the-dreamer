@@ -29,7 +29,7 @@ const films = defineCollection({
     preview: z.string().optional(),          // short muted loop for hover / hero
     stills: z.array(still).default([]),
     credits: z.array(credit).default([]),
-    sources: z.array(z.string().url()).default([]),
+    sources: z.array(z.url()).default([]),
     order: z.number().default(100),
     featured: z.boolean().default(false),
     status: z.enum(['draft', 'published']).default('draft'),

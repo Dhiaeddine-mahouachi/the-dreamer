@@ -1,0 +1,23 @@
+---
+interface Props { kicker?: string; title: string; dek?: string; link?: { label: string; href: string }; as?: 'h1' | 'h2'; align?: 'split' | 'stack' }
+const { kicker, title, dek, link, as: Tag = 'h2', align = 'split' } = Astro.props;
+---
+<div class:list={['intro', `intro--${align}`]}>
+  <div class="head" data-reveal>
+    {kicker && <p class="kicker">{kicker}</p>}
+    <Tag class="h1">{title}</Tag>
+  </div>
+  {(dek || link) && (
+    <div class="side" data-reveal>
+      {dek && <p class="dek">{dek}</p>}
+      {link && <a class="link" href={link.href}>{link.label}</a>}
+    </div>
+  )}
+</div>
+<style>
+  .intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 24px; align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+  .head { grid-column: 1 / span 6; display: grid; gap: 14px; }
+  .side { grid-column: 8 / -1; display: grid; gap: 20px; justify-items: start; }
+  .intro--stack .head, .intro--stack .side { grid-column: 1 / span 8; }
+  @media (max-width: 880px) { .head, .side { grid-column: 1 / -1; } }
+</style>

@@ -9,4 +9,5 @@ export default defineConfig({
   outDir: '../_site',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  devToolbar: { enabled: false },
 });

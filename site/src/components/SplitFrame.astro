@@ -1,0 +1,27 @@
+---
+/** Vertical clip beside text — makes 9:16 phone footage look intentional on a wide screen. */
+interface Props { video?: string; poster: string; alt?: string; caption?: string; reverse?: boolean; trim?: boolean }
+const { video, poster, alt = '', caption, reverse = false, trim = false } = Astro.props;
+---
+<div class:list={['split', { 'split--rev': reverse }]}>
+  <figure class="clip">
+    <div class:list={['frame', 'r-9x16', { trim }]} data-reveal-image>
+      {video
+        ? <video muted playsinline loop preload="none" poster={poster} data-autoplay-visible src={video} aria-label={alt}></video>
+        : <img src={poster} alt={alt} loading="lazy" />}
+    </div>
+    {caption && <figcaption class="caption">{caption}</figcaption>}
+  </figure>
+  <div class="body" data-reveal><slot /></div>
+</div>
+<style>
+  .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+  .clip { grid-column: 2 / span 4; margin: 0; display: grid; gap: 14px; }
+  .body { grid-column: 7 / span 5; display: grid; gap: 24px; }
+  .split--rev .clip { grid-column: 8 / span 4; grid-row: 1; }
+  .split--rev .body { grid-column: 2 / span 5; grid-row: 1; }
+  @media (max-width: 880px) {
+    .clip, .split--rev .clip { grid-column: 1 / -1; grid-row: auto; max-width: 420px; }
+    .body, .split--rev .body { grid-column: 1 / -1; grid-row: auto; margin-top: 40px; }
+  }
+</style>

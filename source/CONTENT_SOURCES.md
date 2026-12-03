@@ -65,3 +65,16 @@ The three landscape photographs show Tunisian places relevant to the editorial t
 - The new media appear in the Projects story panel, in an additional Photography chapter and in an Impact-page section about cultural heritage and documenting place. The Photography hero now features the supplied Land Rover photograph.
 - Projects cards open an accessible modal with the selected card's story, video or film still, and any matching field photographs. The existing videos remain in their full portrait frames; their files keep the supplied or previously web-optimized encoding.
 - Removed the unrelated elephant photograph and the vague Torda conservation feature from the Impact page. Core sections stay focused on the documented Wildlife Wonders, Blue Future, community, protected-area initiative and CinémaJet work.
+
+## 2026-12-03 — v2 (site/) media derived for the redesign
+
+- `site/public/media/hero/loop-1080.mp4`, `loop-mobile.mp4`: 30 s cut (0:11–0:41, landscapes only, no title cards)
+  from the owner-supplied `assets/hero-new/landing-bg*.mp4`, re-encoded H.264 without audio. Posters are frames at 0:12.5.
+- `site/public/media/hero/preview-wildlife-960.mp4`: 15 s cut (0:42–0:57) of the same source, for hover previews.
+- `site/public/media/films/*-yt.jpg`: the films' own public YouTube thumbnails (Wildlife Wonders oBRHiGLC0S4,
+  Blue Future OyaSu8oF-D8, Defender YkmgKAZFtXs). `defender-scope.jpg` and `wildlife-wonders-otter.jpg` are crops of
+  those (letterbox bars / burned-in title removed). Replace with key art from the masters when supplied.
+- `site/public/media/mark*.png`: the elephant symbol extracted from `assets/logo.png`; the wordmark is set in type.
+  TODO(client): approve the logo treatment.
+- Photography in the styleguide: no places or years are stated, because none are confirmed. Species names are marked
+  "to be confirmed by Rabii".

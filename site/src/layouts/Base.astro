@@ -1,6 +1,11 @@
 ---
-interface Props { title: string; description?: string }
-const { title, description = 'The Dreamer — films, photographs and field stories from Tunisia.' } = Astro.props;
+import '../styles/base.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Lightbox from '../components/Lightbox.astro';
+interface Props { title: string; description?: string; overlayHeader?: boolean; current?: string; noindex?: boolean; chrome?: boolean }
+const { title, description = 'The Dreamer — films, photographs and field stories from Tunisia, by Rabii Ben Brahim.',
+  overlayHeader = false, current, noindex = false, chrome = true } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -9,9 +14,16 @@ const { title, description = 'The Dreamer — films, photographs and field stori
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title === 'Home' ? 'The Dreamer — Wild & Free' : `${title} | The Dreamer`}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#080a09" />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.png" />
   </head>
   <body>
-    <slot />
+    <a class="visually-hidden" href="#main">Skip to content</a>
+    {chrome && <SiteHeader overlay={overlayHeader} current={current} />}
+    <main id="main"><slot /></main>
+    {chrome && <SiteFooter />}
+    <Lightbox />
+    <script src="../scripts/site.ts"></script>
   </body>
 </html>
