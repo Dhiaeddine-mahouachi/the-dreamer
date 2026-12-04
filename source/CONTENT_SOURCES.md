@@ -311,3 +311,21 @@ as stacked cards, and the viewer with the picture above its data sheet.
   (**TODO(client):** order form endpoint), the order text is copied and the visitor sends it to @thedreamerwildandfree
   on Instagram. The page says this plainly.
 - Footer photo strip: the first six photographs of the Fine Art shop, each linking to its print. No new claims.
+
+## 2026-12-04 — Higher-quality hero loop and home clips; Tunisia film playable on the homepage
+
+Client request: a sharper landing video, background clips that match their captions, and the YouTube film visible on the site.
+All footage is the client's own: `the dreamer/home/videoplayback.webm` (1080p copy of the Tunisia film, OtJVufo3IrA),
+`Wildlife Wonders (coming soon) - The Dreamer Wild and Free (1080p).mp4`, and `the dreamer/home/AQOd…mp4` (1080×1920 boat clip).
+- `hero/loop-*`: 24 s of landscape shots with dissolves (forested cliff coast, a pale vulture on a rock,
+  flamingos in flight, a stone village in the mountains, cloud over a ridge, a headland over turquoise water, a car in dunes).
+  Desktop is 1600×900 cropped from (40,60) with no upscaling; mobile is a 9:16 cut 608×1080 whose right edge stays left of
+  x=1640. Both crops remove the burned-in "The Dreamer" watermark (top right) and the film's place-name captions (bottom
+  right), so no places are named. Sound: the same music as before, `hero-new/landing-bg.mp4` 0:11–0:35. Over the
+  ≤ 6 MB budget in 04-MEDIA-AUDIT (desktop MP4 9.8 MB, WebM 7.0 MB) by request for visible quality; the poster stays the LCP
+  element and the loop still loads only after the page (data-src).
+- `clips/tunisia-road`: rebuilt from the Tunisia film (same crops), sound from `assets/projects/road-expedition.mp4` from 3 s.
+- `clips/field-life`: rebuilt from Wildlife Wonders close-ups (butterfly, hedgehog, lizard, woodpecker, small bird). Alt text
+  describes only what is visible; species are not named.
+- `clips/sea-journey`: the same boat shot from the 1080×1920 original, top 10 % cropped (watermark), 720×1152.
+- Homepage Films: the Tunisia film now plays inline through `YouTubeFacade` (privacy-enhanced embed, loads on click).

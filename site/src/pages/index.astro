@@ -9,6 +9,7 @@ import Base from '../layouts/Base.astro';
 import HeroFilm from '../components/HeroFilm.astro';
 import ClipRow from '../components/ClipRow.astro';
 import FilmCard from '../components/FilmCard.astro';
+import YouTubeFacade from '../components/YouTubeFacade.astro';
 import SoundButton from '../components/SoundButton.astro';
 import { partners } from '../data/site';
 import { getEntry } from 'astro:content';
@@ -45,20 +46,20 @@ const bts = '/media/clips/defender-bts';
     videoMobileWebm="/media/hero/loop-mobile.webm"
     poster="/media/hero/poster.jpg"
     posterMobile="/media/hero/poster-mobile.jpg"
-    posterAlt="Clouds over forested mountains at dawn"
+    posterAlt="A forested cliff coast above turquoise water, seen from the air"
     kicker="The Dreamer — Wild & Free"
     title="The world is still wild."
     dek="Rabii Ben Brahim films and photographs the wild places of Tunisia."
     primary={{ label: 'Watch the film', href: yt('OtJVufo3IrA'), play: true }}
-    credit="Footage from The Dreamer’s Tunisia film"
+    credit="Footage from The Dreamer’s films Tunisia and Wildlife Wonders"
     sound
   />
 
   <!-- 2. In the field: three clips, no words but captions -->
   <section class="section wrap">
     <ClipRow clips={[
-      { src: '/media/clips/tunisia-road', alt: 'Tunisia from the air and the road: coastline, a shipwreck, wind turbines, a Roman temple, desert and green hills', caption: 'Across Tunisia, by road and drone.', sound: true },
-      { src: '/media/clips/field-life', alt: 'Close-ups of a praying mantis, a red dragonfly and a ladybird in grass', caption: 'Small lives, close up.' },
+      { src: '/media/clips/tunisia-road', alt: 'Tunisia from the air: a car on a forest track, a rocky coast, a shipwreck in clear water, wind turbines, a Roman amphitheatre, aqueduct arches, a desert canyon and horses in a meadow', caption: 'Across Tunisia, by road and drone.', sound: true },
+      { src: '/media/clips/field-life', alt: 'Close-ups of a butterfly on a thistle, a hedgehog, a lizard among dry leaves, a woodpecker on a tree trunk and a small bird on a reed', caption: 'Small lives, close up.' },
       { src: '/media/clips/sea-journey', alt: 'A small red boat crossing dark blue water, seen from directly above', caption: 'A boat crossing open water.' },
     ]} />
   </section>
@@ -72,9 +73,9 @@ const bts = '/media/clips/defender-bts';
     <div class="films">
       <div class="f-feature">
         <!-- TODO(client): confirm this film's year. Title verified from YouTube (OtJVufo3IrA). -->
-        <FilmCard size="lg" ratio="scope" href="/films/tunisia/" title="Tunisia: Like you’ve never seen before" kind={['Film', tn.runtime].filter(Boolean).join(', ')}
-          image="/media/films/tunisia/frame-09.jpg" alt="Aerial view of a green headland above turquoise water"
-          preview="/media/hero/preview-wildlife-960.mp4" />
+        <YouTubeFacade id="OtJVufo3IrA" title="Tunisia: Like you’ve never seen before" poster="/media/films/tunisia/frame-09.jpg"
+          sizes="(max-width: 880px) 100vw, 90vw" />
+        <p class="caption f-cap"><a class="link" href="/films/tunisia/">Tunisia: Like you’ve never seen before</a> {['Film', tn.runtime].filter(Boolean).join(', ')}. On The Dreamer’s YouTube channel.</p>
       </div>
       <div class="f-a">
         <FilmCard ratio="4x5" href="/films/wildlife-wonders/" title="Wildlife Wonders" kind={['Documentary', ww.runtime].filter(Boolean).join(', ')} year={ww.year}
@@ -177,7 +178,7 @@ const bts = '/media/clips/defender-bts';
   .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: clamp(32px, 4vw, 56px); border-top: 1px solid var(--ink-2); padding-top: 24px; }
 
   .films { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) var(--gutter); }
-  .f-feature { grid-column: 1 / -1; }
+  .f-feature { grid-column: 1 / -1; display: grid; gap: 14px; }
   .f-a { grid-column: 1 / span 4; }
   .f-b { grid-column: 6 / -1; align-self: end; }
 
