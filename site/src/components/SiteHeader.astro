@@ -101,8 +101,10 @@ const { overlay = false, current = '' } = Astro.props;
   .langs a { padding: 6px 5px; min-height: 32px; display: inline-flex; align-items: center; color: var(--stone-dim); }
   .langs a:hover, .langs a[aria-current='true'] { color: var(--stone); }
   .langs a[aria-current='true'] { text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 1500px) and (min-width: 1361px) { .langs { display: none; } }
+  @media (max-width: 1640px) and (min-width: 1361px) { .langs { display: none; } }
   .top { position: relative; padding: 6px 0; }
   .top::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--olive); transform: scaleX(0); transform-origin: left; transition: transform 300ms var(--ease); }
   .has-sub:hover .top::after, .has-sub:focus-within .top::after, .top[aria-current='page']::after { transform: scaleX(1); }
+  /* Phones: languages live in the menu panel; the bag is an icon with its count. */
+  @media (max-width: 560px) { .langs { display: none; } .bag-l { display: none; } .right { gap: 16px; margin-left: 12px; } }
 </style>
