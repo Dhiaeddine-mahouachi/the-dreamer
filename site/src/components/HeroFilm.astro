@@ -4,14 +4,15 @@ interface Props {
   video?: string; videoMobile?: string; videoWebm?: string; videoMobileWebm?: string; poster: string; posterMobile?: string; posterAlt?: string;
   kicker?: string; title: string; dek?: string;
   primary?: { label: string; href: string; play?: boolean };
-  credit?: string; height?: 'full' | 'tall';
+  credit?: string; height?: 'full' | 'tall'; sound?: boolean;
 }
-const { video, videoMobile, videoWebm, videoMobileWebm, poster, posterMobile, posterAlt = '', kicker, title, dek, primary, credit, height = 'full' } = Astro.props;
+const { video, videoMobile, videoWebm, videoMobileWebm, poster, posterMobile, posterAlt = '', kicker, title, dek, primary, credit, height = 'full', sound = false } = Astro.props;
+import SoundButton from './SoundButton.astro';
 import { responsive } from '../lib/img';
 const rp = responsive(poster);
 const rm = posterMobile ? responsive(posterMobile) : undefined;
 ---
-<section class:list={['hero', `hero--${height}`]} data-hero>
+<section class:list={['hero', `hero--${height}`]} data-hero data-sv>
   <div class="media">
     <picture>
       {posterMobile && <source media="(max-width: 880px)" srcset={rm?.srcset ?? posterMobile} sizes="100vw" />}
@@ -36,7 +37,7 @@ const rm = posterMobile ? responsive(posterMobile) : undefined;
     </div>
     <div class="aside">
       {credit && <p class="meta credit">{credit}</p>}
-      {video && <button class="sound meta" data-hero-pause aria-pressed="false">Pause</button>}
+      {video && sound && <SoundButton />}
     </div>
   </div>
 </section>
@@ -58,8 +59,7 @@ const rm = posterMobile ? responsive(posterMobile) : undefined;
   .actions { margin-top: 12px; }
   .aside { grid-column: 9 / -1; justify-self: end; text-align: right; display: grid; gap: 10px; justify-items: end; }
   .credit { max-width: 32ch; }
-  .sound { background: none; border: 0; padding: 0; cursor: pointer; text-transform: uppercase; letter-spacing: var(--track-ui); font-size: 0.75rem; }
-  .sound:hover { color: var(--stone); }
+  .aside :global(.snd) { position: static; }
   @media (max-width: 880px) {
     .media::after, .hero--tall .media::after { background: var(--scrim-top), linear-gradient(to top, rgb(8 10 9 / 0.9) 0%, rgb(8 10 9 / 0.6) 45%, transparent 75%); }
     .text { grid-column: 1 / -1; }

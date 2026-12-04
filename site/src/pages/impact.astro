@@ -6,6 +6,7 @@
 import Base from '../layouts/Base.astro';
 import Diptych from '../components/Diptych.astro';
 import HeroFilm from '../components/HeroFilm.astro';
+import SoundButton from '../components/SoundButton.astro';
 import ClipRow from '../components/ClipRow.astro';
 import { allStories, storyHref } from '../lib/stories';
 const stories = await allStories();
@@ -75,9 +76,36 @@ const bf = responsive('/media/films/blue-future-yt.jpg');
   <section class="section--tight wrap">
     <ClipRow clips={[
       { src: '/media/clips/field-life', alt: 'Close-ups of a praying mantis, a red dragonfly and a ladybird in grass', caption: 'Small lives, close up.' },
-      { src: '/media/clips/this-is-tunisia', alt: 'Flamingos in flight over a lagoon, a walker in the desert, a Roman temple, a minaret and a hiker on a cliff', caption: 'Flamingos, desert, temples and cliffs.' },
+      { src: '/media/clips/this-is-tunisia', alt: 'Flamingos in flight over a lagoon, a walker in the desert, a Roman temple, a minaret and a hiker on a cliff', caption: 'Flamingos, desert, temples and cliffs.', sound: true },
       { src: '/media/clips/sea-journey', alt: 'A small red boat crossing dark blue water, seen from directly above', caption: 'A boat crossing open water.' },
     ]} note="Field footage by The Dreamer. Places are not named until Rabii confirms them." />
+  </section>
+
+  <!-- Campaign films with their own voice: sound off until the reader turns it on. -->
+  <section class="section wrap campaigns" aria-labelledby="camp-t">
+    <div class="camp-text" data-reveal>
+      <h2 class="h1" id="camp-t">Campaigns, in their own voice.</h2>
+      <p class="prose">Rabii speaks in a film announcing Enda’s environmental award, and a short film follows the fishers and reed-cutters of a Tunisian coast, in Arabic.</p>
+      <!-- TODO(client): year, client and Rabii's credit for both films; may we name the partner shown in the coastal film? -->
+    </div>
+    <figure class="camp-clip">
+      <div class="frame r-9x16" data-reveal-image data-sv>
+        <img src="/media/clips/enda-award.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/enda-award.mp4"
+          aria-label="Plastic on a beach, a rider on a hill road, wind turbines and green coastline, and Rabii speaking to camera, with English subtitles"></video>
+        <SoundButton />
+      </div>
+      <figcaption class="caption">For Enda’s Michael Philip Cracknell Environmental Award.</figcaption>
+    </figure>
+    <figure class="camp-clip low">
+      <div class="frame r-9x16" data-reveal-image data-sv>
+        <img src="/media/clips/coastal-voices.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/coastal-voices.mp4"
+          aria-label="Fishers casting a net at dawn, fish on ice, a harbour from above, an old fisherman, reeds carried on a shoulder and boats on a still lagoon, with Arabic subtitles"></video>
+        <SoundButton />
+      </div>
+      <figcaption class="caption">Fishers and the sea. In Arabic, with subtitles.</figcaption>
+    </figure>
   </section>
 
   {stories.length > 0 && (
@@ -107,6 +135,13 @@ const bf = responsive('/media/films/blue-future-yt.jpg');
 </Base>
 
 <style>
+  .campaigns { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: start; border-top: 1px solid var(--ink-2); }
+  .camp-text { grid-column: 1 / span 4; display: grid; gap: 20px; align-self: center; }
+  .camp-clip { grid-column: span 3; margin: 0; display: grid; gap: 10px; }
+  .camp-clip:nth-of-type(1) { grid-column: 6 / span 3; }
+  .camp-clip.low { margin-top: 14%; }
+  .campaigns .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 880px) { .camp-text { grid-column: 1 / -1; } .camp-clip, .camp-clip:nth-of-type(1) { grid-column: span 6; } }
   .head { padding-top: calc(76px + clamp(56px, 10vh, 140px)); padding-bottom: clamp(40px, 5vw, 80px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 22px; align-items: end; }
   .head .display { grid-column: 1 / span 7; }
   .head .dek { grid-column: 9 / -1; }

@@ -8,7 +8,7 @@ export const services: [string, string][] = [
   ['Talks and screenings', 'From TEDxDjerba to community screenings of the films.'],
 ];
 
-export const partners = ['WWF', 'COGITO', 'Land Rover', 'YKONE', 'TEDxDjerba', 'CinémaJet'];
+export const partners = ['WWF', 'COGITO', 'Enda', 'Land Rover', 'YKONE', 'TEDxDjerba', 'CinémaJet'];
 
 export const socials = [
   { label: 'Instagram', href: 'https://www.instagram.com/thedreamerwildandfree/', handle: '@thedreamerwildandfree' },
@@ -58,7 +58,7 @@ export const press = [
 export interface Collab {
   partner: string; kind: 'Organisation' | 'Brand' | 'Festival' | 'Science' | 'Community' | 'Film';
   project: string; what: string; when?: string; href: string; external?: boolean;
-  media?: { src: string; alt: string; caption: string; video?: string; ratio: '16x9' | '9x16' | '4x5' | '2x3' };
+  media?: { src: string; alt: string; caption: string; video?: string; sound?: boolean; ratio: '16x9' | '9x16' | '4x5' | '2x3' };
 }
 export const collaborations: Collab[] = [
   { partner: 'WWF Mediterranean Marine Initiative, with the COGITO project', kind: 'Organisation', project: 'Blue Future', when: '2021',
@@ -68,7 +68,7 @@ export const collaborations: Collab[] = [
   { partner: 'Land Rover, with YKONE Tunis', kind: 'Brand', project: 'Defender',
     what: 'A road trip across Tunisia for the launch of the Land Rover Defender, from coastal dunes to desert roads and palm oases.',
     href: '/films/defender/',
-    media: { src: '/media/clips/defender-bts.jpg', video: '/media/clips/defender-bts.mp4', alt: 'Behind the scenes of the Defender shoot: a tent in the forest, kit being packed, the Defender crossing dunes and a beach', caption: 'Behind the scenes of the campaign. Footage: The Dreamer.', ratio: '9x16' } },
+    media: { src: '/media/clips/defender-bts.jpg', video: '/media/clips/defender-bts.mp4', alt: 'Behind the scenes of the Defender shoot: a tent in the forest, kit being packed, the Defender crossing dunes and a beach', caption: 'Behind the scenes of the campaign. Footage: The Dreamer.', sound: true, ratio: '9x16' } },
   { partner: 'Zakher Bouragaoui, wildlife ecologist, and the Tunisian Wonders initiative', kind: 'Science', project: 'Wildlife Wonders', when: '2025',
     what: 'A documentary about Tunisia’s wildlife and the people working to protect it.',
     href: '/films/wildlife-wonders/',
@@ -77,6 +77,13 @@ export const collaborations: Collab[] = [
     what: 'At the festival’s second edition in Zaghouan: a nature walk with an introduction to image-making, a photography workshop, and a screening of Wildlife Wonders.',
     href: '/stories/zaghouan-a-walk-with-a-camera/',
     media: { src: '/assets/projects/cinemajet.jpg', alt: 'CinémaJet festival poster: the festival name in Arabic and Latin letters over a dark blue background, with dates for Zaghouan and Jendouba', caption: 'The festival’s poster.', ratio: '16x9' } },
+  // Source: the client's own video (assets/impact/community-coast.mp4): its subtitles and end card. TODO(client): year, credit.
+  { partner: 'Enda', kind: 'Organisation', project: 'Michael Philip Cracknell Environmental Award',
+    what: 'A film announcing Enda’s environmental award, in tribute to one of its founders, to help local environmental initiatives grow. Rabii speaks to camera.',
+    href: 'https://www.endarabe.org.tn/prixmichael', external: true,
+    media: { src: '/media/clips/enda-award.jpg', video: '/media/clips/enda-award.mp4', sound: true, ratio: '9x16',
+      alt: 'Plastic on a beach, a rider on a hill road, wind turbines and green coastline, and Rabii speaking to camera, with English subtitles',
+      caption: 'The award film, with English subtitles.' } },
   { partner: 'Jninet El Hafsia community garden', kind: 'Community', project: 'Wildlife Wonders, community screening',
     what: 'A public screening of Wildlife Wonders in a community garden.', href: 'https://jninetelhafsia.bluefish.me/', external: true },
   { partner: 'Samy Chaffaï', kind: 'Film', project: 'Where Is Diana?', when: '2024',

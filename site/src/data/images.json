@@ -217,24 +217,6 @@
    }
   ]
  },
- "/assets/impact/impact-opening.jpg": {
-  "width": 1920,
-  "height": 1080,
-  "variants": [
-   {
-    "w": 480,
-    "src": "/media/r/bd0b2f429a-impact-opening-480.webp"
-   },
-   {
-    "w": 960,
-    "src": "/media/r/bd0b2f429a-impact-opening-960.webp"
-   },
-   {
-    "w": 1600,
-    "src": "/media/r/bd0b2f429a-impact-opening-1600.webp"
-   }
-  ]
- },
  "/assets/photography/469683747.jpg": {
   "width": 900,
   "height": 1125,
@@ -919,6 +901,16 @@
    }
   ]
  },
+ "/media/clips/coastal-voices.jpg": {
+  "width": 540,
+  "height": 960,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/4eee0e8e97-coastal-voices-480.webp"
+   }
+  ]
+ },
  "/media/clips/defender-bts.jpg": {
   "width": 540,
   "height": 864,
@@ -926,6 +918,26 @@
    {
     "w": 480,
     "src": "/media/r/19e7b48cc9-defender-bts-480.webp"
+   }
+  ]
+ },
+ "/media/clips/enda-award.jpg": {
+  "width": 540,
+  "height": 960,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/adce2386f0-enda-award-480.webp"
+   }
+  ]
+ },
+ "/media/clips/podcast.jpg": {
+  "width": 540,
+  "height": 960,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/e76f065b59-podcast-480.webp"
    }
   ]
  },
@@ -1152,6 +1164,20 @@
    {
     "w": 960,
     "src": "/media/r/2e67122fdc-el-kef-yt-960.webp"
+   }
+  ]
+ },
+ "/media/films/the-dreamer-reel.jpg": {
+  "width": 1280,
+  "height": 720,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/eb7c4dc674-the-dreamer-reel-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/eb7c4dc674-the-dreamer-reel-960.webp"
    }
   ]
  },

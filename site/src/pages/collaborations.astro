@@ -5,6 +5,7 @@
  */
 import Base from '../layouts/Base.astro';
 import LogoRow from '../components/LogoRow.astro';
+import SoundButton from '../components/SoundButton.astro';
 import { responsive } from '../lib/img';
 import { collaborations, partners } from '../data/site';
 const road = '/media/clips/tunisia-road';
@@ -18,10 +19,11 @@ const road = '/media/clips/tunisia-road';
       <p class="dek">Organisations, scientists, festivals and brands that have worked with The Dreamer.</p>
     </div>
     <figure class="head-clip">
-      <div class="frame r-9x16">
+      <div class="frame r-9x16" data-sv>
         <img src={`${road}.jpg`} alt="" width="540" height="864" fetchpriority="high" decoding="async" />
         <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={`${road}.mp4`}
           aria-label="Tunisia from the air and the road: coastline, a shipwreck, wind turbines, a Roman temple, desert and green hills"></video>
+        <SoundButton />
       </div>
       <figcaption class="caption">Field footage from across Tunisia. The Dreamer.</figcaption>
     </figure>
@@ -37,11 +39,19 @@ const road = '/media/clips/tunisia-road';
       <section class:list={['section--tight wrap collab', { rev: i % 2 === 1, 'no-media': !c.media }]}>
         {c.media && (
           <figure class:list={['media', `m-${c.media.ratio}`]}>
+            {c.media.sound ? (
+              <div class:list={['frame', `r-${c.media.ratio}`]} data-reveal-image data-sv>
+                <img src={c.media.src} width="540" height="960" alt="" loading="lazy" decoding="async" />
+                <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={c.media.video} aria-label={c.media.alt}></video>
+                <SoundButton />
+              </div>
+            ) : (
             <a class:list={['frame', `r-${c.media.ratio}`]} href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined} tabindex="-1" aria-hidden="true" data-reveal-image>
               <img src={c.media.src} srcset={r?.srcset} width={r?.width} height={r?.height} alt={c.media.video ? '' : c.media.alt}
                 sizes="(max-width: 880px) 100vw, 45vw" loading="lazy" decoding="async" />
               {c.media.video && <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={c.media.video} aria-label={c.media.alt}></video>}
             </a>
+            )}
             <figcaption class="caption">{c.media.caption}</figcaption>
           </figure>
         )}
@@ -70,6 +80,7 @@ const road = '/media/clips/tunisia-road';
   .head-text { grid-column: 1 / span 7; display: grid; gap: 22px; padding-bottom: 8%; }
   .head-clip { grid-column: 9 / span 4; margin: 0; display: grid; gap: 10px; }
   .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .frame :global(.snd) { z-index: 2; }
   .collab { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; align-items: center; border-top: 1px solid var(--ink-2); }
   .media { grid-column: 1 / span 6; margin: 0; display: grid; gap: 12px; }
   .m-9x16, .m-2x3 { grid-column: 2 / span 3; }

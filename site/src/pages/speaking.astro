@@ -3,6 +3,7 @@
  * Speaking & Media (client structure, December 2026). Was a redirect to /about/#talks until Phase 9.
  * Talks, interviews, podcasts, screen work, recognition and press. Data: src/data/site.ts.
  */
+import SoundButton from '../components/SoundButton.astro';
 import Base from '../layouts/Base.astro';
 import { responsive } from '../lib/img';
 import { talks, press, awards } from '../data/site';
@@ -19,11 +20,11 @@ const diana = responsive('/assets/projects/where-is-diana.jpg');
       <a class="btn" href="/contact/">Invite Rabii to speak</a>
     </div>
     <figure class="clips">
-      <div class="frame r-9x16"><img src="/media/clips/talk-01.jpg" alt="" width="540" height="960" fetchpriority="high" decoding="async" />
-        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/talk-01.mp4" aria-label="Rabii speaking to camera, with English and Arabic subtitles"></video></div>
-      <div class="frame r-9x16 low"><img src="/media/clips/talk-03.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" />
-        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/talk-03.mp4" aria-label="Rabii speaking into a microphone in a studio, with Arabic subtitles"></video></div>
-      <figcaption class="caption">To camera, and in the studio. Clips from The Dreamer’s channels, shown muted.</figcaption>
+      <div class="frame r-9x16" data-sv><img src="/media/clips/talk-01.jpg" alt="" width="540" height="960" fetchpriority="high" decoding="async" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/talk-01.mp4" aria-label="Rabii speaking to camera, with English and Arabic subtitles"></video><SoundButton /></div>
+      <div class="frame r-9x16 low" data-sv><img src="/media/clips/talk-03.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/talk-03.mp4" aria-label="Rabii speaking into a microphone in a studio, with Arabic subtitles"></video><SoundButton /></div>
+      <figcaption class="caption">To camera, and in the studio. Clips from The Dreamer’s channels. Sound is off until you turn it on.</figcaption>
     </figure>
   </section>
 
@@ -41,6 +42,17 @@ const diana = responsive('/assets/projects/where-is-diana.jpg');
             </a></li>
           ))}
         </ul>
+        {kinds.includes('Podcast') && (
+          <figure class="poster">
+            <div class="frame r-9x16" data-sv>
+              <img src="/media/clips/podcast.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" />
+              <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/podcast.mp4"
+                aria-label="Rabii talking in a podcast studio about success and social status, with English and Arabic subtitles"></video>
+              <SoundButton />
+            </div>
+            <figcaption class="caption">On the Hikmat Wehbi Podcast. A clip, with English and Arabic subtitles.</figcaption>
+          </figure>
+        )}
         {kinds.includes('Acting') && (
           <figure class="poster">
             <img src="/assets/projects/where-is-diana.jpg" srcset={diana.srcset} width={diana.width} height={diana.height} sizes="(max-width: 880px) 60vw, 22vw"

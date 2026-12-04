@@ -28,45 +28,65 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && menuBtn?.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); }
 });
 
-// Hero video: load after first paint, never under reduced motion; pause button (WCAG 2.2.2)
-const hero = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-const pauseBtn = document.querySelector<HTMLButtonElement>('[data-hero-pause]');
+// Videos: every film plays muted by itself, and the only control is sound (SoundButton.astro). Never under reduced
+// motion or on a slow connection, unless the reader turns the sound on.
 type Conn = { saveData?: boolean; effectiveType?: string };
 const conn = (navigator as Navigator & { connection?: Conn }).connection;
 const slow = !!conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType ?? ''));
-if (hero && !reduce && !slow) {
-  const start = () => {
-    // VP9 WebM where supported (smaller), H.264 MP4 otherwise.
-    const webm = hero.canPlayType('video/webm; codecs="vp9"') !== '';
-    const d = hero.dataset;
-    hero.src = (narrow ? (webm && d.srcMobileWebm) || d.srcMobile : (webm && d.srcWebm) || d.src) ?? '';
-    hero.addEventListener('playing', () => hero.classList.add('is-playing'), { once: true });
-    hero.play().catch(() => {});
-  };
+const auto = !reduce && !slow;
+const load = (v: HTMLVideoElement) => {
+  if (v.src) return;
+  const d = v.dataset;
+  // Hero: VP9 WebM where supported (smaller), H.264 MP4 otherwise; a portrait cut on phones.
+  const webm = !!d.srcWebm && v.canPlayType('video/webm; codecs="vp9"') !== '';
+  v.src = (narrow ? (webm && d.srcMobileWebm) || d.srcMobile || d.src : (webm && d.srcWebm) || d.src) ?? '';
+  v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+};
+const hero = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+if (hero && auto) {
   // The poster is the LCP; the film fades in once the page has finished loading.
-  const later = () => setTimeout(start, 1200);
+  const later = () => setTimeout(() => { load(hero); hero.play().catch(() => {}); }, 1200);
   document.readyState === 'complete' ? later() : window.addEventListener('load', later, { once: true });
-  pauseBtn?.addEventListener('click', () => {
-    if (hero.paused) { hero.play(); pauseBtn.textContent = 'Pause'; pauseBtn.setAttribute('aria-pressed', 'false'); }
-    else { hero.pause(); pauseBtn.textContent = 'Play'; pauseBtn.setAttribute('aria-pressed', 'true'); }
-  });
-} else pauseBtn?.remove();
+}
 
-// Inline vertical clips play only while visible
+// Inline clips play only while visible
 const vis = new IntersectionObserver((entries) => {
   for (const e of entries) {
     const v = e.target as HTMLVideoElement;
-    if (e.isIntersecting) {
-      if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true }); }
-      v.play().catch(() => {});
-    } else v.pause();
+    if (e.isIntersecting) { load(v); v.play().catch(() => {}); } else if (v.muted) v.pause();
   }
 }, { threshold: 0.35 });
 // Start clips only after the page has loaded, so they never compete with the first paint.
-if (!reduce && !slow) {
+if (auto) {
   const watch = () => document.querySelectorAll('video[data-autoplay-visible]').forEach((v) => vis.observe(v));
   document.readyState === 'complete' ? watch() : window.addEventListener('load', () => setTimeout(watch, 600), { once: true });
 }
+
+// Sound: one voice at a time; a video that scrolls away goes quiet again.
+const loud = new Set<HTMLVideoElement>();
+const setSound = (v: HTMLVideoElement, on: boolean) => {
+  v.muted = !on;
+  const b = v.closest('[data-sv]')?.querySelector<HTMLButtonElement>('[data-sound]');
+  if (b) { b.setAttribute('aria-pressed', String(on)); b.querySelector('[data-snd-label]')!.textContent = on ? 'Sound on' : 'Sound off'; }
+  if (on) loud.add(v); else { loud.delete(v); if (!auto) v.pause(); }
+};
+const away = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    const v = e.target as HTMLVideoElement;
+    if (!e.isIntersecting && loud.has(v)) { setSound(v, false); if (!v.hasAttribute('data-hero-video')) v.pause(); }
+  }
+}, { threshold: 0.15 });
+document.addEventListener('click', (e) => {
+  const b = (e.target as Element).closest<HTMLButtonElement>('[data-sound]'); if (!b) return;
+  const v = b.closest('[data-sv]')?.querySelector<HTMLVideoElement>('video'); if (!v) return;
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  if (on) {
+    loud.forEach((o) => o !== v && setSound(o, false));
+    load(v); v.muted = false; v.play().catch(() => setSound(v, false));
+    away.observe(v);
+  }
+  setSound(v, on);
+});
 
 // Film card hover previews (desktop pointers only)
 if (!reduce && window.matchMedia('(hover: hover)').matches) {

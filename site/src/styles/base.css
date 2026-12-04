@@ -113,3 +113,18 @@ html:not(.js) [data-reveal], html:not(.js) [data-reveal-image] { opacity: 1; tra
 .grid-overlay { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
 .grid-overlay .grid { height: 100%; }
 .grid-overlay .grid > div { background: rgb(157 171 139 / 0.08); border-inline: 1px solid rgb(157 171 139 / 0.25); }
+
+/* Sound toggle (SoundButton.astro): the one control on every video. Flat, no glass. */
+.snd { position: absolute; z-index: 2; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px 8px 10px; border: 1px solid rgb(236 232 223 / 0.35); background: rgb(8 10 9 / 0.72); color: var(--stone);
+  font-family: var(--sans); font-size: 0.6875rem; letter-spacing: var(--track-ui); text-transform: uppercase; cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast); }
+.snd:hover { background: rgb(8 10 9 / 0.9); border-color: var(--stone); }
+.snd:focus-visible { outline: 2px solid var(--stone); outline-offset: 2px; }
+.snd-ico { position: relative; width: 14px; height: 12px; flex: none; }
+.snd-ico::before { content: ''; position: absolute; left: 0; top: 0; width: 9px; height: 12px; background: currentColor;
+  clip-path: polygon(0 30%, 35% 30%, 100% 0, 100% 100%, 35% 70%, 0 70%); }
+.snd-ico::after { content: ''; position: absolute; left: -1px; top: 5px; width: 16px; height: 1.5px; background: currentColor; transform: rotate(-40deg); }
+.snd[aria-pressed='true'] { border-color: var(--stone); }
+.snd[aria-pressed='true'] .snd-ico::after { left: 10px; top: 2px; width: 4px; height: 8px; background: none; border: 1.5px solid currentColor;
+  border-left: 0; border-radius: 0 8px 8px 0; transform: none; }

@@ -254,3 +254,29 @@ About; TODO(client): who took it, and where.
 **Copy:** the homepage was cut to one line per section. The mission quote moved from Home to About (same Arab News
 source). Talks and press moved from About to `/speaking/` (same data in `src/data/site.ts`). Prints copy makes no
 claim about signing, editions or certificates until the client supplies them.
+
+## Phase 10 (December 2026): videos with sound
+
+Every video plays by itself, muted, while it is on screen. The only control is a sound toggle (`SoundButton.astro`).
+Only one video has sound at a time, and a video that scrolls away goes quiet again. Under reduced motion or on a slow
+connection nothing plays until the reader turns the sound on (CLAUDE.md rule 6). The hero's Pause button was replaced
+by the sound toggle at the owner's request.
+
+**Sound tracks restored** (AAC 96 kb/s, short fades; video streams unchanged): `clips/tunisia-road`
+(road-expedition from 3 s), `clips/defender-bts` (defender-field), `clips/this-is-tunisia` (about/tunisia from 3.2 s),
+`clips/talk-01`, `clips/talk-03`, `about/wildlife-540`, and the hero loops `hero/loop-*` (mp4 AAC, webm Opus;
+audio from `hero-new/landing-bg.mp4` 0:11–0:41, the same cut as the picture).
+
+**New videos with sound:**
+- `films/the-dreamer-reel.mp4`: the owner's `hero-new/landing-bg.mp4` (104 s), cropped 36 px at the sides and
+  20 px top and bottom to remove a title fragment at the right edge; The Dreamer logo stays. 1280 wide.
+- `clips/enda-award.mp4`: `impact/community-coast.mp4` (49 s). What it is comes from the video's own subtitles and
+  end card: Enda's Michael Philip Cracknell Environmental Award, endarabe.org.tn/prixmichael. Rabii speaks to camera.
+  TODO(client): year and Rabii's credit. Prize amounts on the end card are not repeated on the site.
+- `clips/coastal-voices.mp4`: `projects/coastal-voices.mp4` (73 s, Arabic subtitles burned in, which suit a voice
+  piece). A partner logo appears; it is not named until the client confirms (client packet question 4).
+- `clips/podcast.mp4`: `speaking/rabii-speaking-background.mp4` (50 s), a clip from the Hikmat Wehbi Podcast (its
+  logo is in the last frames). The episode is not stated.
+
+**Still not used:** `impact/nature-value.mp4` (no sound, subtitles with no context), `documentaries-hero.mp4`
+(Gökova, Turkey: authorship not confirmed), `projects/community-field.mp4` (GPS coordinates on screen from 8 s).

@@ -1,15 +1,18 @@
 ---
-/** Three (or more) vertical field clips side by side, muted, playing only while visible. Text-free by design. */
-interface Clip { src: string; alt: string; caption?: string }   // src without extension: <src>.mp4 + <src>.jpg
+/** Three (or more) vertical field clips side by side, muted, playing only while visible. Text-free by design.
+ *  `sound: true` on a clip whose file has an audio track adds the sound toggle (the only control). */
+import SoundButton from './SoundButton.astro';
+interface Clip { src: string; alt: string; caption?: string; sound?: boolean }   // src without extension: <src>.mp4 + <src>.jpg
 interface Props { clips: Clip[]; note?: string; stagger?: boolean }
 const { clips, note, stagger = true } = Astro.props;
 ---
 <div class="clipwrap"><div class:list={['cliprow', { stagger }]} style={`--n:${clips.length}`}>
   {clips.map((c) => (
     <figure>
-      <div class="frame r-9x16" data-reveal-image>
+      <div class="frame r-9x16" data-reveal-image data-sv={c.sound ? '' : undefined}>
         <img src={`${c.src}.jpg`} alt="" width="540" height="864" loading="lazy" decoding="async" />
         <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={`${c.src}.mp4`} aria-label={c.alt}></video>
+        {c.sound && <SoundButton />}
       </div>
       {c.caption && <figcaption class="caption">{c.caption}</figcaption>}
     </figure>

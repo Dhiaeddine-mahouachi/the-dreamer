@@ -3,7 +3,7 @@ interface Props { overlay?: boolean; current?: string }
 const { overlay = false, current = '' } = Astro.props;
 const nav = [
   ['Films', '/films/'], ['Photography', '/photography/'], ['Conservation', '/impact/'], ['Collaborations', '/collaborations/'],
-  ['Speaking', '/speaking/'], ['About', '/about/'],
+  ['Speaking', '/speaking/'], ['Prints', '/prints/'], ['About', '/about/'],
 ];
 ---
 <header class:list={['site-header', { 'is-overlay': overlay }]} data-header>

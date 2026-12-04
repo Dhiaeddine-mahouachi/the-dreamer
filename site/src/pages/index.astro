@@ -9,6 +9,7 @@ import Base from '../layouts/Base.astro';
 import HeroFilm from '../components/HeroFilm.astro';
 import ClipRow from '../components/ClipRow.astro';
 import FilmCard from '../components/FilmCard.astro';
+import SoundButton from '../components/SoundButton.astro';
 import { partners } from '../data/site';
 import { getEntry } from 'astro:content';
 import { series, photoId, placeLine } from '../data/photography';
@@ -49,12 +50,13 @@ const bts = '/media/clips/defender-bts';
     dek="Rabii Ben Brahim films and photographs the wild places of Tunisia."
     primary={{ label: 'Watch the film', href: yt('OtJVufo3IrA'), play: true }}
     credit="Footage from The Dreamer’s Tunisia film"
+    sound
   />
 
   <!-- 2. In the field: three clips, no words but captions -->
   <section class="section wrap">
     <ClipRow clips={[
-      { src: '/media/clips/tunisia-road', alt: 'Tunisia from the air and the road: coastline, a shipwreck, wind turbines, a Roman temple, desert and green hills', caption: 'Across Tunisia, by road and drone.' },
+      { src: '/media/clips/tunisia-road', alt: 'Tunisia from the air and the road: coastline, a shipwreck, wind turbines, a Roman temple, desert and green hills', caption: 'Across Tunisia, by road and drone.', sound: true },
       { src: '/media/clips/field-life', alt: 'Close-ups of a praying mantis, a red dragonfly and a ladybird in grass', caption: 'Small lives, close up.' },
       { src: '/media/clips/sea-journey', alt: 'A small red boat crossing dark blue water, seen from directly above', caption: 'A boat crossing open water.' },
     ]} />
@@ -82,6 +84,19 @@ const bts = '/media/clips/defender-bts';
           image="/media/films/blue-future-yt.jpg" alt="Blue Future poster: a profile silhouette filled with sea" />
       </div>
     </div>
+  </section>
+
+  <!-- 3b. The reel: the longest piece on the page, with its own sound (off until the reader turns it on) -->
+  <section class="section wrap reel">
+    <figure>
+      <div class="frame r-16x9" data-reveal-image data-sv>
+        <img src="/media/films/the-dreamer-reel.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/films/the-dreamer-reel.mp4"
+          aria-label="Clouds over mountains, a vulture, a hedgehog, an insect on a branch, an eagle landing on a rock and a man on a beach"></video>
+        <SoundButton />
+      </div>
+      <figcaption class="caption">Wildlife and landscapes, with the film’s own sound. The Dreamer.</figcaption>
+    </figure>
   </section>
 
   <!-- 4. Photography -->
@@ -123,14 +138,26 @@ const bts = '/media/clips/defender-bts';
 
   <!-- 6. Collaborations -->
   <section class="section wrap collab">
-    <figure class="collab-clip">
-      <div class="frame r-9x16" data-reveal-image>
-        <img src={`${bts}.jpg`} alt="" width="540" height="864" loading="lazy" decoding="async" />
-        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={`${bts}.mp4`}
-          aria-label="Behind the scenes of the Defender shoot: a tent in the forest, kit being packed, the Defender crossing dunes and a beach"></video>
-      </div>
-      <figcaption class="caption">Behind the scenes of Defender, for Land Rover with YKONE.</figcaption>
-    </figure>
+    <div class="collab-clips">
+      <figure class="collab-clip">
+        <div class="frame r-9x16" data-reveal-image data-sv>
+          <img src={`${bts}.jpg`} alt="" width="540" height="864" loading="lazy" decoding="async" />
+          <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={`${bts}.mp4`}
+            aria-label="Behind the scenes of the Defender shoot: a tent in the forest, kit being packed, the Defender crossing dunes and a beach"></video>
+          <SoundButton />
+        </div>
+        <figcaption class="caption">Behind the scenes of Defender, for Land Rover with YKONE.</figcaption>
+      </figure>
+      <figure class="collab-clip">
+        <div class="frame r-9x16" data-reveal-image data-sv>
+          <img src="/media/clips/enda-award.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" />
+          <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/enda-award.mp4"
+            aria-label="Plastic on a beach, a rider on a hill road, wind turbines and green coastline, and Rabii speaking to camera, with English subtitles"></video>
+          <SoundButton />
+        </div>
+        <figcaption class="caption">For Enda’s Michael Philip Cracknell Environmental Award.</figcaption>
+      </figure>
+    </div>
     <div class="collab-text" data-reveal>
       <h2 class="display">Made with others.</h2>
       <ul class="names">{partners.map((n) => <li>{n}</li>)}</ul>
@@ -174,7 +201,10 @@ const bts = '/media/clips/defender-bts';
   .impact-credit { margin-top: 12px; }
 
   .collab { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: center; }
-  .collab-clip { grid-column: 2 / span 4; margin: 0; display: grid; gap: 10px; }
+  .collab-clips { grid-column: 1 / span 6; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-items: start; }
+  .collab-clip { margin: 0; display: grid; gap: 10px; }
+  .collab-clip + .collab-clip { margin-top: 18%; }
+  .reel figure { margin: 0; display: grid; gap: 12px; }
   .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .collab-text { grid-column: 7 / -1; display: grid; gap: 28px; justify-items: start; }
   .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 32px; }
@@ -184,11 +214,10 @@ const bts = '/media/clips/defender-bts';
   .work .display { max-width: 13ch; }
 
   @media (max-width: 880px) {
-    .f-a, .f-b, .collab-clip, .collab-text { grid-column: 1 / -1; }
+    .f-a, .f-b, .collab-clips, .collab-text { grid-column: 1 / -1; }
     .f-a { max-width: 75%; }
     .m-a, .m-b { grid-column: 1 / -1; grid-row: auto; }
     .m-c { grid-column: 1 / span 6; } .m-d { grid-column: 7 / -1; }
-    .collab-clip { max-width: 64%; }
     .impact { min-height: 80svh; }
   }
 </style>
