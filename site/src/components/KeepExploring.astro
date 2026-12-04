@@ -1,0 +1,40 @@
+---
+/** Three related films or stories, image first, with a short label (Phase 11). Text kept to a label and a title. */
+import { responsive } from '../lib/img';
+import type { Item } from '../lib/related';
+interface Props { items: Item[]; title?: string; paper?: boolean }
+const { items, title = 'Keep exploring', paper = false } = Astro.props;
+---
+{items.length > 0 && (
+  <section class:list={['section--tight wrap keep', { paper }]} aria-labelledby="keep-t">
+    <h2 class="h2" id="keep-t">{title}</h2>
+    <ul>
+      {items.map((it) => {
+        const r = it.image && it.image.startsWith('/') ? responsive(it.image) : undefined;
+        return (
+          <li>
+            <a href={it.href}>
+              <span class="frame r-16x9" data-reveal-image>
+                <img src={it.image} srcset={r?.srcset} width={r?.width} height={r?.height} sizes="(max-width: 880px) 100vw, 30vw" alt={it.alt} loading="lazy" decoding="async" />
+              </span>
+              <span class="kicker">{it.kicker}</span>
+              <span class="t">{it.title}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}
+<style>
+  .keep { display: grid; gap: 28px; border-top: 1px solid var(--ink-2); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  a { display: grid; gap: 12px; }
+  .t { font-family: var(--serif); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem); line-height: 1.2; transition: color var(--t-fast); }
+  a:hover .t { color: var(--olive); }
+  .kicker { margin-top: 4px; }
+  .paper { border-color: rgb(26 29 26 / 0.15); }
+  .paper .t { color: var(--paper-ink); }
+  .paper .kicker { color: #545850; }
+  @media (max-width: 880px) { ul { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; } li { scroll-snap-align: start; } }
+</style>

@@ -1,0 +1,75 @@
+---
+/**
+ * Search (Phase 11, change 49). A small index built from the site's own content at build time, searched in the
+ * browser. No third-party service, no tracking. Without JavaScript the page lists every entry.
+ */
+import Base from '../../layouts/Base.astro';
+import { allFilms, filmHref, fullTitle, typeLabel } from '../../lib/films';
+import { allStories, storyHref } from '../../lib/stories';
+import { species } from '../../data/species';
+import { places } from '../../data/places';
+import { series } from '../../data/photography';
+import { printItems, printHref } from '../../lib/prints';
+
+type Entry = { kind: string; title: string; href: string; text: string };
+const films = await allFilms(), stories = await allStories();
+const entries: Entry[] = [
+  ...films.map((f) => ({ kind: typeLabel[f.data.type], title: fullTitle(f), href: filmHref(f),
+    text: [f.data.logline, f.data.partners.join(' '), f.data.year, f.data.filmedIn.join(' ')].filter(Boolean).join(' ') })),
+  ...stories.map((s) => ({ kind: 'Field note', title: s.data.title, href: storyHref(s), text: `${s.data.dek} ${s.data.dateline}` })),
+  ...series.map((s) => ({ kind: 'Photographs', title: s.title, href: `/photography/#${s.id}`, text: `${s.intro} ${s.photos.map((p) => p.caption).join(' ')}` })),
+  ...species.map((s) => ({ kind: 'Species', title: s.common, href: `/species/#${s.id}`, text: `${s.latin ?? ''} ${s.group}` })),
+  ...places.map((p) => ({ kind: 'Place', title: p.name, href: `/places/#${p.id}`, text: p.area })),
+  ...printItems.map((it) => ({ kind: 'Print', title: it.ph.caption.replace(/\.$/, ''), href: printHref(it.id), text: `${it.ph.alt} ${it.sp?.common ?? ''}` })),
+  ...[['About', '/about/', 'biography Rabii Ben Brahim The Dreamer'], ['Conservation & Impact', '/impact/', 'screenings walks workshops WWF CinémaJet'],
+    ['Collaborations', '/collaborations/', 'partners brands Land Rover YKONE Enda COGITO'], ['Speaking & Media', '/speaking/', 'TEDx talks podcasts press interviews'],
+    ['Press kit', '/press/', 'biography facts film frames journalists'], ['Fine Art', '/fine-art/', 'posters prints shop'], ['Contact', '/contact/', 'work with me commission']]
+    .map(([title, href, text]) => ({ kind: 'Page', title, href, text })),
+];
+---
+<Base title="Search" description="Search The Dreamer’s films, field notes, photographs, species, places and prints.">
+  <section class="wrap head">
+    <h1 class="display">Search</h1>
+    <form role="search" onsubmit="return false">
+      <label class="kicker" for="q">Films, photographs, species, places</label>
+      <input id="q" type="search" name="q" autocomplete="off" placeholder="Try otter, Bizerte or WWF" />
+    </form>
+    <p class="meta" id="count" aria-live="polite">{entries.length} entries</p>
+  </section>
+  <section class="section--tight wrap">
+    <ul class="results" id="results">
+      {entries.map((e) => (
+        <li data-s={`${e.title} ${e.kind} ${e.text}`.toLowerCase()}>
+          <a href={e.href}><span class="kicker">{e.kind}</span><span class="t">{e.title}</span></a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+<script>
+  const q = document.querySelector<HTMLInputElement>('#q')!, count = document.querySelector('#count')!;
+  const items = [...document.querySelectorAll<HTMLLIElement>('#results li')];
+  const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const hay = items.map((li) => fold(li.dataset.s ?? ''));
+  const run = () => {
+    const words = fold(q.value).split(/\s+/).filter(Boolean); let n = 0;
+    items.forEach((li, i) => { const show = words.every((w) => hay[i].includes(w)); li.hidden = !show; if (show) n++; });
+    count.textContent = words.length ? (n ? `${n} ${n === 1 ? 'result' : 'results'}` : 'Nothing found. Try a place or an animal.') : `${items.length} entries`;
+  };
+  const init = new URLSearchParams(location.search).get('q'); if (init) q.value = init;
+  q.addEventListener('input', () => { run(); history.replaceState(null, '', q.value ? `?q=${encodeURIComponent(q.value)}` : location.pathname); });
+  run();
+</script>
+<style>
+  .head { padding-top: calc(76px + clamp(48px, 8vh, 120px)); padding-bottom: 12px; display: grid; gap: 24px; }
+  form { display: grid; gap: 10px; max-width: 720px; }
+  input { font: inherit; font-family: var(--serif); font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); color: var(--stone); background: transparent;
+    border: 0; border-bottom: 1px solid var(--ink-3); padding: 10px 0; border-radius: 0; }
+  input:focus { outline: none; border-bottom-color: var(--stone); }
+  input::placeholder { color: var(--stone-faint); }
+  .results { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--gutter); }
+  .results a { display: grid; gap: 4px; padding: 16px 0; border-top: 1px solid var(--ink-2); }
+  .t { font-family: var(--serif); font-size: 1.1875rem; transition: color var(--t-fast); }
+  .results a:hover .t { color: var(--olive); }
+  @media (max-width: 880px) { .results { grid-template-columns: 1fr; } }
+</style>

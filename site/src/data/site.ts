@@ -60,6 +60,10 @@ export interface Collab {
   project: string; what: string; when?: string; href: string; external?: boolean;
   media?: { src: string; alt: string; caption: string; video?: string; sound?: boolean; ratio: '16x9' | '9x16' | '4x5' | '2x3' };
 }
+/** Stable anchor for a collaboration on /collaborations/ (used by the header menu). */
+export const collabId = (c: { project: string }) =>
+  c.project.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export const collaborations: Collab[] = [
   { partner: 'WWF Mediterranean Marine Initiative, with the COGITO project', kind: 'Organisation', project: 'Blue Future', when: '2021',
     what: 'A collective documentary about sustainable work tied to the Mediterranean. Rabii is one of its four filmmakers.',
@@ -68,7 +72,7 @@ export const collaborations: Collab[] = [
   { partner: 'Land Rover, with YKONE Tunis', kind: 'Brand', project: 'Defender',
     what: 'A road trip across Tunisia for the launch of the Land Rover Defender, from coastal dunes to desert roads and palm oases.',
     href: '/films/defender/',
-    media: { src: '/media/clips/defender-bts.jpg', video: '/media/clips/defender-bts.mp4', alt: 'Behind the scenes of the Defender shoot: a tent in the forest, kit being packed, the Defender crossing dunes and a beach', caption: 'Behind the scenes of the campaign. Footage: The Dreamer.', sound: true, ratio: '9x16' } },
+    media: { src: '/media/films/defender/still-5-6.jpg', alt: 'A Defender parked on a headland above the sea at dusk', caption: 'Film frame from the campaign.', ratio: '16x9' } },
   { partner: 'Zakher Bouragaoui, wildlife ecologist, and the Tunisian Wonders initiative', kind: 'Science', project: 'Wildlife Wonders', when: '2025',
     what: 'A documentary about Tunisia’s wildlife and the people working to protect it.',
     href: '/films/wildlife-wonders/',
@@ -81,9 +85,8 @@ export const collaborations: Collab[] = [
   { partner: 'Enda', kind: 'Organisation', project: 'Michael Philip Cracknell Environmental Award',
     what: 'A film announcing Enda’s environmental award, in tribute to one of its founders, to help local environmental initiatives grow. Rabii speaks to camera.',
     href: 'https://www.endarabe.org.tn/prixmichael', external: true,
-    media: { src: '/media/clips/enda-award.jpg', video: '/media/clips/enda-award.mp4', sound: true, ratio: '9x16',
-      alt: 'Plastic on a beach, a rider on a hill road, wind turbines and green coastline, and Rabii speaking to camera, with English subtitles',
-      caption: 'The award film, with English subtitles.' } },
+    media: { src: '/media/clips/enda-award.jpg', ratio: '9x16', alt: 'Plastic bottles and a bag on a beach: a frame from the award film',
+      caption: 'A frame from the award film. It plays on the Impact page.' } },
   { partner: 'Jninet El Hafsia community garden', kind: 'Community', project: 'Wildlife Wonders, community screening',
     what: 'A public screening of Wildlife Wonders in a community garden.', href: 'https://jninetelhafsia.bluefish.me/', external: true },
   { partner: 'Samy Chaffaï', kind: 'Film', project: 'Where Is Diana?', when: '2024',

@@ -1471,23 +1471,6 @@
    "#dabd92"
   ]
  },
- "/media/clips/defender-bts.jpg": {
-  "width": 540,
-  "height": 864,
-  "variants": [
-   {
-    "w": 480,
-    "src": "/media/r/19e7b48cc9-defender-bts-480.webp"
-   }
-  ],
-  "colors": [
-   "#e2dbbb",
-   "#c5c4a5",
-   "#8e9173",
-   "#e5f1ee",
-   "#eef4e8"
-  ]
- },
  "/media/clips/enda-award.jpg": {
   "width": 540,
   "height": 960,
@@ -1503,6 +1486,23 @@
    "#6b544b",
    "#473932",
    "#8e7065"
+  ]
+ },
+ "/media/clips/fieldwork.jpg": {
+  "width": 540,
+  "height": 864,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/9a8a6cca3c-fieldwork-480.webp"
+   }
+  ],
+  "colors": [
+   "#5d5b50",
+   "#958b7c",
+   "#1a191a",
+   "#31363a",
+   "#47403e"
   ]
  },
  "/media/clips/podcast.jpg": {
@@ -1566,11 +1566,11 @@
    }
   ],
   "colors": [
-   "#427a8b",
-   "#426e75",
-   "#315c60",
-   "#6399ac",
-   "#505868"
+   "#71542a",
+   "#533b18",
+   "#95a4af",
+   "#9baeba",
+   "#87724f"
   ]
  },
  "/media/films/bizerte-yt.jpg": {
@@ -1853,30 +1853,9 @@
    "#81a887"
   ]
  },
- "/media/films/the-dreamer-reel.jpg": {
-  "width": 1280,
-  "height": 720,
-  "variants": [
-   {
-    "w": 480,
-    "src": "/media/r/eb7c4dc674-the-dreamer-reel-480.webp"
-   },
-   {
-    "w": 960,
-    "src": "/media/r/eb7c4dc674-the-dreamer-reel-960.webp"
-   }
-  ],
-  "colors": [
-   "#10150d",
-   "#85b7e0",
-   "#2c2e20",
-   "#465555",
-   "#142324"
-  ]
- },
  "/media/films/tunisia/frame-01.jpg": {
-  "width": 1344,
-  "height": 756,
+  "width": 1600,
+  "height": 900,
   "variants": [
    {
     "w": 480,
@@ -1885,19 +1864,23 @@
    {
     "w": 960,
     "src": "/media/r/0b9fa91454-frame-01-960.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/media/r/0b9fa91454-frame-01-1600.webp"
    }
   ],
   "colors": [
-   "#15191e",
-   "#242623",
-   "#3c4557",
-   "#31373b",
-   "#4f525c"
+   "#13181f",
+   "#242624",
+   "#3d475d",
+   "#313944",
+   "#4f5563"
   ]
  },
  "/media/films/tunisia/frame-02.jpg": {
-  "width": 1344,
-  "height": 756,
+  "width": 1600,
+  "height": 900,
   "variants": [
    {
     "w": 480,
@@ -1906,19 +1889,23 @@
    {
     "w": 960,
     "src": "/media/r/af8177bfdd-frame-02-960.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/media/r/af8177bfdd-frame-02-1600.webp"
    }
   ],
   "colors": [
-   "#1d1b19",
-   "#332f2a",
-   "#8d9ca7",
-   "#bfc9d1",
-   "#d1d8d8"
+   "#c9d1d5",
+   "#9babba",
+   "#1e1c19",
+   "#2e2b27",
+   "#585c61"
   ]
  },
  "/media/films/tunisia/frame-06.jpg": {
-  "width": 1344,
-  "height": 756,
+  "width": 1600,
+  "height": 900,
   "variants": [
    {
     "w": 480,
@@ -1927,19 +1914,23 @@
    {
     "w": 960,
     "src": "/media/r/c040fb4f69-frame-06-960.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/media/r/c040fb4f69-frame-06-1600.webp"
    }
   ],
   "colors": [
-   "#271e28",
-   "#503336",
-   "#77585a",
-   "#9d7672",
-   "#cea99e"
+   "#826260",
+   "#2e2026",
+   "#ceac9e",
+   "#4a363e",
+   "#65423c"
   ]
  },
  "/media/films/tunisia/frame-08.jpg": {
-  "width": 1344,
-  "height": 756,
+  "width": 1600,
+  "height": 900,
   "variants": [
    {
     "w": 480,
@@ -1948,19 +1939,23 @@
    {
     "w": 960,
     "src": "/media/r/c5a00f032a-frame-08-960.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/media/r/c5a00f032a-frame-08-1600.webp"
    }
   ],
   "colors": [
-   "#1d3439",
-   "#214d4b",
-   "#196b64",
-   "#7d6f61",
-   "#a58b72"
+   "#1d4b4c",
+   "#1a3239",
+   "#8c7865",
+   "#ad9075",
+   "#336764"
   ]
  },
  "/media/films/tunisia/frame-09.jpg": {
-  "width": 1344,
-  "height": 756,
+  "width": 1600,
+  "height": 900,
   "variants": [
    {
     "w": 480,
@@ -1969,19 +1964,23 @@
    {
     "w": 960,
     "src": "/media/r/c234839a01-frame-09-960.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/media/r/c234839a01-frame-09-1600.webp"
    }
   ],
   "colors": [
-   "#32736d",
-   "#2c2d21",
-   "#3a4d51",
-   "#a3a8bd",
-   "#99897f"
+   "#404c51",
+   "#2f2a1d",
+   "#a7aac8",
+   "#517983",
+   "#a89084"
   ]
  },
  "/media/films/tunisia/frame-14.jpg": {
-  "width": 1344,
-  "height": 756,
+  "width": 1600,
+  "height": 900,
   "variants": [
    {
     "w": 480,
@@ -1990,14 +1989,18 @@
    {
     "w": 960,
     "src": "/media/r/c4efaf2e90-frame-14-960.webp"
+   },
+   {
+    "w": 1600,
+    "src": "/media/r/c4efaf2e90-frame-14-1600.webp"
    }
   ],
   "colors": [
-   "#4c5a59",
-   "#6ab1b9",
-   "#1f1d1a",
-   "#4c3a30",
-   "#2f332f"
+   "#85c2cd",
+   "#544034",
+   "#23201b",
+   "#3e6872",
+   "#363734"
   ]
  },
  "/media/films/tunisia/poster-mobile.jpg": {
@@ -2019,7 +2022,7 @@
  },
  "/media/films/tunisia/poster.jpg": {
   "width": 1600,
-  "height": 902,
+  "height": 900,
   "variants": [
    {
     "w": 480,
@@ -2035,11 +2038,11 @@
    }
   ],
   "colors": [
-   "#1f2a1f",
-   "#151a15",
-   "#2c372a",
-   "#5b5453",
-   "#43493f"
+   "#192319",
+   "#101511",
+   "#232e22",
+   "#3d3e37",
+   "#55504f"
   ]
  },
  "/media/films/wildlife-wonders-otter.jpg": {
@@ -2090,16 +2093,16 @@
    }
   ],
   "colors": [
-   "#1d1f1b",
-   "#101313",
-   "#3c3828",
-   "#685e4e",
-   "#a08e83"
+   "#1f6467",
+   "#10161c",
+   "#294d50",
+   "#247376",
+   "#68999a"
   ]
  },
  "/media/hero/poster.jpg": {
-  "width": 1920,
-  "height": 1080,
+  "width": 1600,
+  "height": 900,
   "variants": [
    {
     "w": 480,
@@ -2115,11 +2118,11 @@
    }
   ],
   "colors": [
-   "#181b19",
-   "#28271e",
-   "#0f1313",
-   "#423b27",
-   "#776851"
+   "#1a3a47",
+   "#121f29",
+   "#1d5558",
+   "#1e6565",
+   "#548887"
   ]
  },
  "/media/impact/cinemajet-walk.jpg": {

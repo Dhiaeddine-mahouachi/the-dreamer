@@ -13,3 +13,5 @@ fonttools varLib.instancer $F/newsreader/files/newsreader-latin-opsz-italic.woff
 pyftsubset "$T/serif-i.ttf" --unicodes="$U" --layout-features='kern,liga,onum,lnum' --flavor=woff2 --output-file=public/fonts/newsreader-italic-sub.woff2
 pyftsubset "$T/sans.ttf" --unicodes="$U" --layout-features='kern,liga,tnum,lnum' --flavor=woff2 --output-file=public/fonts/archivo-sub.woff2
 ls -la public/fonts
+# Arabic (Phase 11): Noto Naskh Arabic, Arabic subset only, loaded on Arabic pages only (src/styles/tokens.css :lang(ar)).
+cp $F/noto-naskh-arabic/files/noto-naskh-arabic-arabic-wght-normal.woff2 public/fonts/naskh-arabic.woff2

@@ -24,7 +24,7 @@ const bf = responsive('/media/films/blue-future-yt.jpg');
     dek="Films that go back to the places they come from: screenings, walks with a camera, and documentaries with conservation partners."
     credit="Cap Negro. Film frame from Tunisia: Like you’ve never seen before." />
 
-  <section class="section--tight wrap item">
+  <section class="section--tight wrap item" id="walk">
     <div class="media">
       <!-- TODO(client): confirm both photos are from the CinémaJet walk, and that the families agreed to publication. -->
       <Diptych images={[
@@ -40,7 +40,7 @@ const bf = responsive('/media/films/blue-future-yt.jpg');
     </div>
   </section>
 
-  <section class="section--tight wrap item item--rev">
+  <section class="section--tight wrap item item--rev" id="screenings">
     <figure class="media single">
       <a class="frame r-4x5" href="/films/wildlife-wonders/" data-reveal-image>
         <img src="/media/films/wildlife-wonders-otter.jpg" srcset={ww.srcset} width={ww.width} height={ww.height} sizes="(max-width: 880px) 100vw, 34vw"
@@ -57,7 +57,7 @@ const bf = responsive('/media/films/blue-future-yt.jpg');
     </div>
   </section>
 
-  <section class="section--tight wrap item">
+  <section class="section--tight wrap item" id="sea">
     <figure class="media single wide">
       <a class="frame r-16x9" href="/films/blue-future/" data-reveal-image>
         <img src="/media/films/blue-future-yt.jpg" srcset={bf.srcset} width={bf.width} height={bf.height} sizes="(max-width: 880px) 100vw, 55vw"
@@ -75,9 +75,9 @@ const bf = responsive('/media/films/blue-future-yt.jpg');
 
   <section class="section--tight wrap">
     <ClipRow clips={[
-      { src: '/media/clips/field-life', alt: 'Close-ups of a praying mantis, a red dragonfly and a ladybird in grass', caption: 'Small lives, close up.' },
-      { src: '/media/clips/this-is-tunisia', alt: 'Flamingos in flight over a lagoon, a walker in the desert, a Roman temple, a minaret and a hiker on a cliff', caption: 'Flamingos, desert, temples and cliffs.', sound: true },
-      { src: '/media/clips/sea-journey', alt: 'A small red boat crossing dark blue water, seen from directly above', caption: 'A boat crossing open water.' },
+      { src: '/media/clips/forest-above', alt: 'A pool among rocks in a forest, a palm grove and woodland, seen from directly above', caption: 'Forest and palm grove from above.' },
+      { src: '/media/clips/water-birds', alt: 'Spoonbills by the sea, coots on wet grass, two storks in a meadow, green islets in a lagoon from the air, a frog in water, a white egret and a cormorant on a rock', caption: 'Life by the water.' },
+      { src: '/media/clips/reef', alt: 'A swimmer floating over a reef, fish around an underwater rock and over seagrass, an octopus, and a rocky shore over clear water seen from above', caption: 'Over the reef and under the sea.' },
     ]} note="Field footage by The Dreamer. Places are not named until Rabii confirms them." />
   </section>
 

@@ -9,6 +9,7 @@ import Base from '../layouts/Base.astro';
 import HeroFilm from '../components/HeroFilm.astro';
 import ClipRow from '../components/ClipRow.astro';
 import FilmCard from '../components/FilmCard.astro';
+import YouTubeFacade from '../components/YouTubeFacade.astro';
 import SoundButton from '../components/SoundButton.astro';
 import { partners } from '../data/site';
 import { getEntry } from 'astro:content';
@@ -16,6 +17,7 @@ import { series, photoId } from '../data/photography';
 import { speciesById } from '../data/species';
 import { responsive } from '../lib/img';
 import { info } from '../lib/info';
+import { allStories, storyHref } from '../lib/stories';
 
 const film = async (id: string) => (await getEntry('films', id))!.data;
 const [tn, ww, bf] = await Promise.all(['tunisia', 'wildlife-wonders', 'blue-future'].map(film));
@@ -33,8 +35,10 @@ const mosaic = [
 ];
 const impact = responsive('/media/films/tunisia/frame-08.jpg');
 const bts = '/media/clips/defender-bts';
+const latest = (await allStories()).slice(0, 2);
 ---
 <Base title="Home" overlayHeader footerCta={false}
+  alternates={[{ hreflang: 'en', href: '/' }, { hreflang: 'fr', href: '/fr/' }, { hreflang: 'ar', href: '/ar/' }, { hreflang: 'x-default', href: '/' }]}
   description="The Dreamer, Rabii Ben Brahim: Tunisian wildlife and documentary filmmaker. Films, photographs, conservation work and collaborations from Tunisia’s coasts, forests and deserts.">
 
   <!-- 1. Opening -->
@@ -45,20 +49,20 @@ const bts = '/media/clips/defender-bts';
     videoMobileWebm="/media/hero/loop-mobile.webm"
     poster="/media/hero/poster.jpg"
     posterMobile="/media/hero/poster-mobile.jpg"
-    posterAlt="Clouds over forested mountains at dawn"
+    posterAlt="A forested cliff coast above turquoise water, seen from the air"
     kicker="The Dreamer — Wild & Free"
     title="The world is still wild."
     dek="Rabii Ben Brahim films and photographs the wild places of Tunisia."
     primary={{ label: 'Watch the film', href: yt('OtJVufo3IrA'), play: true }}
-    credit="Footage from The Dreamer’s Tunisia film"
+    credit="Footage from The Dreamer’s films Tunisia and Wildlife Wonders"
     sound
   />
 
   <!-- 2. In the field: three clips, no words but captions -->
   <section class="section wrap">
     <ClipRow clips={[
-      { src: '/media/clips/tunisia-road', alt: 'Tunisia from the air and the road: coastline, a shipwreck, wind turbines, a Roman temple, desert and green hills', caption: 'Across Tunisia, by road and drone.', sound: true },
-      { src: '/media/clips/field-life', alt: 'Close-ups of a praying mantis, a red dragonfly and a ladybird in grass', caption: 'Small lives, close up.' },
+      { src: '/media/clips/tunisia-road', alt: 'Tunisia from the air: a car on a forest track, a rocky coast, a shipwreck in clear water, wind turbines, a Roman amphitheatre, aqueduct arches, a desert canyon and horses in a meadow', caption: 'Across Tunisia, by road and drone.', sound: true },
+      { src: '/media/clips/field-life', alt: 'Close-ups of a butterfly on a thistle, a hedgehog, a lizard among dry leaves, a woodpecker on a tree trunk and a small bird on a reed', caption: 'Small lives, close up.' },
       { src: '/media/clips/sea-journey', alt: 'A small red boat crossing dark blue water, seen from directly above', caption: 'A boat crossing open water.' },
     ]} />
   </section>
@@ -72,9 +76,9 @@ const bts = '/media/clips/defender-bts';
     <div class="films">
       <div class="f-feature">
         <!-- TODO(client): confirm this film's year. Title verified from YouTube (OtJVufo3IrA). -->
-        <FilmCard size="lg" ratio="scope" href="/films/tunisia/" title="Tunisia: Like you’ve never seen before" kind={['Film', tn.runtime].filter(Boolean).join(', ')}
-          image="/media/films/tunisia/frame-09.jpg" alt="Aerial view of a green headland above turquoise water"
-          preview="/media/hero/preview-wildlife-960.mp4" />
+        <YouTubeFacade id="OtJVufo3IrA" title="Tunisia: Like you’ve never seen before" poster="/media/films/tunisia/frame-09.jpg"
+          sizes="(max-width: 880px) 100vw, 90vw" />
+        <p class="caption f-cap"><a class="link" href="/films/tunisia/">Tunisia: Like you’ve never seen before</a> {['Film', tn.runtime].filter(Boolean).join(', ')}. On The Dreamer’s YouTube channel.</p>
       </div>
       <div class="f-a">
         <FilmCard ratio="4x5" href="/films/wildlife-wonders/" title="Wildlife Wonders" kind={['Documentary', ww.runtime].filter(Boolean).join(', ')} year={ww.year}
@@ -87,17 +91,29 @@ const bts = '/media/clips/defender-bts';
     </div>
   </section>
 
-  <!-- 3b. The reel: the longest piece on the page, with its own sound (off until the reader turns it on) -->
-  <section class="section wrap reel">
-    <figure>
-      <div class="frame r-16x9" data-reveal-image data-sv>
-        <img src="/media/films/the-dreamer-reel.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
-        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/films/the-dreamer-reel.mp4"
-          aria-label="Clouds over mountains, a vulture, a hedgehog, an insect on a branch, an eagle landing on a rock and a man on a beach"></video>
-        <SoundButton />
-      </div>
-      <figcaption class="caption">Wildlife and landscapes, with the film’s own sound. The Dreamer.</figcaption>
-    </figure>
+  <!-- 3b. From the field: the newest field notes, newest first, and a way into the map -->
+  <section class="section--tight wrap field">
+    <header class="sec-head">
+      <h2 class="h1">From the field</h2>
+      <a class="link" href="/places/">Where he films, on the map</a>
+    </header>
+    <ul class="notes">
+      {latest.map((s) => {
+        const r = responsive(s.data.lead.src);
+        return (
+          <li>
+            <a href={storyHref(s)}>
+              <span class="frame r-16x9" data-reveal-image>
+                <img src={s.data.lead.src} srcset={r.srcset} width={r.width} height={r.height} sizes="(max-width: 880px) 100vw, 45vw" alt={s.data.lead.alt} loading="lazy" decoding="async" />
+              </span>
+              <span class="kicker">Field note · {s.data.dateline}</span>
+              <span class="t">{s.data.title}</span>
+              <span class="d">{s.data.dek}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   </section>
 
   <!-- 4. Photography -->
@@ -126,11 +142,16 @@ const bts = '/media/clips/defender-bts';
 
   <!-- 5. Conservation & Impact: one full-bleed picture, one line -->
   <section class="impact">
-    <img src="/media/films/tunisia/frame-08.jpg" srcset={impact.srcset} width={impact.width} height={impact.height} sizes="100vw"
+    <img data-parallax src="/media/films/tunisia/frame-08.jpg" srcset={impact.srcset} width={impact.width} height={impact.height} sizes="100vw"
       alt="A rocky shoreline over clear turquoise water, seen from directly above" loading="lazy" decoding="async" />
     <div class="wrap impact-text" data-reveal>
       <h2 class="display">Conservation & Impact</h2>
       <p class="dek">A documentary with WWF. Screenings, walks and workshops in Tunisia.</p>
+      <ul class="impact-links">
+        <li><a class="link" href="/impact/#screenings">Screenings</a></li>
+        <li><a class="link" href="/impact/#walk">Walks and workshops</a></li>
+        <li><a class="link" href="/impact/#sea">Work by the sea</a></li>
+      </ul>
       <a class="btn" href="/impact/">See the work</a>
       <p class="meta impact-credit">Dar el Janna. Film frame from the Tunisia film.</p>
     </div>
@@ -150,12 +171,12 @@ const bts = '/media/clips/defender-bts';
       </figure>
       <figure class="collab-clip">
         <div class="frame r-9x16" data-reveal-image data-sv>
-          <img src="/media/clips/enda-award.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" />
-          <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/enda-award.mp4"
-            aria-label="Plastic on a beach, a rider on a hill road, wind turbines and green coastline, and Rabii speaking to camera, with English subtitles"></video>
+          <img src="/media/clips/fieldwork.jpg" alt="" width="540" height="864" loading="lazy" decoding="async" />
+          <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/fieldwork.mp4"
+            aria-label="People at work in the field: kneeling by rocks, looking through binoculars, holding a small insect with tweezers, photographing in tall grass and crouching on a beach"></video>
           <SoundButton />
         </div>
-        <figcaption class="caption">For Enda’s Michael Philip Cracknell Environmental Award.</figcaption>
+        <figcaption class="caption">Fieldwork for Wildlife Wonders, made with a wildlife ecologist.</figcaption>
       </figure>
     </div>
     <div class="collab-text" data-reveal>
@@ -177,10 +198,16 @@ const bts = '/media/clips/defender-bts';
   .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: clamp(32px, 4vw, 56px); border-top: 1px solid var(--ink-2); padding-top: 24px; }
 
   .films { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) var(--gutter); }
-  .f-feature { grid-column: 1 / -1; }
+  .f-feature { grid-column: 1 / -1; display: grid; gap: 14px; }
   .f-a { grid-column: 1 / span 4; }
   .f-b { grid-column: 6 / -1; align-self: end; }
 
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 7fr 5fr; gap: var(--gutter); align-items: start; }
+  .notes a { display: grid; gap: 12px; }
+  .notes .t { font-family: var(--serif); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); line-height: 1.15; text-wrap: balance; transition: color var(--t-fast); }
+  .notes a:hover .t { color: var(--olive); }
+  .notes .d { color: var(--stone-dim); max-width: 52ch; }
+  .impact-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
   .mosaic { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) var(--gutter); align-items: start; }
   .mosaic li { display: grid; gap: 10px; }
   .m-a { grid-column: 1 / span 5; grid-row: 1 / span 2; }
@@ -204,7 +231,6 @@ const bts = '/media/clips/defender-bts';
   .collab-clips { grid-column: 1 / span 6; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-items: start; }
   .collab-clip { margin: 0; display: grid; gap: 10px; }
   .collab-clip + .collab-clip { margin-top: 18%; }
-  .reel figure { margin: 0; display: grid; gap: 12px; }
   .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .collab-text { grid-column: 7 / -1; display: grid; gap: 28px; justify-items: start; }
   .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 32px; }
@@ -219,6 +245,7 @@ const bts = '/media/clips/defender-bts';
     .m-a, .m-b { grid-column: 1 / -1; grid-row: auto; }
     .m-c { grid-column: 1 / span 6; } .m-d { grid-column: 7 / -1; }
     .impact { min-height: 80svh; }
+    .notes { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) { .f-a { max-width: none; } }
 </style>

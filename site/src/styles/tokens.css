@@ -10,6 +10,12 @@
   font-family: 'Newsreader Variable'; font-style: italic; font-display: swap;
   font-weight: 400; src: url('/fonts/newsreader-italic-sub.woff2') format('woff2');
 }
+/* Arabic (Phase 11): only pages in Arabic use it, so other pages never download it. */
+@font-face {
+  font-family: 'Naskh Arabic'; font-style: normal; font-display: swap;
+  font-weight: 400 700; src: url('/fonts/naskh-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E, U+2010-2011, U+204F, U+2E41;
+}
 @font-face {
   font-family: 'Archivo Variable'; font-style: normal; font-display: swap;
   font-weight: 400 600; font-stretch: 80% 100%; src: url('/fonts/archivo-sub.woff2') format('woff2');
@@ -22,8 +28,8 @@
   --ink-2: #1d2620;
   --ink-3: #2a352d;
   --stone: #d9d7ce;
-  --stone-dim: #8e8f87;   /* 6.1:1 on ink-0, 5.6:1 on ink-1 */
-  --stone-faint: #7a7d74; /* 4.7:1 on ink-0 — small print only (credits, numbering) */
+  --stone-dim: #a8a9a0;   /* 8.4:1 on ink-0 (Phase 10 readability: was #8e8f87) */
+  --stone-faint: #92948b; /* 6.4:1 on ink-0 — small print only (credits, numbering); was #7a7d74 */
   --olive: #9dab8b;
   --paper: #efece4;
   --paper-ink: #1a1d1a;
@@ -39,7 +45,7 @@
   --fs-h2: clamp(1.625rem, 1.35rem + 0.95vw, 2.125rem); /* 26 → 34 */
   --fs-h3: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem); /* 19 → 22 */
   --fs-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem); /* 17 → 18 */
-  --fs-caption: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem); /* 14 → 15 */
+  --fs-caption: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem); /* 15 → 16 */
   --fs-kicker: 0.75rem; /* 12 */
   --fs-ui: 0.875rem;
 
@@ -50,8 +56,8 @@
   --max: 1680px;
   --margin: clamp(20px, 5vw, 96px);
   --gutter: clamp(16px, 2vw, 40px);
-  --section: clamp(96px, 12vw, 200px);
-  --measure: 68ch;
+  --section: clamp(64px, 7.5vw, 128px);   /* was clamp(96px, 12vw, 200px): less empty black between sections */
+  --measure: 62ch;   /* editorial line length (was 68ch) */
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -69,6 +75,9 @@
     --fs-caption: 0.9375rem; /* 15 */
     --fs-kicker: 0.8125rem; /* 13 */
     --fs-ui: 0.9375rem;
-    --section: 72px;        /* shorter gaps between sections on a small screen */
   }
 }
+
+/* Arabic pages: Naskh for both voices, a little more leading, no letter-spacing (it breaks joined script). */
+:lang(ar) { --serif: 'Naskh Arabic', 'Newsreader Variable', serif; --sans: 'Naskh Arabic', 'Archivo Variable', sans-serif; }
+:lang(ar) .kicker, :lang(ar) .meta, :lang(ar) .btn, :lang(ar) .caption { letter-spacing: 0 !important; text-transform: none; }

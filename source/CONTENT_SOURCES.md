@@ -311,3 +311,60 @@ as stacked cards, and the viewer with the picture above its data sheet.
   (**TODO(client):** order form endpoint), the order text is copied and the visitor sends it to @thedreamerwildandfree
   on Instagram. The page says this plainly.
 - Footer photo strip: the first six photographs of the Fine Art shop, each linking to its print. No new claims.
+
+## 2026-12-04 — Higher-quality hero loop and home clips; Tunisia film playable on the homepage
+
+Client request: a sharper landing video, background clips that match their captions, and the YouTube film visible on the site.
+All footage is the client's own: `the dreamer/home/videoplayback.webm` (1080p copy of the Tunisia film, OtJVufo3IrA),
+`Wildlife Wonders (coming soon) - The Dreamer Wild and Free (1080p).mp4`, and `the dreamer/home/AQOd…mp4` (1080×1920 boat clip).
+- `hero/loop-*`: 24 s of landscape shots with dissolves (forested cliff coast, a pale vulture on a rock,
+  flamingos in flight, a stone village in the mountains, cloud over a ridge, a headland over turquoise water, a car in dunes).
+  Desktop is 1600×900 cropped from (40,60) with no upscaling; mobile is a 9:16 cut 608×1080 whose right edge stays left of
+  x=1640. Both crops remove the burned-in "The Dreamer" watermark (top right) and the film's place-name captions (bottom
+  right), so no places are named. Sound: the same music as before, `hero-new/landing-bg.mp4` 0:11–0:35. Over the
+  ≤ 6 MB budget in 04-MEDIA-AUDIT (desktop MP4 9.8 MB, WebM 7.0 MB) by request for visible quality; the poster stays the LCP
+  element and the loop still loads only after the page (data-src).
+- `clips/tunisia-road`: rebuilt from the Tunisia film (same crops), sound from `assets/projects/road-expedition.mp4` from 3 s.
+- `clips/field-life`: rebuilt from Wildlife Wonders close-ups (butterfly, hedgehog, lizard, woodpecker, small bird). Alt text
+  describes only what is visible; species are not named.
+- `clips/sea-journey`: the same boat shot from the 1080×1920 original, top 10 % cropped (watermark), 720×1152.
+- Homepage Films: the Tunisia film now plays inline through `YouTubeFacade` (privacy-enhanced embed, loads on click).
+
+## 2026-12-04 — One clip per place: no film repeated across pages; HD upgrades
+
+Client request: upgrade most videos, make the backgrounds match, and stop the same clips repeating.
+- Removed from Home: the reel (`films/the-dreamer-reel.*`). It was the full `hero-new/landing-bg.mp4` cut, so it repeated the
+  page's own clips (vulture, hedgehog, spoonbills, the field team). The Tunisia film plays on Home through YouTube instead.
+- Home, collaborations: `clips/fieldwork` (new) replaces the Enda clip. Wildlife Wonders trailer, 13 shots of people at work in
+  the field (0:59–1:15), 5:8 crop that excludes the watermark; its own soundtrack. People are not named.
+- `clips/defender-bts`: the same behind-the-scenes edit, now from the client's 720×1280 original (`the dreamer/projects/AQM1…mp4`,
+  first 21.3 s, before the end titles and logos) instead of the 540-wide copy. Shown on Home only.
+- Collaborations head: `clips/across-tunisia` (new), Tunisia-film shots used nowhere else on the site (aqueduct, palm grove,
+  desert canyon, green ravine, a fortress on a headland, coast, an island at dusk); watermark and place captions cropped out;
+  music from `hero-new/landing-bg.mp4` 0:40. The Defender and Enda entries further down now show still frames, so neither
+  video plays twice: Defender on Home, Enda on Impact.
+- Impact clip row: `clips/forest-above`, `clips/water-birds`, `clips/reef` (new; Tunisia film and Wildlife Wonders, same crops).
+  Birds and fish are described, not named to species.
+- About: `about/wildlife-720.mp4` (the 720×1280 original, replacing the 540 copy); `clips/this-is-tunisia` re-cut at 720×1152 with
+  the same crop and start (3.2 s). It now plays on About only.
+
+## 2026-12-05 — Sharper Tunisia film frames; client photos shown at sizes they can hold
+
+- `site/public/media/films/tunisia/frame-01/02/06/08/09/14.jpg` and `poster.jpg`: the same shots, re-taken from the 1080p
+  copy of the film (`the dreamer/home/videoplayback.webm`) at 26.0, 43.0, 125.0, 183.9, 206.6, 298.0 and 314.8 s (matched to the
+  old frames by feature matching). 1600×900 cropped from (40,60): drops the watermark and the burned-in place names, as before.
+  They were 1344×756 and are shown up to 1640 px wide (Home Conservation picture, Impact, the Tunisia film page).
+- The client's photographs are 900×1125 portraits. Photography "The coast from above" no longer crops its lead to 21:9 at full
+  width; Fine Art's header shows its lead print beside the words instead of stretched across the screen.
+- Not changed: Torda keeps its title card. Its YouTube thumbnail ("Lost in the Med") looks generated, which rule 3 rules out.
+  Bizerte's thumbnail exists only at 640 px on YouTube.
+
+## Phase 11 additions (2026-12-05)
+
+- `/press/` (press kit): the biography is the About page text; facts, talk, award and coverage come from
+  `site/src/data/site.ts` (already sourced above). No new claims. Pictures are a film frame pair from Tunisia
+  and the Wildlife Wonders key art. TODO(client): approved portraits and logo files for download.
+- `/ar/` (Arabic, noindex draft): translated from the English and French pages; the Arab News quote is marked as a
+  translation from French. TODO(client): review by Rabii.
+- Homepage "From the field" and the "Keep exploring" rows only re-use existing field notes and films.
+- `/search/` indexes the site's own titles, captions and data; no third-party service.

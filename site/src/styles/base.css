@@ -28,6 +28,11 @@ h3, .h3 { font-size: var(--fs-h3); line-height: 1.25; font-variation-settings: '
 p { margin: 0; }
 .prose { font-family: var(--serif); font-size: var(--fs-body); line-height: 1.75; max-width: var(--measure); font-variation-settings: 'opsz' 16; }
 .prose p + p { margin-top: 1.1em; }
+/* Reading (Phase 10, after National Geographic's long-form pages): an opening paragraph a step larger when a block has
+   several, no one-word last lines, balanced headlines. Typography only: no copy is added or cut. */
+.prose p, .dek, .caption { text-wrap: pretty; }
+.prose:has(> p + p) > p:first-child { font-size: 1.12em; line-height: 1.6; }
+h1, h2, h3, .display { text-wrap: balance; }
 .dek { font-family: var(--serif); font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); line-height: 1.5; color: var(--stone); max-width: 52ch; font-variation-settings: 'opsz' 20; }
 
 .kicker {
@@ -103,10 +108,38 @@ video[data-autoplay-visible].is-playing { opacity: 1; }
 [data-reveal-image].is-in { clip-path: inset(0 0 0 0); }
 html:not(.js) [data-reveal], html:not(.js) [data-reveal-image] { opacity: 1; transform: none; clip-path: none; }
 
+/* Editorial motion (Phase 10): slow film-like moves, never decoration. All of it is off under reduced motion. */
+@keyframes hero-settle { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes rise { from { transform: translateY(32px); } to { transform: none; } }  /* movement only: the text is visible from the first paint (LCP) */
+html.js [data-hero] > .media { animation: hero-settle 9s var(--ease) both; }
+html.js [data-hero] .text > * { animation: rise 1100ms var(--ease) both; }
+html.js [data-hero] .text > :nth-child(1) { animation-delay: 150ms; }
+html.js [data-hero] .text > :nth-child(2) { animation-delay: 300ms; }
+html.js [data-hero] .text > :nth-child(3) { animation-delay: 480ms; }
+html.js [data-hero] .text > :nth-child(4) { animation-delay: 640ms; }
+html.js [data-hero] .aside { animation: rise 1100ms var(--ease) 800ms both; }
+/* Pictures settle as they are uncovered. */
+html.js [data-reveal-image] > img, html.js [data-reveal-image] > picture img { transform: scale(1.1); transition: transform 1600ms var(--ease); }
+html.js [data-reveal-image].is-in > img, html.js [data-reveal-image].is-in > picture img { transform: none; }
+/* Headlines wipe up line by line. */
+html.js [data-wipe] { clip-path: inset(0 0 100% 0); transform: translateY(0.35em); transition: clip-path 1000ms var(--ease), transform 1000ms var(--ease); }
+html.js [data-wipe].is-in { clip-path: inset(-0.3em -0.3em -0.4em -0.3em); transform: none; }
+/* Full-bleed pictures drift slower than the page. */
+html.js [data-parallax] { transform: translate3d(0, var(--py, 0px), 0) scale(1.14); will-change: transform; }
+/* Header steps out of the way while reading down; back on the way up. */
+header.site-header[data-header] { transition: transform 450ms var(--ease), background var(--t-fast), border-color var(--t-fast); }
+header.site-header[data-header].is-away { transform: translateY(-101%); }
+/* Reading progress on stories. */
+.read-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px; background: var(--olive); transform-origin: left; transform: scaleX(var(--p, 0)); pointer-events: none; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
   [data-reveal], [data-reveal-image] { opacity: 1; transform: none; clip-path: none; }
+  html.js [data-hero] > .media, html.js [data-hero] .text > *, html.js [data-hero] .aside { animation: none !important; }
+  html.js [data-reveal-image] > img, html.js [data-reveal-image] > picture img, html.js [data-wipe], html.js [data-parallax] { transform: none !important; clip-path: none !important; }
+  header.site-header[data-header].is-away { transform: none; }
+  .read-progress { display: none; }
 }
 
 /* ---------- Grid overlay (?grid) ---------- */

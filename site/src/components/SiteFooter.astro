@@ -43,11 +43,12 @@ const social = [
 
     <div class="cols">
       <div class="brand">
-        <a class="mark" href="/" aria-label="The Dreamer — home"><img src="/media/mark-sm.png" alt="" width="56" height="42" /><span>The Dreamer<small>Wild &amp; Free</small></span></a>
+        <a class="mark" href="/" aria-label="The Dreamer Wild &amp; Free, home"><img src="/media/mark-sm.png" alt="" width="56" height="42" /><span>The Dreamer<small>Wild &amp; Free</small></span></a>
         <p class="tag">Films and photographs from Tunisia and beyond, by Rabii Ben Brahim.</p>
         <ul class="social">
           {social.map(([l, h]) => <li><a href={h} target="_blank" rel="noopener">{l}</a></li>)}
         </ul>
+        <a class="link sub" href="https://www.youtube.com/@thedreamerwildandfree?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to the films on YouTube</a>
       </div>
       <nav class="grp" aria-label="Explore"><p class="kicker">Explore</p><ul>
         <li><a href="/films/">Films</a></li><li><a href="/photography/">Photography</a></li><li><a href="/impact/">Conservation &amp; Impact</a></li>
@@ -57,7 +58,8 @@ const social = [
         <li><a href="/speaking/">Speaking &amp; Media</a></li></ul></nav>
       <nav class="grp" aria-label="Index"><p class="kicker">Index</p><ul>
         <li><a href="/places/">Places</a></li><li><a href="/species/">Species</a></li><li><a href="/stories/">Field notes</a></li>
-        <li><a href="/films/#arch-t">Film archive</a></li><li><a href="/fr/" lang="fr" hreflang="fr">En français</a></li></ul></nav>
+        <li><a href="/films/#arch-t">Film archive</a></li><li><a href="/press/">Press kit</a></li><li><a href="/search/">Search</a></li>
+        <li><a href="/fr/" lang="fr" hreflang="fr">En français</a></li><li><a href="/ar/" lang="ar" hreflang="ar" dir="rtl">بالعربية</a></li></ul></nav>
       <div class="latest">
         <p class="kicker">Latest</p>
         {latestStory && <a href={storyHref(latestStory)}><span class="meta">Field note</span><span class="h3">{latestStory.data.title}</span></a>}
@@ -90,6 +92,7 @@ const social = [
   .tag { margin: 0; color: var(--stone-dim); max-width: 32ch; line-height: 1.5; }
   .social { display: flex !important; flex-wrap: wrap; gap: 8px !important; margin-top: 4px !important; }
   .social a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--ink-3); font-size: 0.75rem; letter-spacing: var(--track-ui); text-transform: uppercase; }
+  .sub { margin-top: 6px; justify-self: start; }
   .social a:hover { border-color: var(--stone); color: var(--stone); }
   .latest { display: grid; gap: 16px; align-content: start; }
   .latest a { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid var(--ink-2); }
