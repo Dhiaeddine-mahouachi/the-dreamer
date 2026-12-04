@@ -1,0 +1,119 @@
+---
+/**
+ * Checkout for the Fine Art bag. Nothing is paid online. When `orderFormAction` is set (TODO(client)) the order is
+ * posted to it; until then the order text is copied and the customer sends it by Instagram message. Both are said
+ * plainly on the page.
+ */
+import Base from '../../layouts/Base.astro';
+import { orderChannel, orderFormAction } from '../../data/prints';
+const posted = !!orderFormAction;
+---
+<Base title="Your bag — checkout" image="/media/og/photography.jpg" current="/fine-art/" noindex
+  description="Your Fine Art bag: check the prints and send your order to Rabii Ben Brahim, The Dreamer.">
+  <div class="wrap co">
+    <header class="co-head">
+      <nav class="crumbs meta" aria-label="Breadcrumb"><a href="/fine-art/">Fine Art</a> <span aria-hidden="true">/</span> Checkout</nav>
+      <h1 class="h1">Your bag</h1>
+    </header>
+
+    <section class="co-lines" aria-label="Prints in your bag">
+      <ul class="lines" data-co-lines></ul>
+      <div class="empty" data-co-empty hidden>
+        <p class="prose">Your bag is empty.</p>
+        <a class="btn btn--solid" href="/fine-art/">Shop Fine Art</a>
+      </div>
+      <p class="total" data-co-has><span class="meta">Total</span><span data-co-total></span></p>
+      <p class="caption" data-co-has>Delivery is added when Rabii confirms the order. Nothing is paid online.</p>
+    </section>
+
+    <form class="co-form" data-co-form data-co-has method="post" action={posted ? orderFormAction : undefined}>
+      <h2 class="h3">Your details</h2>
+      <div class="f"><label for="c-name">Full name</label><input id="c-name" name="name" autocomplete="name" required /></div>
+      <div class="f"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+      <div class="f"><label for="c-email">Email <span>(optional)</span></label><input id="c-email" name="email" type="email" autocomplete="email" /></div>
+      <div class="f"><label for="c-city">City and country</label><input id="c-city" name="city" autocomplete="address-level2" required /></div>
+      <div class="f wide"><label for="c-addr">Delivery address</label><textarea id="c-addr" name="address" rows="2" autocomplete="street-address" required></textarea></div>
+      <div class="f wide"><label for="c-notes">Notes <span>(optional)</span></label><textarea id="c-notes" name="notes" rows="2"></textarea></div>
+      <input type="hidden" name="order" data-co-order />
+      <div class="wide send">
+        <button class="btn btn--solid" type="submit">{posted ? 'Send the order' : `Copy the order and open ${orderChannel.label}`}</button>
+        <p class="caption" role="status" data-co-status>
+          {posted ? 'Rabii replies to confirm the total and delivery.'
+            : `Orders are taken by message for now. Your order is copied; paste it in the message to ${orderChannel.handle}, and Rabii replies to confirm the total and delivery.`}
+        </p>
+        <details class="raw"><summary class="meta">See the order text</summary><pre data-co-text></pre></details>
+      </div>
+    </form>
+  </div>
+</Base>
+
+<script>
+  import { bag, renderLines, lineText, totalText } from '../../scripts/bag';
+  import { orderChannel } from '../../data/prints';
+  const box = document.querySelector<HTMLElement>('[data-co-lines]')!;
+  const form = document.querySelector<HTMLFormElement>('[data-co-form]')!;
+  const pre = document.querySelector<HTMLElement>('[data-co-text]')!;
+  const status = document.querySelector<HTMLElement>('[data-co-status]')!;
+  const val = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | null)?.value.trim() ?? '';
+  const orderText = () => [
+    'Fine Art order — The Dreamer', '',
+    ...bag.lines().map(lineText), `Total: ${totalText()}`, '',
+    `Name: ${val('name')}`, `Phone: ${val('phone')}`, val('email') ? `Email: ${val('email')}` : null,
+    `City: ${val('city')}`, `Address: ${val('address')}`, val('notes') ? `Notes: ${val('notes')}` : null,
+  ].filter((x) => x !== null).join('\n');
+  const draw = () => {
+    const has = renderLines(box) > 0;
+    document.querySelector<HTMLElement>('[data-co-empty]')!.hidden = has;
+    document.querySelectorAll<HTMLElement>('[data-co-has]').forEach((el) => { el.hidden = !has; });
+    document.querySelector<HTMLElement>('[data-co-total]')!.textContent = totalText();
+    pre.textContent = orderText();
+    document.querySelector('.co')!.setAttribute('data-ready', '');
+  };
+  document.addEventListener('bag:change', draw);
+  form.addEventListener('input', () => { pre.textContent = orderText(); });
+  draw();
+  form.addEventListener('submit', async (e) => {
+    (form.querySelector('[data-co-order]') as HTMLInputElement).value = orderText();
+    if (form.getAttribute('action')) return; // a real endpoint: let the browser post it
+    e.preventDefault();
+    const text = orderText(); pre.textContent = text;
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch { /* no clipboard: the text is shown below */ }
+    (form.querySelector('.raw') as HTMLDetailsElement).open = !copied;
+    status.textContent = copied
+      ? `Order copied. Paste it in the message to ${orderChannel.handle} that just opened.`
+      : `Copy the order text below and send it to ${orderChannel.handle}.`;
+    window.open(orderChannel.href, '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  .co { min-height: 100svh; padding-top: calc(76px + clamp(28px, 4vh, 56px)); padding-bottom: var(--section); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; align-items: start; }
+  .co-head { grid-column: 1 / -1; display: grid; gap: 12px; }
+  .crumbs a { text-decoration: underline; text-underline-offset: 3px; }
+  .co-lines { grid-column: 1 / span 6; display: grid; gap: 16px; }
+  .lines { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink-2); }
+  .empty { display: grid; gap: 18px; justify-items: start; padding-top: 20px; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font-family: var(--serif); font-size: 1.375rem; }
+  .co-form { grid-column: 8 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--ink-2); background: var(--ink-1); }
+  .co-form h2 { grid-column: 1 / -1; margin: 0; }
+  [hidden] { display: none !important; }
+  .co:not([data-ready]) > :not(.co-head) { visibility: hidden; }
+  .f { display: grid; gap: 6px; }
+  .f label { font-size: 0.8125rem; color: var(--stone-dim); }
+  .f label span { color: var(--stone-faint); }
+  .f input, .f textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--ink-3); background: var(--ink-0); color: var(--stone); font: inherit; font-size: 1rem; }
+  .f input:focus, .f textarea:focus { outline: 2px solid var(--stone); outline-offset: 1px; }
+  .wide { grid-column: 1 / -1; }
+  .send { display: grid; gap: 12px; }
+  .send .btn { justify-content: center; min-height: 52px; }
+  .raw pre { white-space: pre-wrap; font-size: 0.8125rem; color: var(--stone-dim); background: var(--ink-0); padding: 12px; border: 1px solid var(--ink-2); margin: 10px 0 0; }
+  .raw summary { cursor: pointer; }
+  @media (max-width: 980px) {
+    .co-lines, .co-form { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .co { min-height: 100svh; padding-top: 84px; }
+    .co-form { grid-template-columns: 1fr; margin-inline: calc(-1 * var(--margin)); border-inline: 0; }
+  }
+</style>

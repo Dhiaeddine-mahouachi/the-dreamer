@@ -59,3 +59,15 @@
   --t-reveal: 700ms;
   --t-image: 900ms;
 }
+
+/* Phones: small screens outdoors. Brighter secondary text and a step up for the smallest type. */
+@media (max-width: 640px) {
+  :root {
+    --stone-dim: #a8a9a0;   /* 8.4:1 on ink-0 */
+    --stone-faint: #92948b; /* 6.4:1 on ink-0 */
+    --fs-body: 1.125rem;    /* 18 */
+    --fs-caption: 0.9375rem; /* 15 */
+    --fs-kicker: 0.8125rem; /* 13 */
+    --fs-ui: 0.9375rem;
+  }
+}

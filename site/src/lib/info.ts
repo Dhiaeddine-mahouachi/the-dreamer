@@ -71,7 +71,7 @@ export function info(src: string, o: InfoOpts = {}): Record<string, string | und
     'data-h': e ? String(e.height) : undefined,
     'data-ratio': e ? ratioLabel(e.width, e.height) : undefined,
     'data-colors': e?.colors?.join(','),
-    'data-print-href': ph && printIds.has(photoId(ph)) ? `/prints/${photoId(ph)}/` : undefined,
+    'data-print-href': ph && printIds.has(photoId(ph)) ? `/fine-art/${photoId(ph)}/` : undefined,
     'data-credit': o.credit ?? (kind === 'Film frame' ? 'Film frame. The Dreamer.' : ph ? 'Photograph by Rabii Ben Brahim' : 'The Dreamer'),
   };
 }

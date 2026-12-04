@@ -2,12 +2,12 @@
 /** Phones only: the four places people go most, always one tap away. Hides while scrolling down, returns on the way up. */
 interface Props { current?: string }
 const { current = '' } = Astro.props;
-const items: [string, string][] = [['Films', '/films/'], ['Photos', '/photography/'], ['Prints', '/prints/'], ['Contact', '/contact/']];
+const items: [string, string][] = [['Films', '/films/'], ['Photos', '/photography/'], ['Fine Art', '/fine-art/'], ['Contact', '/contact/']];
 const on = (href: string) => current === href || (href !== '/' && current.startsWith(href));
 ---
 <nav class="mbar" aria-label="Quick links" data-mbar>
   {items.map(([label, href]) => (
-    <a href={href} aria-current={on(href) ? 'page' : undefined}><span>{label}</span></a>
+    <a href={href} aria-current={on(href) ? 'page' : undefined}><span>{label}{href === '/fine-art/' && <span class="bag-count" data-bag-count hidden>0</span>}</span></a>
   ))}
 </nav>
 <style>

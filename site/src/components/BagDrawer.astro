@@ -1,0 +1,40 @@
+---
+/** The Fine Art bag, sliding in from the right. Filled by src/scripts/bag.ts. */
+---
+<dialog class="bag" data-bag-drawer aria-label="Your bag">
+  <div class="bag-in">
+    <header class="bag-head">
+      <p class="h3">Your bag</p>
+      <button class="bag-x" type="button" data-bag-close>Close</button>
+    </header>
+    <ul class="bag-lines" data-bag-lines></ul>
+    <div class="bag-empty" data-bag-empty>
+      <p>Your bag is empty.</p>
+      <a class="btn" href="/fine-art/">Shop Fine Art</a>
+    </div>
+    <footer class="bag-foot" data-bag-foot hidden>
+      <p class="bag-total"><span class="meta">Total</span><span data-bag-total></span></p>
+      <p class="caption">Rabii confirms the total and delivery before anything is paid.</p>
+      <a class="btn btn--solid bag-go" href="/fine-art/bag/">Checkout</a>
+      <button class="link bag-more" type="button" data-bag-close>Continue shopping</button>
+    </footer>
+  </div>
+</dialog>
+<style>
+  .bag { margin: 0 0 0 auto; width: min(440px, 100vw); height: 100dvh; max-height: none; padding: 0; border: 0; border-left: 1px solid var(--ink-2); background: var(--ink-0); color: var(--stone); }
+  .bag::backdrop { background: rgb(8 10 9 / 0.7); }
+  .bag[open] { animation: slide 260ms var(--ease); }
+  @keyframes slide { from { transform: translateX(40px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .bag[open] { animation: none; } }
+  .bag-in { display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
+  .bag-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--ink-2); }
+  .bag-x { min-height: 40px; padding: 0 14px; border: 1px solid var(--ink-3); background: none; color: var(--stone); font: 0.75rem var(--sans); letter-spacing: var(--track-ui); text-transform: uppercase; cursor: pointer; }
+  .bag-lines { list-style: none; margin: 0; padding: 0 22px; overflow-y: auto; }
+  .bag-empty { padding: 32px 22px; display: grid; gap: 20px; justify-items: start; align-content: start; }
+  .bag-empty[hidden] { display: none; }
+  .bag-foot { padding: 20px 22px calc(22px + env(safe-area-inset-bottom)); border-top: 1px solid var(--ink-2); display: grid; gap: 12px; }
+  .bag-foot[hidden] { display: none; }
+  .bag-total { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font-family: var(--serif); font-size: 1.375rem; }
+  .bag-go { justify-content: center; min-height: 52px; }
+  .bag-more { justify-self: center; background: none; border: 0; cursor: pointer; color: var(--stone); }
+</style>

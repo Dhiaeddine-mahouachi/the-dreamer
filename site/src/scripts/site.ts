@@ -1,4 +1,5 @@
 // The Dreamer — small progressive-enhancement layer. Every feature works (or degrades) without it.
+import './bag';
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const narrow = window.matchMedia('(max-width: 880px)').matches;
 document.documentElement.classList.add('js');

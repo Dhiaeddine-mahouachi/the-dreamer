@@ -145,3 +145,19 @@ html.menu-open { overflow: hidden; }
   .tbl.stack td[data-empty] { display: none; }
   .tbl.stack td:nth-child(2)[data-label='What'] { font-size: 1.0625rem; }
 }
+
+/* Bag lines (bag drawer and checkout page), rendered by src/scripts/bag.ts */
+.bl { display: grid; grid-template-columns: 72px 1fr auto; grid-template-areas: 'img t q' 'img t x'; gap: 4px 14px; padding: 16px 0; border-bottom: 1px solid var(--ink-2); align-items: start; }
+.bl img { grid-area: img; width: 72px; height: 90px; object-fit: cover; background: var(--ink-1); }
+.bl-t { grid-area: t; display: grid; gap: 4px; min-width: 0; }
+.bl-t a { font-family: var(--serif); font-size: 1.125rem; line-height: 1.2; }
+.bl-t a:hover { color: var(--olive); }
+.bl-m { font-size: 0.875rem; color: var(--stone-dim); }
+.bl-p { font-size: 0.9375rem; }
+.bl-q { grid-area: q; display: inline-flex; align-items: center; border: 1px solid var(--ink-3); }
+.bl-q button { width: 34px; height: 34px; border: 0; background: none; color: var(--stone); font-size: 1rem; cursor: pointer; }
+.bl-q span { min-width: 24px; text-align: center; font-size: 0.9375rem; }
+.bl-x { grid-area: x; justify-self: end; background: none; border: 0; padding: 6px 0; color: var(--stone-dim); font-size: 0.8125rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bl-n { grid-area: q; font-size: 0.9375rem; color: var(--stone-dim); }
+.bag-count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: 9px; background: var(--olive); color: var(--ink-0); font: 600 0.6875rem var(--sans); letter-spacing: 0; vertical-align: 1px; }
+.bag-count[hidden] { display: none; }

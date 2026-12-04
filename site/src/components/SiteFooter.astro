@@ -3,55 +3,115 @@ interface Props { cta?: boolean }
 const { cta = true } = Astro.props;
 import { allStories, storyHref } from '../lib/stories';
 import { allFilms, filmHref } from '../lib/films';
+import { printItems, printHref } from '../lib/prints';
+import { responsive } from '../lib/img';
 const year = new Date().getFullYear();
-// Footer with substance (AUDIT step 83): the latest field note and the newest dated film.
+// The footer: the inquiry line, six photographs from the Fine Art shop (each links to its print), the site's
+// sections in plain groups, the latest field note and film, and the channels. All from the site's own data.
 const [latestStory] = await allStories();
 const latestFilm = (await allFilms()).filter((f) => f.data.year).sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0))[0];
+const strip = printItems.slice(0, 6);
+const social = [
+  ['Instagram', 'https://www.instagram.com/thedreamerwildandfree/'],
+  ['YouTube', 'https://www.youtube.com/@thedreamerwildandfree'],
+  ['LinkedIn', 'https://www.linkedin.com/in/rabii-ben-brahim-007309141'],
+];
 ---
 <footer class="footer">
   <div class="wrap">
     {cta && (<>
     <div class="top">
       <p class="h1 line">Have a story that<br />needs telling?</p>
-      <a class="btn" href="/contact/">Work with me</a>
+      <a class="btn btn--solid" href="/contact/">Work with me</a>
     </div>
-    <hr class="rule" />
     </>)}
+
+    <section class="shop" aria-labelledby="ft-shop">
+      <div class="shop-head">
+        <p class="kicker" id="ft-shop">From the Fine Art shop</p>
+        <a class="link" href="/fine-art/">Posters and prints</a>
+      </div>
+      <ul class="strip">
+        {strip.map((it) => {
+          const r = responsive(it.ph.src);
+          return <li><a href={printHref(it.id)} aria-label={`${it.ph.caption.replace(/\.$/, '')}: poster or print`}>
+            <img src={it.ph.src} srcset={r.srcset} sizes="(max-width: 640px) 34vw, 16vw" width={r.width} height={r.height} alt={it.ph.alt} loading="lazy" decoding="async" />
+          </a></li>;
+        })}
+      </ul>
+    </section>
+
     <div class="cols">
-      <div><p class="kicker">Explore</p><ul><li><a href="/films/">Films</a></li><li><a href="/photography/">Photography</a></li><li><a href="/impact/">Conservation &amp; Impact</a></li><li><a href="/collaborations/">Collaborations</a></li><li><a href="/speaking/">Speaking &amp; Media</a></li><li><a href="/about/">About</a></li></ul></div>
-      <div><p class="kicker">Index</p><ul><li><a href="/places/">Places</a></li><li><a href="/species/">Species</a></li><li><a href="/stories/">Field notes</a></li><li><a href="/films/#arch-t">Film archive</a></li><li><a href="/prints/">Prints</a></li><li><a href="/contact/">Work with me</a></li><li><a href="/fr/" lang="fr" hreflang="fr">En français</a></li></ul></div>
-      <div><p class="kicker">Follow</p><ul>
-        <li><a href="https://www.instagram.com/thedreamerwildandfree/" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://www.youtube.com/@thedreamerwildandfree" target="_blank" rel="noopener">YouTube</a></li>
-        <li><a href="https://www.linkedin.com/in/rabii-ben-brahim-007309141" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+      <div class="brand">
+        <a class="mark" href="/" aria-label="The Dreamer — home"><img src="/media/mark-sm.png" alt="" width="56" height="42" /><span>The Dreamer<small>Wild &amp; Free</small></span></a>
+        <p class="tag">Films and photographs from Tunisia and beyond, by Rabii Ben Brahim.</p>
+        <ul class="social">
+          {social.map(([l, h]) => <li><a href={h} target="_blank" rel="noopener">{l}</a></li>)}
+        </ul>
+      </div>
+      <nav class="grp" aria-label="Explore"><p class="kicker">Explore</p><ul>
+        <li><a href="/films/">Films</a></li><li><a href="/photography/">Photography</a></li><li><a href="/impact/">Conservation &amp; Impact</a></li>
+        <li><a href="/collaborations/">Collaborations</a></li><li><a href="/about/">About</a></li></ul></nav>
+      <nav class="grp" aria-label="Shop and work"><p class="kicker">Shop &amp; work</p><ul>
+        <li><a href="/fine-art/">Fine Art</a></li><li><a href="/fine-art/bag/">Your bag</a></li><li><a href="/contact/">Work with me</a></li>
+        <li><a href="/speaking/">Speaking &amp; Media</a></li></ul></nav>
+      <nav class="grp" aria-label="Index"><p class="kicker">Index</p><ul>
+        <li><a href="/places/">Places</a></li><li><a href="/species/">Species</a></li><li><a href="/stories/">Field notes</a></li>
+        <li><a href="/films/#arch-t">Film archive</a></li><li><a href="/fr/" lang="fr" hreflang="fr">En français</a></li></ul></nav>
       <div class="latest">
         <p class="kicker">Latest</p>
         {latestStory && <a href={storyHref(latestStory)}><span class="meta">Field note</span><span class="h3">{latestStory.data.title}</span></a>}
         {latestFilm && <a href={filmHref(latestFilm)}><span class="meta">Film, {latestFilm.data.year}</span><span class="h3">{latestFilm.data.title}</span></a>}
       </div>
-      <div class="sig"><img src="/media/mark-sm.png" alt="" width="56" height="42" /><p class="caption">Films and photographs from Tunisia and beyond, by Rabii Ben Brahim.</p></div>
     </div>
+
     <div class="bottom meta">
-      <span>© {year} The Dreamer — Wild &amp; Free</span>
-      <a href="https://auradigitalworks.com/" target="_blank" rel="noopener">Site by AuraDigital</a>
+      <span>© {year} The Dreamer — Wild &amp; Free. Photographs and films by Rabii Ben Brahim.</span>
+      <span class="b-r"><a href="#top" data-to-top>Back to top</a><a href="https://auradigitalworks.com/" target="_blank" rel="noopener">Site by AuraDigital</a></span>
     </div>
   </div>
 </footer>
 <style>
-  .footer { background: var(--ink-1); padding-top: var(--section); }
-  .footer:not(:has(.top)) { padding-top: 0; }
-  .top { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; padding-bottom: clamp(56px, 7vw, 112px); }
-  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr 1.6fr 1fr; gap: var(--gutter); padding-block: 56px; }
+  .footer { background: var(--ink-1); padding-top: var(--section); border-top: 1px solid var(--ink-2); }
+  .footer:not(:has(.top)) { padding-top: clamp(40px, 5vw, 72px); }
+  .top { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; padding-bottom: clamp(48px, 6vw, 96px); }
+  .shop { padding-block: 28px; border-top: 1px solid var(--ink-2); }
+  .shop-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 16px; }
+  .shop-head .link { white-space: nowrap; }
+  .strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .strip a { display: block; aspect-ratio: 1; overflow: hidden; background: var(--ink-2); }
+  .strip img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), opacity var(--t-fast); }
+  .strip a:hover img { transform: scale(1.05); }
+  .cols { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1.4fr; gap: var(--gutter); padding-block: 48px 56px; border-top: 1px solid var(--ink-2); }
+  .brand { display: grid; gap: 16px; align-content: start; }
+  .mark { display: flex; align-items: center; gap: 14px; }
+  .mark span { display: grid; font-family: var(--sans); font-size: 1rem; font-weight: 600; font-stretch: 85%; letter-spacing: 0.22em; text-transform: uppercase; line-height: 1.3; }
+  .mark small { font-weight: 400; font-size: 0.75rem; color: var(--stone-dim); letter-spacing: 0.2em; }
+  .tag { margin: 0; color: var(--stone-dim); max-width: 32ch; line-height: 1.5; }
+  .social { display: flex !important; flex-wrap: wrap; gap: 8px !important; margin-top: 4px !important; }
+  .social a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--ink-3); font-size: 0.75rem; letter-spacing: var(--track-ui); text-transform: uppercase; }
+  .social a:hover { border-color: var(--stone); color: var(--stone); }
   .latest { display: grid; gap: 16px; align-content: start; }
   .latest a { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid var(--ink-2); }
   .latest a:hover .h3 { color: var(--olive); }
   ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
-  ul a { color: var(--stone); transition: color var(--t-fast); }
-  ul a:hover { color: var(--olive); }
-  ul a[target='_blank']::after { content: ' ↗'; color: var(--stone-faint); }
-  .sig { justify-self: end; display: grid; gap: 16px; justify-items: end; text-align: right; max-width: 30ch; }
-  .bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 28px 40px; border-top: 1px solid var(--ink-2); }
+  .grp a { color: var(--stone); transition: color var(--t-fast); }
+  .grp a:hover { color: var(--olive); }
+  .bottom { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 24px 40px; border-top: 1px solid var(--ink-2); }
+  .b-r { display: flex; gap: 24px; }
+  .bottom a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); }
   .bottom a:hover { color: var(--stone); }
-  @media (max-width: 1100px) { .cols { grid-template-columns: 1fr 1fr 1fr; } .latest { grid-column: span 2; } }
-  @media (max-width: 640px) { .cols { grid-template-columns: 1fr 1fr; } .latest { grid-column: 1 / -1; } .sig { grid-column: 1 / -1; justify-self: start; justify-items: start; text-align: left; } }
+  @media (max-width: 1100px) { .cols { grid-template-columns: 1fr 1fr 1fr; } .brand, .latest { grid-column: 1 / -1; } .latest { grid-template-columns: 1fr 1fr; gap: 16px var(--gutter); } .latest .kicker { grid-column: 1 / -1; } }
+  @media (max-width: 640px) {
+    .top { padding-bottom: 40px; }
+    .top .btn { width: 100%; justify-content: center; min-height: 52px; }
+    .strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 34%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--margin)); padding-inline: var(--margin); scrollbar-width: none; }
+    .strip li { scroll-snap-align: start; }
+    .cols { grid-template-columns: 1fr 1fr; padding-block: 36px; row-gap: 36px; }
+    .grp:last-of-type { grid-column: 1 / -1; }
+    .grp a { display: inline-flex; align-items: center; min-height: 40px; font-size: 1.0625rem; }
+    ul { gap: 2px; margin-top: 10px; }
+    .latest { grid-template-columns: 1fr; }
+    .bottom { flex-direction: column; padding-bottom: 32px; }
+  }
 </style>

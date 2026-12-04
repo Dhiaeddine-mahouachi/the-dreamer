@@ -300,3 +300,14 @@ prices; and connect the form (it is not connected yet).
 
 **Phone version:** full-screen menu, a quick bar (Films, Photos, Prints, Contact), photo series as swipe rows, tables
 as stacked cards, and the viewer with the picture above its data sheet.
+
+## Phase 12 — Fine Art shop, footer, phone readability
+
+- `/prints/` became `/fine-art/` (old URLs redirect). The shop sells posters and fine art prints of the same 16
+  client photographs. Formats (poster / fine art print / framed) and sizes (A3, A2, 50 × 70 cm) are AuraDigital's
+  proposal, standard paper sizes. **TODO(client):** confirm formats, papers, frame and every price in
+  `site/src/data/prints.ts`; until then every price reads "Price on request" and the bag total "Confirmed by Rabii".
+- Bag kept in the visitor's browser only. Checkout takes no payment. Until `orderFormAction` is set
+  (**TODO(client):** order form endpoint), the order text is copied and the visitor sends it to @thedreamerwildandfree
+  on Instagram. The page says this plainly.
+- Footer photo strip: the first six photographs of the Fine Art shop, each linking to its print. No new claims.

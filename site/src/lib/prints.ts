@@ -11,7 +11,7 @@ export const printItems = prints.flatMap((pr) => {
   return [];
 });
 export type PrintItem = (typeof printItems)[number];
-export const printHref = (id: string) => `/prints/${id}/`;
+export const printHref = (id: string) => `/fine-art/${id}/`;
 /** Subject group for the shop filter: the series' theme, in plain words. */
 export const subject = (it: PrintItem) =>
   it.series.id === 'savannah' ? 'Wildlife' : it.series.id === 'wings' ? 'Birds' : it.series.id === 'coast' ? 'Coast from above'
