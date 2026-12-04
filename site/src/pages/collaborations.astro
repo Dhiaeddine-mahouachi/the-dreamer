@@ -103,4 +103,9 @@ const road = '/media/clips/tunisia-road';
     .m-9x16, .m-2x3, .m-4x5, .rev .m-9x16, .rev .m-2x3, .rev .m-4x5 { grid-column: 1 / -1; max-width: 70%; }
     .head-clip { max-width: 60%; }
   }
+  /* Phones: pictures use the full width of the screen. */
+  @media (max-width: 640px) {
+    .m-9x16, .m-2x3, .m-4x5, .rev .m-9x16, .rev .m-2x3, .rev .m-4x5 { max-width: none; }
+    .head-clip { max-width: 78%; }
+  }
 </style>

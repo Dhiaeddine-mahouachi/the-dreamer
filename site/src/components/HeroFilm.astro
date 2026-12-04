@@ -65,4 +65,10 @@ const rm = posterMobile ? responsive(posterMobile) : undefined;
     .text { grid-column: 1 / -1; }
     .aside { grid-column: 1 / -1; justify-self: start; text-align: left; justify-items: start; margin-top: 28px; }
   }
+  /* Phones: keep the opening clear of the bottom quick bar; sound toggle beside the credit. */
+  @media (max-width: 640px) {
+    .content { padding-bottom: calc(56px + 24px + env(safe-area-inset-bottom)); }
+    .aside { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 14px; margin-top: 22px; }
+    .credit { max-width: 24ch; }
+  }
 </style>

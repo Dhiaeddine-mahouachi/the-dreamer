@@ -69,5 +69,6 @@
     --fs-caption: 0.9375rem; /* 15 */
     --fs-kicker: 0.8125rem; /* 13 */
     --fs-ui: 0.9375rem;
+    --section: 72px;        /* shorter gaps between sections on a small screen */
   }
 }

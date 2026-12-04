@@ -28,4 +28,5 @@ const r = responsive(poster);
     .clip, .split--rev .clip { grid-column: 1 / -1; grid-row: auto; max-width: 420px; }
     .body, .split--rev .body { grid-column: 1 / -1; grid-row: auto; margin-top: 40px; }
   }
+  @media (max-width: 640px) { .clip, .split--rev .clip { max-width: none; } .body, .split--rev .body { margin-top: 28px; } }
 </style>

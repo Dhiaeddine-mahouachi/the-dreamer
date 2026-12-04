@@ -161,3 +161,11 @@ html.menu-open { overflow: hidden; }
 .bl-n { grid-area: q; font-size: 0.9375rem; color: var(--stone-dim); }
 .bag-count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: 9px; background: var(--olive); color: var(--ink-0); font: 600 0.6875rem var(--sans); letter-spacing: 0; vertical-align: 1px; }
 .bag-count[hidden] { display: none; }
+
+/* Phones: easier to tap and to read. Links and buttons get a full finger-sized target; the sound toggle is larger. */
+@media (max-width: 640px) {
+  .link { display: inline-flex; align-items: center; min-height: 44px; }
+  .snd { left: 10px; bottom: 10px; min-height: 42px; padding: 0 14px; font-size: 0.75rem; }
+  [data-sortable] th button { min-height: 40px; padding-inline: 4px; }
+}
+@media (max-width: 640px) { .tbl.stack a { display: inline-block; padding-block: 10px; } }
