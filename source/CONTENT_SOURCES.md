@@ -280,3 +280,23 @@ audio from `hero-new/landing-bg.mp4` 0:11–0:41, the same cut as the picture).
 
 **Still not used:** `impact/nature-value.mp4` (no sound, subtitles with no context), `documentaries-hero.mp4`
 (Gökova, Turkey: authorship not confirmed), `projects/community-field.mp4` (GPS coordinates on screen from 8 s).
+
+## Phase 11 (December 2026): image data sheets, print shop, phone redesign
+
+**Image data sheets** (`Lightbox.astro`, `src/lib/info.ts`): every clickable picture opens a viewer with what the site
+knows about it. Sources, field by field:
+- title, description, series, species, place, story: `src/data/photography.ts` (place only when the client gave it;
+  sensitive species say "Withheld to protect the animal").
+- Latin name, group, IUCN Red List category and link: `src/data/species.ts` (the IUCN's global assessments).
+- film: the film's own content file. Film frames are labelled "Film frame".
+- size, shape, megapixels and the five main colours: measured from the file by `scripts/build-images.py`.
+The photographs carry no camera data (no EXIF in any file), so no camera, lens or date is shown.
+
+**Fine Art Prints shop** (`/prints/`, `/prints/<id>/`): 16 photographs proposed by AuraDigital (`src/data/prints.ts`).
+Ordering is by request: the reader chooses a preferred size (small, medium, large: about 30, 50 or 70 cm on the long
+side), a finish (print only or framed) and a quantity; the request opens the Work with me form, prefilled. No price,
+paper, edition or delivery promise is shown. TODO(client): confirm the selection, then papers, exact sizes, editions,
+prices; and connect the form (it is not connected yet).
+
+**Phone version:** full-screen menu, a quick bar (Films, Photos, Prints, Contact), photo series as swipe rows, tables
+as stacked cards, and the viewer with the picture above its data sheet.

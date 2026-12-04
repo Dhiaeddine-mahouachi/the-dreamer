@@ -13,6 +13,7 @@ import CreditBlock from '../../components/CreditBlock.astro';
 import RegionMap from '../../components/RegionMap.astro';
 import SpeciesBox from '../../components/SpeciesBox.astro';
 import { responsive } from '../../lib/img';
+import { info } from '../../lib/info';
 import { placeById, mappable } from '../../data/places';
 import { allFilms, filmHref, fullTitle, hasBody, typeLabel, type Film } from '../../lib/films';
 import { render } from 'astro:content';
@@ -43,6 +44,7 @@ const mapIds = d.filmedIn.filter((id) => mappable.some((p) => p.id === id));
 const thin = !hasBody(film) && d.stills.length === 0;
 const [bleed, ...restStills] = d.stills.length >= 4 && d.stills[0].kind === 'film-frame' ? d.stills : [undefined, ...d.stills];
 const br = bleed ? responsive(bleed.src) : undefined;
+const filmRef = { title: d.title, href: `/films/${film.id}/`, year: d.year };
 const portrait = d.stills.length > 0 && (responsive(d.stills[0].src).height ?? 0) > (responsive(d.stills[0].src).width ?? 1);
 const nextImg = next.data.card ?? (next.data.hero.image ? { image: next.data.hero.image, alt: next.data.hero.alt } : undefined);
 const nr = nextImg ? responsive(nextImg.image) : undefined;
@@ -131,7 +133,7 @@ const nextMeta = [typeLabel[next.data.type], next.data.year, next.data.runtime].
 
   {bleed && br && (
     <figure class="bleed-still">
-      <button class="item" data-lightbox={bleed.src} data-caption={bleed.caption ?? ''} aria-label={`View larger: ${bleed.alt}`}>
+      <button class="item" {...info(bleed.src, { title: bleed.caption, alt: bleed.alt, kind: bleed.kind === 'photo' ? 'Photograph' : 'Film frame', film: filmRef })} aria-label={`View larger: ${bleed.alt}`}>
         <img src={bleed.src} srcset={br.srcset} width={br.width} height={br.height} sizes="100vw" alt={bleed.alt} loading="lazy" decoding="async" />
       </button>
       {bleed.caption && <figcaption class="wrap caption">{bleed.caption}</figcaption>}
@@ -143,7 +145,7 @@ const nextMeta = [typeLabel[next.data.type], next.data.year, next.data.runtime].
       <h2 class="h3 block-label">{d.stills.every((s) => s.kind === 'film-frame')
         ? `${d.stills.length} frames from the film`
         : `${d.stills.length} photographs from the shoot`}</h2>
-      <StillsGrid stills={restStills.filter(Boolean) as typeof d.stills} portrait={portrait} />
+      <StillsGrid stills={restStills.filter(Boolean) as typeof d.stills} portrait={portrait} film={filmRef} />
     </section>
   )}
 

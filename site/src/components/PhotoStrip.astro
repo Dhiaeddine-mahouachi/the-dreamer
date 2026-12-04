@@ -1,5 +1,6 @@
 ---
 import { responsive } from '../lib/img';
+import { info } from '../lib/info';
 /** A photo series as a horizontal strip of 4:5 frames, each with a numbered caption. */
 interface Img { src: string; alt: string; caption?: string }
 interface Props { title: string; intro?: string; images: Img[] }
@@ -14,7 +15,7 @@ const { title, intro, images } = Astro.props;
   <ol class="track" tabindex="0">
     {images.map((im, i) => (
       <li>
-        <button class="item" data-lightbox={im.src} data-caption={im.caption ?? ''} aria-label={`View larger: ${im.alt}`}>
+        <button class="item" {...info(im.src, { title: im.caption, alt: im.alt, kind: 'Photograph' })} aria-label={`View larger: ${im.alt}`}>
           <span class="frame r-4x5"><img {...(({ src, srcset, width, height }) => ({ src, srcset, width, height }))(responsive(im.src))} sizes="(max-width: 880px) 72vw, 24vw" alt={im.alt} loading="lazy" decoding="async" /></span>
         </button>
         <p class="caption"><span class="n">{String(i + 1).padStart(2, '0')}</span>{im.caption}</p>

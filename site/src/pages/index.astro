@@ -12,12 +12,13 @@ import FilmCard from '../components/FilmCard.astro';
 import SoundButton from '../components/SoundButton.astro';
 import { partners } from '../data/site';
 import { getEntry } from 'astro:content';
-import { series, photoId, placeLine } from '../data/photography';
+import { series, photoId } from '../data/photography';
 import { speciesById } from '../data/species';
 import { responsive } from '../lib/img';
+import { info } from '../lib/info';
 
 const film = async (id: string) => (await getEntry('films', id))!.data;
-const [tn, ww, df, bf] = await Promise.all(['tunisia', 'wildlife-wonders', 'defender', 'blue-future'].map(film));
+const [tn, ww, bf] = await Promise.all(['tunisia', 'wildlife-wonders', 'blue-future'].map(film));
 const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
 // Photo mosaic: four pictures across four series (portrait, widescreen, flight, coast). Change ids by hand.
@@ -111,8 +112,7 @@ const bts = '/media/clips/defender-bts';
         const sp = p.species ? speciesById[p.species] : undefined;
         return (
           <li class={cls}>
-            <button class="item" data-lightbox={p.src} data-lb-id={`p-${photoId(p)}`} data-caption={p.caption} data-latin={sp?.latin}
-              data-place={placeLine(p) || undefined} data-credit="Photograph by Rabii Ben Brahim" aria-label={`View larger: ${p.alt}`}>
+            <button class="item" {...info(p.src)} aria-label={`View larger: ${p.alt}`}>
               <span class:list={['frame', ratio]} data-reveal-image>
                 <img src={p.src} srcset={r.srcset} width={r.width} height={r.height} sizes={sizes} alt={p.alt} loading="lazy" decoding="async" />
               </span>

@@ -24,7 +24,13 @@ const types: [string, string][] = [['documentary', 'Documentary'], ['campaign', 
   if (k) document.querySelector<HTMLInputElement>(`form[data-inquiry] input[data-key="${CSS.escape(k)}"]`)?.click();
   const ph = q.get('photo');
   const msg = document.querySelector<HTMLTextAreaElement>('#f-msg');
-  if (ph && msg && !msg.value && /^[\w-]+$/.test(ph)) msg.value = `About a print of photograph ${ph}: `;
+  if (ph && msg && !msg.value && /^[\w-]+$/.test(ph)) {
+    // From a print page: /contact/?type=prints&photo=<id>&size=medium&finish=print&qty=1
+    const size = q.get('size'), finish = q.get('finish'), qty = q.get('qty');
+    const ok = (v: string | null) => v && /^[\w-]{1,20}$/.test(v);
+    const bits = [ok(size) && `size: ${size}`, ok(finish) && `finish: ${finish === 'framed' ? 'framed' : 'print only'}`, ok(qty) && `quantity: ${qty}`].filter(Boolean);
+    msg.value = `Print request for photograph ${ph}${bits.length ? ` (${bits.join(', ')})` : ''}. Delivery to: `;
+  }
   // Until a handler exists (TODO(client)), never pretend a message was sent.
   document.querySelectorAll<HTMLFormElement>('form[data-inquiry][data-connected="false"]').forEach((f) => {
     f.addEventListener('submit', (e) => {

@@ -85,7 +85,7 @@ const names = films.map(({ f }) => f.data.title);
   <section class="wrap archive" aria-labelledby="arch-t">
     <h2 class="h2" id="arch-t">The archive</h2>
     <div class="tbl-wrap">
-      <table class="tbl" data-sortable>
+      <table class="tbl stack" data-sortable>
         <thead><tr>
           <th scope="col"><button data-sort="0">Title</button></th>
           <th scope="col"><button data-sort="1">Year</button></th>
@@ -98,11 +98,11 @@ const names = films.map(({ f }) => f.data.title);
           {films.map(({ f }) => (
             <tr>
               <th scope="row" data-v={f.data.title}><a href={filmHref(f)}>{f.data.title}</a></th>
-              <td class="num" data-v={f.data.year ?? 0}>{f.data.year ?? '—'}</td>
-              <td class="num" data-v={parseInt(f.data.runtime ?? '0')}>{f.data.runtime ?? '—'}</td>
-              <td data-v={typeLabel[f.data.type]}>{typeLabel[f.data.type]}</td>
-              <td>{f.data.filmedIn.map((id) => placeById[id]?.name).filter(Boolean).join(', ') || '—'}</td>
-              <td>{(f.data.commissioner ?? f.data.partners.join(', ')) || '—'}</td>
+              <td class="num" data-label="Year" data-empty={f.data.year ? undefined : ''} data-v={f.data.year ?? 0}>{f.data.year ?? '—'}</td>
+              <td class="num" data-label="Runtime" data-empty={f.data.runtime ? undefined : ''} data-v={parseInt(f.data.runtime ?? '0')}>{f.data.runtime ?? '—'}</td>
+              <td data-label="Type" data-v={typeLabel[f.data.type]}>{typeLabel[f.data.type]}</td>
+              {(() => { const w = f.data.filmedIn.map((id) => placeById[id]?.name).filter(Boolean).join(', '); return <td data-label="Filmed in" data-empty={w ? undefined : ''}>{w || '—'}</td>; })()}
+              {(() => { const w = f.data.commissioner ?? f.data.partners.join(', '); return <td data-label="With" data-empty={w ? undefined : ''}>{w || '—'}</td>; })()}
             </tr>
           ))}
         </tbody>

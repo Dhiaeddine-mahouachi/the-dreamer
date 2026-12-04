@@ -128,3 +128,20 @@ html:not(.js) [data-reveal], html:not(.js) [data-reveal-image] { opacity: 1; tra
 .snd[aria-pressed='true'] { border-color: var(--stone); }
 .snd[aria-pressed='true'] .snd-ico::after { left: 10px; top: 2px; width: 4px; height: 8px; background: none; border: 1.5px solid currentColor;
   border-left: 0; border-radius: 0 8px 8px 0; transform: none; }
+
+/* Phones: room under the page for the quick bar (MobileBar.astro); no page scroll behind the open menu. */
+@media (max-width: 640px) { body { padding-bottom: calc(54px + env(safe-area-inset-bottom)); } }
+html.menu-open { overflow: hidden; }
+
+/* Tables marked .stack become one card per row on phones: the first cell is the title, the rest "Label  value". */
+@media (max-width: 640px) {
+  .tbl.stack { min-width: 0 !important; }
+  .tbl.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tbl.stack, .tbl.stack tbody, .tbl.stack tr, .tbl.stack th, .tbl.stack td { display: block; }
+  .tbl.stack tr { padding: 16px 0; border-bottom: 1px solid var(--ink-2); display: grid; gap: 6px; }
+  .tbl.stack th, .tbl.stack td { padding: 0 !important; border: 0 !important; }
+  .tbl.stack td[data-label] { display: grid; grid-template-columns: 6.5rem 1fr; gap: 12px; font-size: 0.875rem; }
+  .tbl.stack td[data-label]::before { content: attr(data-label); font-size: 0.6875rem; letter-spacing: var(--track-ui); text-transform: uppercase; color: var(--stone-faint); padding-top: 2px; }
+  .tbl.stack td[data-empty] { display: none; }
+  .tbl.stack td:nth-child(2)[data-label='What'] { font-size: 1.0625rem; }
+}

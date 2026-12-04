@@ -1,9 +1,10 @@
 ---
 import { responsive } from '../lib/img';
+import { info } from '../lib/info';
 /** Stills with lightbox. Landscape: a wide lead frame, then pairs. Portrait: rows of four. */
 interface Still { src: string; alt: string; caption?: string; kind?: 'photo' | 'film-frame' }
-interface Props { stills: Still[]; portrait?: boolean }
-const { stills, portrait = false } = Astro.props;
+interface Props { stills: Still[]; portrait?: boolean; film?: { title: string; href: string; year?: number } }
+const { stills, portrait = false, film } = Astro.props;
 ---
 <ul class:list={['stills', { 'stills--portrait': portrait }]}>
   {stills.map((s, i) => {
@@ -11,7 +12,7 @@ const { stills, portrait = false } = Astro.props;
     const wide = !portrait && i % 3 === 0;
     return (
       <li class:list={{ wide }}>
-        <button class="item" data-lightbox={s.src} data-caption={s.caption ?? ''} aria-label={`View larger: ${s.alt}`}>
+        <button class="item" {...info(s.src, { title: s.caption, alt: s.alt, kind: s.kind === 'photo' ? 'Photograph' : 'Film frame', film })} aria-label={`View larger: ${s.alt}`}>
           <span class:list={['frame', { 'r-4x5': portrait }]} data-reveal-image>
             <img src={s.src} srcset={r.srcset} width={r.width} height={r.height} alt={s.alt} loading="lazy" decoding="async"
               sizes={portrait ? '(max-width: 640px) 50vw, 25vw' : wide ? '100vw' : '(max-width: 640px) 100vw, 50vw'} />

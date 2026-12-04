@@ -7,6 +7,7 @@
  */
 import Base from '../layouts/Base.astro';
 import { responsive } from '../lib/img';
+import { info } from '../lib/info';
 import { series, photoId, placeLine } from '../data/photography';
 import { speciesById } from '../data/species';
 
@@ -54,7 +55,7 @@ const imageLd = all.map((ph) => {
       <header class="series-head" data-reveal>
         <h2 class="h1" id={`${s.id}-t`}>{s.title}</h2>
         <p class="dek">{s.intro}</p>
-        <p class="meta num">{s.photos.length} photographs</p>
+        <p class="meta num">{s.photos.length} photographs<span class="swipe" aria-hidden="true"> · swipe</span></p>
       </header>
       <ul class="grid">
         {s.photos.map((ph, i) => {
@@ -66,8 +67,7 @@ const imageLd = all.map((ph) => {
           const sizes = s.layout === 'scope' ? '(max-width: 880px) 100vw, 50vw' : s.layout === 'wide' && i === 0 ? '100vw' : big ? '(max-width: 640px) 100vw, 50vw' : s.layout === 'strip' || s.layout === 'wide' ? '(max-width: 640px) 50vw, 20vw' : '(max-width: 640px) 50vw, 25vw';
           return (
             <li class:list={{ big }} id={`p-${id}`} data-species={ph.species ?? ''}>
-              <button class="item" data-lightbox={ph.src} data-lb-id={`p-${id}`} data-caption={ph.caption}
-                data-latin={sp?.latin} data-place={where || undefined} data-story={ph.story} data-credit="Photograph by Rabii Ben Brahim"
+              <button class="item" {...info(ph.src)}
                 aria-label={`View larger: ${ph.alt}`}>
                 <span class:list={['frame', s.layout === 'scope' ? 'r-scope' : s.layout === 'wide' && i === 0 ? 'r-wide' : 'r-4x5']} data-reveal-image>
                   <img src={ph.src} srcset={r.srcset} width={r.width} height={r.height} alt={ph.alt}
@@ -90,12 +90,13 @@ const imageLd = all.map((ph) => {
     <h2 class="h1">Selected images are available as prints.</h2>
     <p class="prose">Tell us which photograph, and where it will hang. We will reply with the sizes and papers available.</p>
     <!-- TODO(client): formats, papers, editions and prices (AUDIT step 29), or keep "ask us" for now. -->
-    <a class="btn" href="/contact/">Ask about a print</a>
+    <a class="btn" href="/prints/">See the prints</a>
   </section>
 </Base>
 
 <script>
   const sel = document.querySelector<HTMLSelectElement>('[data-species-filter]');
+  const fromUrl = new URLSearchParams(location.search).get('species');
   sel?.addEventListener('change', () => {
     const v = sel.value;
     document.querySelectorAll<HTMLElement>('[data-series]').forEach((sec) => {
@@ -107,6 +108,11 @@ const imageLd = all.map((ph) => {
       sec.classList.toggle('is-filtered', !!v);
     });
   });
+  // /photography/?species=lion (from the viewer's "More" button) opens filtered.
+  if (sel && fromUrl && [...sel.options].some((o) => o.value === fromUrl)) {
+    sel.value = fromUrl; sel.dispatchEvent(new Event('change'));
+    document.querySelector('[data-series]:not([hidden])')?.scrollIntoView({ block: 'start' });
+  }
 </script>
 
 <style>
@@ -143,6 +149,22 @@ const imageLd = all.map((ph) => {
   .item .frame { display: block; }
   .item img { transition: transform 1.2s var(--ease); }
   .item:hover img { transform: scale(1.02); }
+  .swipe { display: none; }
+  /* Phones: each series is a row you swipe through, so the page is six rows, not fourteen screens. */
+  @media (max-width: 640px) {
+    .swipe { display: inline; }
+    .series .grid, .series--strip .grid, .series--wide .grid, .series--scope .grid {
+      display: grid; grid-auto-flow: column; grid-template-columns: none !important; grid-auto-columns: 78%; grid-template-rows: auto;
+      overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margin);
+      margin-inline: calc(-1 * var(--margin)); padding: 0 var(--margin) 6px; gap: 12px; scrollbar-width: none; }
+    .series .grid::-webkit-scrollbar { display: none; }
+    .series--scope .grid { grid-auto-columns: 90%; }
+    .series .grid > li { scroll-snap-align: start; grid-column: auto !important; grid-row: auto !important; }
+    .series .grid .frame:not(.r-scope) { aspect-ratio: 4 / 5; }
+    .series.is-filtered .grid { grid-auto-columns: 78%; }
+    .series + .series:not(.is-filtered) { content-visibility: visible; }
+    .head { padding-top: calc(64px + 40px); }
+  }
   .prints { display: grid; gap: 24px; justify-items: start; border-top: 1px solid var(--ink-2); }
   @media (max-width: 880px) {
     .series-head .h1, .series-head .dek { grid-column: 1 / -1; }

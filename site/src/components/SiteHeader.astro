@@ -24,9 +24,16 @@ const nav = [
   </div>
   <div id="mobile-nav" class="mobile" hidden>
     <ul>
-      {nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
-      <li><a href="/contact/">Work with me</a></li>
+      {nav.map(([label, href]) => <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></li>)}
     </ul>
+    <div class="m-foot">
+      <a class="btn btn--solid m-cta" href="/contact/">Work with me</a>
+      <p class="m-social meta">
+        <a href="https://www.instagram.com/thedreamerwildandfree/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@thedreamerwildandfree" target="_blank" rel="noopener">YouTube</a>
+        <a href="/fr/" lang="fr" hreflang="fr">En français</a>
+      </p>
+    </div>
   </div>
 </header>
 
@@ -48,9 +55,20 @@ const nav = [
   .cta { padding: 0.6em 1.1em; border: 1px solid rgb(217 215 206 / 0.45); }
   .cta:hover { border-color: var(--olive); }
   .menu { display: none; background: none; border: 0; text-transform: uppercase; letter-spacing: var(--track-ui); font-size: var(--fs-ui); cursor: pointer; padding: 8px 0; }
-  .mobile { background: var(--ink-0); border-top: 1px solid var(--ink-2); }
-  .mobile ul { list-style: none; margin: 0; padding: 24px var(--margin) 40px; }
-  .mobile a { display: block; padding: 14px 0; font-family: var(--serif); font-size: 1.75rem; border-bottom: 1px solid var(--ink-2); }
+  /* Phone and tablet menu: a full screen of large links, the inquiry button and the channels. */
+  .mobile { position: fixed; inset: 64px 0 0 0; z-index: 49; overflow-y: auto; background: var(--ink-0); border-top: 1px solid var(--ink-2);
+    display: grid; grid-template-rows: 1fr auto; padding: 8px var(--margin) calc(28px + env(safe-area-inset-bottom)); }
+  .mobile[hidden] { display: none; }
+  .mobile ul { list-style: none; margin: 0; padding: 0; align-self: start; }
+  .mobile li { border-bottom: 1px solid var(--ink-2); }
+  .mobile ul a { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-family: var(--serif); font-size: clamp(1.75rem, 7.5vw, 2.25rem); line-height: 1.1; }
+  .mobile ul a::after { content: ''; width: 9px; height: 9px; border-top: 1.5px solid var(--stone-faint); border-right: 1.5px solid var(--stone-faint); transform: rotate(45deg); }
+  .mobile ul a[aria-current='page'] { color: var(--olive); }
+  .m-foot { display: grid; gap: 22px; padding-top: 28px; }
+  .m-cta { justify-content: center; min-height: 52px; }
+  .m-social { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .menu { min-height: 44px; }
   @media (max-width: 1180px) { nav { display: none; } .menu { display: block; } }
   @media (max-width: 880px) { .bar { height: 64px; } }
+  @media (min-width: 881px) { .mobile { inset: 76px 0 0 0; } }
 </style>

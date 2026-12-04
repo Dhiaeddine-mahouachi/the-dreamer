@@ -27,6 +27,16 @@ def disk_path(url: str) -> Path:
     return SITE / "public" / url.lstrip("/")
 
 
+def palette(im: Image.Image, n: int = 5) -> list[str]:
+    """The picture's n main colours, most common first: measured from the pixels, shown in the info panel."""
+    small = im.copy()
+    small.thumbnail((160, 160))
+    q = small.quantize(colors=n, method=Image.Quantize.MEDIANCUT)
+    pal = q.getpalette()[: n * 3]
+    counts = sorted(q.getcolors(), reverse=True)
+    return ["#%02x%02x%02x" % tuple(pal[i * 3: i * 3 + 3]) for _, i in counts if i < n]
+
+
 def main() -> None:
     urls: set[str] = set()
     for f in (SITE / "src").rglob("*"):
@@ -59,7 +69,7 @@ def main() -> None:
             variants.append({"w": w, "src": f"/media/r/{target.name}"})
             if w == im.width:
                 break
-        manifest[url] = {"width": im.width, "height": im.height, "variants": variants}
+        manifest[url] = {"width": im.width, "height": im.height, "variants": variants, "colors": palette(im)}
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(json.dumps(manifest, indent=1))
     print(f"{len(manifest)} images, manifest at {MANIFEST.relative_to(ROOT)}")

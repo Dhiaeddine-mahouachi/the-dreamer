@@ -11,6 +11,7 @@ import Diptych from '../components/Diptych.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
 import { talks, press, awards, timeline } from '../data/site';
 import { responsive } from '../lib/img';
+import { info } from '../lib/info';
 const still = responsive('/assets/documentaries-poster.jpg');
 const sil = responsive('/assets/photography/526285315.jpg');
 ---
@@ -81,10 +82,12 @@ const sil = responsive('/assets/photography/526285315.jpg');
 
   <section class="section wrap mission" id="mission">
     <figure class="mission-photo">
+      <button class="item" {...info('/assets/photography/526285315.jpg', { title: 'A long lens over the sea.', kind: 'Photograph', alt: 'Silhouette of a photographer with a long lens, looking out over a hazy sea towards a mountain island' })} aria-label="View larger: a photographer with a long lens over the sea">
       <div class="frame r-4x5" data-reveal-image>
         <img src="/assets/photography/526285315.jpg" srcset={sil.srcset} width={sil.width} height={sil.height} sizes="(max-width: 880px) 100vw, 40vw"
           alt="Silhouette of a photographer with a long lens, looking out over a hazy sea towards a mountain island" loading="lazy" decoding="async" />
       </div>
+      </button>
       <!-- TODO(client): place and year of this photograph, and who took it. -->
       <figcaption class="caption">A long lens over the sea. The Dreamer.</figcaption>
     </figure>
@@ -155,6 +158,7 @@ const sil = responsive('/assets/photography/526285315.jpg');
     .said .caption a { text-decoration: underline; text-underline-offset: 3px; }
   .mission { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: center; border-top: 1px solid var(--ink-2); }
   .mission-photo { grid-column: 1 / span 5; margin: 0; display: grid; gap: 10px; }
+  .mission-photo .item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
   .mission-text { grid-column: 6 / span 4; display: grid; gap: 24px; justify-items: start; padding-inline: clamp(0px, 1.5vw, 24px); }
   .mission-text blockquote { margin: 0; display: grid; gap: 14px; }
   .mission-text .caption a { text-decoration: underline; text-underline-offset: 3px; }

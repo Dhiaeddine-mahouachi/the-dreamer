@@ -1,0 +1,180 @@
+---
+/**
+ * One fine art print: the photograph, everything known about it, and the order request (size, finish, quantity).
+ * The request goes to the Work with me form, prefilled; Rabii replies with paper, exact size and price.
+ */
+import Base from '../../layouts/Base.astro';
+import { responsive } from '../../lib/img';
+import { info, ratioLabel } from '../../lib/info';
+import { printItems, printHref, subject, type PrintItem } from '../../lib/prints';
+import { sizes, finishes, open } from '../../data/prints';
+import { iucnLabel } from '../../data/species';
+import { placeLine } from '../../data/photography';
+import manifest from '../../data/images.json';
+
+export function getStaticPaths() {
+  return printItems.map((it) => ({ params: { id: it.id }, props: { it } }));
+}
+const { it } = Astro.props as { it: PrintItem };
+const { ph, sp, pr } = it;
+const r = responsive(ph.src);
+const colors = (manifest as Record<string, { colors?: string[] }>)[ph.src]?.colors ?? [];
+const title = ph.caption.replace(/\.$/, '');
+const land = (r.width ?? 1) > (r.height ?? 1);
+const others = [...printItems.filter((x) => x.id !== it.id && subject(x) === subject(it)), ...printItems.filter((x) => x.id !== it.id && subject(x) !== subject(it))].slice(0, 4);
+const where = placeLine(ph);
+const site = Astro.site ?? new URL('https://fifty.ink');
+const ld = {
+  '@context': 'https://schema.org', '@type': 'ImageObject', name: title, description: ph.alt,
+  contentUrl: new URL(ph.src, site).href, url: new URL(printHref(it.id), site).href,
+  creator: { '@type': 'Person', name: 'Rabii Ben Brahim' }, creditText: 'Rabii Ben Brahim, The Dreamer',
+  copyrightNotice: '© Rabii Ben Brahim, The Dreamer. All rights reserved.',
+  ...(sp?.latin ? { about: { '@type': 'Taxon', name: sp.latin } } : {}),
+};
+---
+<Base title={`${title}: fine art print`} image="/media/og/photography.jpg" current="/prints/" jsonLd={[ld]}
+  description={`${title}${sp?.latin ? ` (${sp.latin})` : ''}. A fine art print of a photograph by Rabii Ben Brahim, The Dreamer. Choose a size and finish and request it.`}>
+
+  <div class="wrap product">
+    <figure class:list={['art', { land }]}>
+      <button class="item" {...info(ph.src)} aria-label={`View larger, with details: ${ph.alt}`}>
+        <span class="mat">
+          <img src={ph.src} srcset={r.srcset} width={r.width} height={r.height} alt={ph.alt} sizes="(max-width: 880px) 100vw, 58vw" fetchpriority="high" decoding="async" />
+        </span>
+      </button>
+      <figcaption class="caption">Shown with a white border, as printed. Tap the picture for its details.</figcaption>
+    </figure>
+
+    <div class="panel">
+      <nav class="crumbs meta" aria-label="Breadcrumb"><a href="/prints/">Fine Art Prints</a> <span aria-hidden="true">/</span> {subject(it)}</nav>
+      <h1 class="h1">{title}</h1>
+      {sp?.latin && <p class="latin">{sp.latin}</p>}
+      <p class="alt">{ph.alt}.</p>
+      <p class="price">{open && pr.price ? pr.price : 'Price on request'}</p>
+
+      <form class="order" action="/contact/" method="get" data-order>
+        <input type="hidden" name="type" value="prints" />
+        <input type="hidden" name="photo" value={it.id} />
+        <fieldset>
+          <legend class="meta">Size</legend>
+          <div class="opts">
+            {sizes.map((s, i) => (
+              <label class="opt"><input type="radio" name="size" value={s.key} checked={i === 1} /><span><b>{s.label}</b><small>{s.note}</small></span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="meta">Finish</legend>
+          <div class="opts opts--2">
+            {finishes.map((f, i) => (
+              <label class="opt"><input type="radio" name="finish" value={f.key} checked={i === 0} /><span><b>{f.label}</b></span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="qty">
+          <label class="meta" for="qty">Quantity</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="One fewer">−</button>
+            <input id="qty" name="qty" type="number" inputmode="numeric" min="1" max="20" value="1" />
+            <button type="button" data-step="1" aria-label="One more">+</button>
+          </div>
+        </div>
+        <button class="btn btn--solid send" type="submit">Request this print</button>
+        <p class="caption note">Sizes are a preference. Rabii confirms the paper, the exact size and the price before anything is made. Nothing is paid online.</p>
+      </form>
+
+      <dl class="facts">
+        {sp && <><dt>Species</dt><dd><a href={`/species/#${sp.id}`}>{sp.common}</a>{sp.latin && <i> {sp.latin}</i>}</dd></>}
+        {sp?.iucn && <><dt>Red List</dt><dd><a href={sp.iucnUrl} target="_blank" rel="noopener">{iucnLabel[sp.iucn]} ({sp.iucn}) ↗</a></dd></>}
+        {sp && <><dt>Group</dt><dd>{sp.group}</dd></>}
+        {ph.sensitive ? <><dt>Place</dt><dd>Withheld to protect the animal</dd></> : where && <><dt>Place</dt><dd>{where}</dd></>}
+        <dt>Series</dt><dd><a href={`/photography/#${it.series.id}`}>{it.series.title}</a></dd>
+        {r.width && r.height && <><dt>Format</dt><dd>{ratioLabel(r.width, r.height)}, {land ? 'landscape' : r.height > r.width ? 'portrait' : 'square'}</dd></>}
+        <dt>Photographer</dt><dd>Rabii Ben Brahim, The Dreamer</dd>
+        {colors.length > 0 && <><dt>Colours</dt><dd><span class="sw" role="img" aria-label={`Main colours: ${colors.join(', ')}`}>{colors.map((c) => <span style={`background:${c}`}></span>)}</span></dd></>}
+      </dl>
+      <!-- TODO(client): paper, edition size and price for this print (src/data/prints.ts). -->
+    </div>
+  </div>
+
+  <section class="section--tight wrap more">
+    <div class="more-head"><h2 class="h2">More prints</h2><a class="link" href="/prints/">All {printItems.length} prints</a></div>
+    <ul>
+      {others.map((o) => {
+        const orr = responsive(o.ph.src);
+        return (
+          <li><a href={printHref(o.id)}>
+            <span class="frame r-4x5"><img src={o.ph.src} srcset={orr.srcset} width={orr.width} height={orr.height} alt={o.ph.alt} sizes="(max-width: 880px) 50vw, 25vw" loading="lazy" decoding="async" /></span>
+            <span class="t">{o.ph.caption.replace(/\.$/, '')}</span>
+          </a></li>
+        );
+      })}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-order]').forEach((f) => {
+    const q = f.querySelector<HTMLInputElement>('input[name="qty"]')!;
+    f.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => {
+      q.value = String(Math.min(20, Math.max(1, (parseInt(q.value, 10) || 1) + Number(b.dataset.step))));
+    }));
+  });
+</script>
+
+<style>
+  .product { padding-top: calc(76px + clamp(28px, 4vh, 56px)); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: start; }
+  .art { grid-column: 1 / span 7; margin: 0; display: grid; gap: 12px; position: sticky; top: 96px; }
+  .item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  /* The print as an object: picture on a paper-white border. */
+  .mat { display: block; background: #f3f1ec; padding: clamp(14px, 3vw, 40px); box-shadow: 0 1px 0 rgb(0 0 0 / 0.4); }
+  .mat img { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; }
+  .art:not(.land) .mat img { max-height: 76vh; width: auto; margin: 0 auto; }
+  .panel { grid-column: 9 / -1; display: grid; gap: 16px; align-content: start; }
+  .crumbs a { text-decoration: underline; text-underline-offset: 3px; }
+  .latin { font-style: italic; color: var(--stone-dim); margin: -6px 0 0; }
+  .alt { color: var(--stone-dim); margin: 0; line-height: 1.5; }
+  .price { font-family: var(--serif); font-size: 1.375rem; margin: 6px 0 0; padding-top: 14px; border-top: 1px solid var(--ink-2); }
+  .order { display: grid; gap: 20px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .opts--2 { grid-template-columns: 1fr 1fr; }
+  .opt { position: relative; cursor: pointer; }
+  .opt input { position: absolute; opacity: 0; inset: 0; }
+  .opt span { display: grid; gap: 2px; min-height: 52px; align-content: center; padding: 8px 12px; border: 1px solid var(--ink-3); transition: border-color var(--t-fast); }
+  .opt b { font-weight: 500; font-size: 0.9375rem; }
+  .opt small { font-size: 0.6875rem; color: var(--stone-dim); line-height: 1.3; }
+  .opt:hover span { border-color: var(--stone-dim); }
+  .opt input:checked + span { border-color: var(--stone); background: var(--ink-1); box-shadow: inset 0 0 0 1px var(--stone); }
+  .opt input:focus-visible + span { outline: 2px solid var(--stone); outline-offset: 2px; }
+  .qty { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .stepper { display: inline-flex; border: 1px solid var(--ink-3); }
+  .stepper button { width: 44px; height: 44px; border: 0; background: none; color: var(--stone); font-size: 1.125rem; cursor: pointer; }
+  .stepper input { width: 52px; height: 44px; border: 0; border-inline: 1px solid var(--ink-3); background: none; color: var(--stone); text-align: center; font: inherit; appearance: textfield; }
+  .stepper input::-webkit-inner-spin-button { appearance: none; }
+  .send { width: 100%; justify-content: center; min-height: 52px; }
+  .note { margin: -6px 0 0; }
+  .facts { margin: 12px 0 0; display: grid; grid-template-columns: 7rem 1fr; border-top: 1px solid var(--ink-2); }
+  .facts dt, .facts dd { margin: 0; padding: 11px 0; border-bottom: 1px solid var(--ink-2); }
+  .facts dt { font-size: 0.6875rem; letter-spacing: var(--track-ui); text-transform: uppercase; color: var(--stone-faint); padding-top: 14px; }
+  .facts dd { font-size: 0.9375rem; }
+  .facts a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); }
+  .facts i { color: var(--stone-dim); }
+  .sw { display: grid; grid-template-columns: repeat(5, 1fr); height: 22px; }
+  .more { border-top: 1px solid var(--ink-2); margin-top: var(--section); }
+  .more-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 28px; }
+  .more ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); }
+  .more a { display: grid; gap: 10px; }
+  .more .frame { display: block; }
+  .more .t { font-family: var(--serif); font-size: 1.0625rem; }
+  .more a:hover .t { color: var(--olive); }
+  @media (max-width: 880px) {
+    .product { padding-top: 72px; row-gap: 24px; }
+    .art, .panel { grid-column: 1 / -1; position: static; }
+    .art { margin-inline: calc(-1 * var(--margin)); }
+    .art .caption { padding-inline: var(--margin); }
+    .mat { padding: 14px; }
+    .art:not(.land) .mat img { max-height: 70vh; }
+    .more ul { grid-template-columns: 1fr 1fr; }
+  }
+</style>

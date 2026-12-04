@@ -1,0 +1,120 @@
+---
+/**
+ * Fine Art Prints: the shop (client structure). Every print has its own page with its data and an order request.
+ * Ordering is by request until the client sets papers, sizes and prices (src/data/prints.ts, TODO(client)):
+ * no price, paper or edition is shown that he has not given us (CLAUDE.md rule 1).
+ */
+import Base from '../../layouts/Base.astro';
+import { responsive } from '../../lib/img';
+import { printItems, printHref, subject } from '../../lib/prints';
+import { open } from '../../data/prints';
+const subjects = [...new Set(printItems.map(subject))];
+const lead = printItems[0];
+const lr = responsive(lead.ph.src);
+---
+<Base title="Fine Art Prints" image="/media/og/photography.jpg" current="/prints/"
+  description={`Fine art prints of ${printItems.length} wildlife, bird and landscape photographs by Rabii Ben Brahim, The Dreamer. Choose a photograph and a size; Rabii replies with paper and price.`}>
+
+  <section class="shop-head">
+    <a class="head-img" href={printHref(lead.id)} aria-label={`${lead.ph.caption} — view the print`}>
+      <img src={lead.ph.src} srcset={lr.srcset} width={lr.width} height={lr.height} sizes="100vw" alt={lead.ph.alt} fetchpriority="high" decoding="async" />
+    </a>
+    <div class="wrap head-text">
+      <p class="kicker">Fine Art Prints</p>
+      <h1 class="display">Take the wild home.</h1>
+      <p class="dek">{printItems.length} photographs by Rabii Ben Brahim, printed to order.</p>
+    </div>
+  </section>
+
+  <section class="wrap steps" aria-label="How ordering works">
+    <ol>
+      <li><span class="meta num">1</span><span>Choose a photograph and a size.</span></li>
+      <li><span class="meta num">2</span><span>Send the request. Rabii replies with the paper, the exact size and the price.</span></li>
+      <li><span class="meta num">3</span><span>Nothing is paid until you agree. The print is then made for you.</span></li>
+    </ol>
+  </section>
+
+  <section class="section--tight wrap">
+    <div class="bar">
+      <p class="meta num"><span data-shop-count>{printItems.length}</span> prints</p>
+      <div class="chips" role="group" aria-label="Filter by subject">
+        <button type="button" class="chip" aria-pressed="true" data-subject="">All</button>
+        {subjects.map((s) => <button type="button" class="chip" aria-pressed="false" data-subject={s}>{s}</button>)}
+      </div>
+    </div>
+    <ul class="grid">
+      {printItems.map((it) => {
+        const r = responsive(it.ph.src);
+        const wide = !!r.width && !!r.height && r.width / r.height > 1.9;
+        const land = !!r.width && !!r.height && r.width > r.height;
+        return (
+          <li class:list={{ wide }} data-subject={subject(it)}>
+            <a class="card" href={printHref(it.id)}>
+              <span class:list={['frame', wide ? 'r-scope' : land ? 'r-3x2' : 'r-4x5']}>
+                <img src={it.ph.src} srcset={r.srcset} width={r.width} height={r.height} alt={it.ph.alt}
+                  sizes={wide ? '(max-width: 880px) 100vw, 50vw' : '(max-width: 880px) 50vw, 25vw'} loading="lazy" decoding="async" />
+              </span>
+              <span class="c-title">{it.ph.caption.replace(/\.$/, '')}</span>
+              {it.sp?.latin && <span class="c-latin">{it.sp.latin}</span>}
+              <span class="c-meta"><span>{subject(it)}</span><span>{open && it.pr.price ? it.pr.price : 'Price on request'}</span></span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="section wrap close" data-reveal>
+    <h2 class="h1">Looking for another photograph?</h2>
+    <p class="prose">Any photograph on the site can be asked for as a print.</p>
+    <p class="links"><a class="btn" href="/photography/">See all photographs</a> <a class="link" href="/contact/?type=prints">Ask about a print</a></p>
+  </section>
+</Base>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-subject]:is(button)');
+  const cards = document.querySelectorAll<HTMLElement>('li[data-subject]');
+  const count = document.querySelector('[data-shop-count]');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    let n = 0;
+    cards.forEach((li) => { const on = !c.dataset.subject || li.dataset.subject === c.dataset.subject; li.hidden = !on; if (on) n++; });
+    if (count) count.textContent = String(n);
+  }));
+</script>
+
+<style>
+  .shop-head { position: relative; min-height: 78svh; display: flex; align-items: flex-end; overflow: hidden; background: var(--ink-0); }
+  .head-img, .head-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shop-head::after { content: ''; position: absolute; inset: 0; background: var(--scrim-top), var(--scrim); pointer-events: none; }
+  .head-text { position: relative; z-index: 1; display: grid; gap: 18px; padding-bottom: clamp(40px, 7vh, 88px); pointer-events: none; }
+  .head-text .display { max-width: 10ch; }
+  .steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); border-bottom: 1px solid var(--ink-2); }
+  .steps li { display: grid; grid-template-columns: 2rem 1fr; gap: 8px; padding: 26px 0; font-family: var(--serif); font-size: 1.0625rem; line-height: 1.4; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: clamp(28px, 3vw, 48px); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { min-height: 38px; padding: 0 14px; border: 1px solid var(--ink-3); background: none; color: var(--stone-dim); font: 0.75rem var(--sans); letter-spacing: var(--track-ui); text-transform: uppercase; cursor: pointer; }
+  .chip:hover { color: var(--stone); border-color: var(--stone-dim); }
+  .chip[aria-pressed='true'] { background: var(--stone); border-color: var(--stone); color: var(--ink-0); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 4vw, 64px) var(--gutter); align-items: end; }
+  .grid .wide { grid-column: span 2; }
+  li[hidden] { display: none; }
+  .card { display: grid; gap: 8px; }
+  .card .frame { display: block; margin-bottom: 6px; }
+  .card img { transition: transform 1.2s var(--ease); }
+  .card:hover img { transform: scale(1.03); }
+  .r-3x2 { aspect-ratio: 3 / 2; }
+  .c-title { font-family: var(--serif); font-size: 1.1875rem; line-height: 1.2; }
+  .card:hover .c-title { color: var(--olive); }
+  .c-latin { font-style: italic; color: var(--stone-dim); font-size: 0.9375rem; }
+  .c-meta { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid var(--ink-2); font-size: 0.75rem; letter-spacing: var(--track-ui); text-transform: uppercase; color: var(--stone-faint); }
+  .close { display: grid; gap: 22px; justify-items: start; border-top: 1px solid var(--ink-2); }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  @media (max-width: 880px) {
+    .steps ol { grid-template-columns: 1fr; }
+    .steps li { padding: 14px 0; border-top: 1px solid var(--ink-2); }
+    .grid { grid-template-columns: 1fr 1fr; gap: 36px 14px; }
+    .c-title { font-size: 1.0625rem; }
+    .c-meta { flex-direction: column; gap: 2px; }
+  }
+</style>
