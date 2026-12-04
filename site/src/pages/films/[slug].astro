@@ -8,6 +8,9 @@ import Base from '../../layouts/Base.astro';
 import HeroFilm from '../../components/HeroFilm.astro';
 import FilmHeroFramed from '../../components/FilmHeroFramed.astro';
 import YouTubeFacade from '../../components/YouTubeFacade.astro';
+import KeepExploring from '../../components/KeepExploring.astro';
+import { relatedForFilm } from '../../lib/related';
+import { allStories } from '../../lib/stories';
 import StillsGrid from '../../components/StillsGrid.astro';
 import CreditBlock from '../../components/CreditBlock.astro';
 import RegionMap from '../../components/RegionMap.astro';
@@ -24,6 +27,7 @@ export async function getStaticPaths() {
 }
 interface Props { film: Film; next: Film }
 const { film, next } = Astro.props;
+const related = relatedForFilm(film, await allFilms(), await allStories(), [next.id]);
 const d = film.data;
 const { Content } = await render(film);
 const kicker = [typeLabel[d.type], d.year].filter(Boolean).join(', ');
@@ -99,7 +103,7 @@ const nextMeta = [typeLabel[next.data.type], next.data.year, next.data.runtime].
   {d.youtube && !playerInHero && (
     <section id="watch" class="section--tight wrap watch">
       <YouTubeFacade id={d.youtube.id} title={fullTitle(film)} poster={d.youtube.poster} label={d.youtube.label === 'Watch the trailer' ? 'Play trailer' : 'Play film'} />
-      <p class="caption">{watchCaption}</p>
+      <p class="caption">{watchCaption} <a class="link" href={`https://www.youtube.com/@thedreamerwildandfree?sub_confirmation=1`} target="_blank" rel="noopener">Subscribe on YouTube</a></p>
     </section>
   )}
 
@@ -181,6 +185,8 @@ const nextMeta = [typeLabel[next.data.type], next.data.year, next.data.runtime].
       <CreditBlock credits={d.credits} sources={d.sources} title={d.credits.length ? 'Credits' : 'Sources'} />
     </section>
   )}
+
+  <KeepExploring items={related} />
 
   <section class="section wrap next">
     <a class="next-link" href={filmHref(next)}>

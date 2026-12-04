@@ -50,6 +50,7 @@ export const nav: { label: string; href: string; items: NavItem[] }[] = [
     ["Talks and interviews", '/speaking/'],
     ["Recognition", '/speaking/#recognition'],
     ["In the press", '/speaking/#press'],
+    ["Press kit", '/press/'],
   ] },
   { label: "Fine Art", href: '/fine-art/', items: [
     ["The shop", '/fine-art/#shop'],
@@ -63,5 +64,7 @@ export const nav: { label: string; href: string; items: NavItem[] }[] = [
     ["Since 2014", '/about/#tl-t'],
     ["Contact", '/contact/'],
     ["En français", '/fr/'],
+    ["بالعربية", '/ar/'],
+    ["Search the site", '/search/'],
   ] },
 ];

@@ -8,16 +8,20 @@ import SpeciesBox from '../../components/SpeciesBox.astro';
 import RegionMap from '../../components/RegionMap.astro';
 import { render, getEntry } from 'astro:content';
 import { responsive } from '../../lib/img';
-import { allStories, storyHref, fmtDate, readingTime, type Story } from '../../lib/stories';
+import { allStories, fmtDate, readingTime, type Story } from '../../lib/stories';
 import { filmHref, fullTitle } from '../../lib/films';
 import { mappable } from '../../data/places';
+import KeepExploring from '../../components/KeepExploring.astro';
+import { relatedForStory } from '../../lib/related';
+import { allFilms } from '../../lib/films';
 
 export async function getStaticPaths() {
   const stories = await allStories();
-  return stories.map((story, i) => ({ params: { slug: story.id }, props: { story, more: stories.filter((_, j) => j !== i).slice(0, 2) } }));
+  return stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
 }
-interface Props { story: Story; more: Story[] }
-const { story, more } = Astro.props;
+interface Props { story: Story }
+const { story } = Astro.props;
+const related = relatedForStory(story, await allFilms(), await allStories());
 const d = story.data;
 const { Content } = await render(story);
 const lr = responsive(d.lead.src);
@@ -73,12 +77,7 @@ const articleLd = [{
         )}
       </div>
     </div>
-    {more.length > 0 && (
-      <section class="section--tight wrap more">
-        <h2 class="h3">More field notes</h2>
-        <ul>{more.map((m) => <li><a href={storyHref(m)}><span class="h2">{m.data.title}</span><span class="meta">{m.data.dateline}</span></a></li>)}</ul>
-      </section>
-    )}
+    <KeepExploring items={related} />
   </article>
 </Base>
 <style>
@@ -116,10 +115,6 @@ const articleLd = [{
   .article :global(cite) { display: block; font-family: var(--sans); font-style: normal; font-size: var(--fs-caption); color: #545850; letter-spacing: 0; }
   .article :global(img) { width: 100%; height: auto; margin: 1.6em 0 0.6em; }
   .article :global(img + em), .article :global(p:has(> img) + p > em:only-child) { font-family: var(--sans); font-style: normal; font-size: var(--fs-caption); color: #545850; }
-  .more { display: grid; gap: 24px; }
-  .more ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
-  .more a { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--ink-2); }
-  .more a:hover .h2 { color: var(--olive); }
   @media (max-width: 1100px) { .article, .sources { grid-column: 1 / span 8; } .side { grid-column: 9 / -1; } }
-  @media (max-width: 880px) { .article, .sources, .side { grid-column: 1 / -1; } .more ul { grid-template-columns: 1fr; } }
+  @media (max-width: 880px) { .article, .sources, .side { grid-column: 1 / -1; } }
 </style>

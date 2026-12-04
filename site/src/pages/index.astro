@@ -17,6 +17,7 @@ import { series, photoId } from '../data/photography';
 import { speciesById } from '../data/species';
 import { responsive } from '../lib/img';
 import { info } from '../lib/info';
+import { allStories, storyHref } from '../lib/stories';
 
 const film = async (id: string) => (await getEntry('films', id))!.data;
 const [tn, ww, bf] = await Promise.all(['tunisia', 'wildlife-wonders', 'blue-future'].map(film));
@@ -34,8 +35,10 @@ const mosaic = [
 ];
 const impact = responsive('/media/films/tunisia/frame-08.jpg');
 const bts = '/media/clips/defender-bts';
+const latest = (await allStories()).slice(0, 2);
 ---
 <Base title="Home" overlayHeader footerCta={false}
+  alternates={[{ hreflang: 'en', href: '/' }, { hreflang: 'fr', href: '/fr/' }, { hreflang: 'ar', href: '/ar/' }, { hreflang: 'x-default', href: '/' }]}
   description="The Dreamer, Rabii Ben Brahim: Tunisian wildlife and documentary filmmaker. Films, photographs, conservation work and collaborations from Tunisia’s coasts, forests and deserts.">
 
   <!-- 1. Opening -->
@@ -88,6 +91,31 @@ const bts = '/media/clips/defender-bts';
     </div>
   </section>
 
+  <!-- 3b. From the field: the newest field notes, newest first, and a way into the map -->
+  <section class="section--tight wrap field">
+    <header class="sec-head">
+      <h2 class="h1">From the field</h2>
+      <a class="link" href="/places/">Where he films, on the map</a>
+    </header>
+    <ul class="notes">
+      {latest.map((s) => {
+        const r = responsive(s.data.lead.src);
+        return (
+          <li>
+            <a href={storyHref(s)}>
+              <span class="frame r-16x9" data-reveal-image>
+                <img src={s.data.lead.src} srcset={r.srcset} width={r.width} height={r.height} sizes="(max-width: 880px) 100vw, 45vw" alt={s.data.lead.alt} loading="lazy" decoding="async" />
+              </span>
+              <span class="kicker">Field note · {s.data.dateline}</span>
+              <span class="t">{s.data.title}</span>
+              <span class="d">{s.data.dek}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
   <!-- 4. Photography -->
   <section class="section wrap">
     <header class="sec-head">
@@ -119,6 +147,11 @@ const bts = '/media/clips/defender-bts';
     <div class="wrap impact-text" data-reveal>
       <h2 class="display">Conservation & Impact</h2>
       <p class="dek">A documentary with WWF. Screenings, walks and workshops in Tunisia.</p>
+      <ul class="impact-links">
+        <li><a class="link" href="/impact/#screenings">Screenings</a></li>
+        <li><a class="link" href="/impact/#walk">Walks and workshops</a></li>
+        <li><a class="link" href="/impact/#sea">Work by the sea</a></li>
+      </ul>
       <a class="btn" href="/impact/">See the work</a>
       <p class="meta impact-credit">Dar el Janna. Film frame from the Tunisia film.</p>
     </div>
@@ -169,6 +202,12 @@ const bts = '/media/clips/defender-bts';
   .f-a { grid-column: 1 / span 4; }
   .f-b { grid-column: 6 / -1; align-self: end; }
 
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 7fr 5fr; gap: var(--gutter); align-items: start; }
+  .notes a { display: grid; gap: 12px; }
+  .notes .t { font-family: var(--serif); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); line-height: 1.15; text-wrap: balance; transition: color var(--t-fast); }
+  .notes a:hover .t { color: var(--olive); }
+  .notes .d { color: var(--stone-dim); max-width: 52ch; }
+  .impact-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
   .mosaic { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) var(--gutter); align-items: start; }
   .mosaic li { display: grid; gap: 10px; }
   .m-a { grid-column: 1 / span 5; grid-row: 1 / span 2; }
@@ -206,5 +245,6 @@ const bts = '/media/clips/defender-bts';
     .m-a, .m-b { grid-column: 1 / -1; grid-row: auto; }
     .m-c { grid-column: 1 / span 6; } .m-d { grid-column: 7 / -1; }
     .impact { min-height: 80svh; }
+    .notes { grid-template-columns: 1fr; }
   }
 </style>

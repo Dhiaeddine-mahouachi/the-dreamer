@@ -358,3 +358,13 @@ Client request: upgrade most videos, make the backgrounds match, and stop the sa
   width; Fine Art's header shows its lead print beside the words instead of stretched across the screen.
 - Not changed: Torda keeps its title card. Its YouTube thumbnail ("Lost in the Med") looks generated, which rule 3 rules out.
   Bizerte's thumbnail exists only at 640 px on YouTube.
+
+## Phase 11 additions (2026-12-05)
+
+- `/press/` (press kit): the biography is the About page text; facts, talk, award and coverage come from
+  `site/src/data/site.ts` (already sourced above). No new claims. Pictures are a film frame pair from Tunisia
+  and the Wildlife Wonders key art. TODO(client): approved portraits and logo files for download.
+- `/ar/` (Arabic, noindex draft): translated from the English and French pages; the Arab News quote is marked as a
+  translation from French. TODO(client): review by Rabii.
+- Homepage "From the field" and the "Keep exploring" rows only re-use existing field notes and films.
+- `/search/` indexes the site's own titles, captions and data; no third-party service.

@@ -30,6 +30,8 @@ const imageLd = all.map((ph) => {
     ...(ph.year ? { dateCreated: String(ph.year) } : {}),
   };
 });
+/** Photos shown before "Show all" (Phase 11, after National Geographic's load-more): enough to fill each layout's first rows. */
+const firstRows: Record<string, number> = { savannah: 9, 'small-lives': 6, 'people-of-the-sea': 5, widescreen: 4 };
 ---
 <Base title="Photography" image="/media/og/photography.jpg" current="/photography/" overlayHeader footerCta={false} jsonLd={imageLd}
   description="56 wildlife and documentary photographs by Rabii Ben Brahim, The Dreamer: lions and elephants, owls and spiders, waterbirds, Tunisia’s coast from the air, and the people of the sea.">
@@ -66,7 +68,7 @@ const imageLd = all.map((ph) => {
           const big = (s.layout === 'lead' || s.layout === 'lead-right' || s.layout === 'wide') && i === 0 || s.layout === 'pair' && i < 2;
           const sizes = s.layout === 'scope' ? '(max-width: 880px) 100vw, 50vw' : s.layout === 'wide' && i === 0 ? '(max-width: 640px) 100vw, 60vw' : big ? '(max-width: 640px) 100vw, 50vw' : s.layout === 'strip' || s.layout === 'wide' ? '(max-width: 640px) 50vw, 20vw' : '(max-width: 640px) 50vw, 25vw';
           return (
-            <li class:list={{ big }} id={`p-${id}`} data-species={ph.species ?? ''}>
+            <li class:list={{ big }} id={`p-${id}`} data-species={ph.species ?? ''} data-more={i >= (firstRows[s.id] ?? 99) ? '' : undefined}>
               <button class="item" {...info(ph.src)}
                 aria-label={`View larger: ${ph.alt}`}>
                 <span class:list={['frame', s.layout === 'scope' ? 'r-scope' : 'r-4x5']} data-reveal-image>
@@ -106,8 +108,22 @@ const imageLd = all.map((ph) => {
       });
       sec.hidden = n === 0;
       sec.classList.toggle('is-filtered', !!v);
+      if (v) { sec.classList.remove('collapsed'); sec.querySelector('.show-all')?.remove(); }
     });
   });
+  // Long series open on their first rows, with one button for the rest (no JS: everything shows).
+  document.querySelectorAll<HTMLElement>('[data-series]').forEach((sec) => {
+    const more = sec.querySelectorAll('li[data-more]').length, all = sec.querySelectorAll('li[data-species]').length;
+    if (!more) return;
+    sec.classList.add('collapsed');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn show-all'; b.textContent = `Show all ${all} photographs`;
+    b.addEventListener('click', () => { sec.classList.remove('collapsed'); b.remove(); });
+    sec.querySelector('.grid')?.after(b);
+  });
+  // A link straight to one photograph (#p-…) opens its series in full.
+  const openHash = () => { const li = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    const sec = li?.closest<HTMLElement>('.series.collapsed'); if (sec) { sec.classList.remove('collapsed'); sec.querySelector('.show-all')?.remove(); li!.scrollIntoView({ block: 'center' }); } };
+  openHash(); addEventListener('hashchange', openHash);
   // /photography/?species=lion (from the viewer's "More" button) opens filtered.
   if (sel && fromUrl && [...sel.options].some((o) => o.value === fromUrl)) {
     sel.value = fromUrl; sel.dispatchEvent(new Event('change'));
@@ -127,6 +143,8 @@ const imageLd = all.map((ph) => {
     background-image: linear-gradient(45deg, transparent 50%, var(--stone-dim) 50%), linear-gradient(135deg, var(--stone-dim) 50%, transparent 50%);
     background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
   .series { border-top: 1px solid var(--ink-2); scroll-margin-top: 80px; }
+  .series.collapsed li[data-more] { display: none; }
+  .series :global(.show-all) { margin-top: clamp(28px, 3vw, 48px); }
   /* Off-screen series are not laid out (or their images fetched) until the reader nears them. */
   .series + .series:not(.is-filtered) { content-visibility: auto; contain-intrinsic-size: auto 1800px; }
   .series-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 12px; align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }

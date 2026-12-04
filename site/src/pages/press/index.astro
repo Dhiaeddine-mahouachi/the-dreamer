@@ -1,0 +1,92 @@
+---
+/**
+ * Press kit (Phase 11, change 41). Everything here is already published elsewhere on the site and traced in
+ * source/CONTENT_SOURCES.md: the About bio, the Speaking record, the awards and the press list. No new claims.
+ * TODO(client): approved portraits (landscape + vertical) with photographer credit, a one-paragraph bio Rabii
+ * signs off, and the logo files he wants journalists to use.
+ */
+import Base from '../../layouts/Base.astro';
+import { talks, press, awards, partners } from '../../data/site';
+import { responsive } from '../../lib/img';
+const stills = [
+  { src: '/media/films/tunisia/frame-09.jpg', alt: 'A coastline from the air, film frame from Tunisia', caption: 'Film frame, Tunisia: Like you’ve never seen before.' },
+  { src: '/media/films/tunisia/frame-08.jpg', alt: 'A rocky shoreline over clear turquoise water, seen from directly above', caption: 'Film frame, Tunisia. Dar el Janna.' },
+  { src: '/media/films/wildlife-wonders-otter.jpg', alt: 'An otter looks out from dark water among reeds', caption: 'Wildlife Wonders, from the film’s key art.' },
+];
+const ted = talks.find((t) => t.where === 'TEDxDjerba');
+---
+<Base title="Press kit" current="/speaking/" description="Press kit for The Dreamer, Rabii Ben Brahim: short biography, key facts, recognition, press coverage and film frames for editorial use on request.">
+  <section class="wrap head">
+    <p class="kicker">Press kit</p>
+    <h1 class="display">The Dreamer, in brief.</h1>
+    <p class="dek">For journalists, festivals and partners. Facts here are the same as on the rest of the site, with sources.</p>
+  </section>
+
+  <section class="section--tight wrap two">
+    <div>
+      <h2 class="h2">Short biography</h2>
+      <div class="prose">
+        <p>Rabii Ben Brahim is a Tunisian filmmaker and photographer, known as The Dreamer. His films and photographs draw attention to Tunisia’s natural and cultural heritage.</p>
+        <p>His career took off in 2014, and he went on to found The Dreamer, a company that produces documentaries and awareness films and shares them on social media. He has filmed nature reserves in Tunisia, Lebanon, Morocco and France.</p>
+      </div>
+      <p class="caption">From the <a class="link" href="/about/">About</a> page.</p>
+    </div>
+    <dl class="facts">
+      <div><dt class="kicker">Name</dt><dd>Rabii Ben Brahim</dd></div>
+      <div><dt class="kicker">Known as</dt><dd>The Dreamer — Wild &amp; Free</dd></div>
+      <div><dt class="kicker">Based in</dt><dd>Tunisia</dd></div>
+      <div><dt class="kicker">Work</dt><dd>Wildlife and documentary films, photography, awareness campaigns</dd></div>
+      <div><dt class="kicker">Worked with</dt><dd>{partners.join(', ')}</dd></div>
+      {ted && <div><dt class="kicker">Talk</dt><dd><a class="link" href={ted.href} target="_blank" rel="noopener">{ted.title}</a>, {ted.where}, {ted.when}</dd></div>}
+      {awards.map((a) => <div><dt class="kicker">Award, {a.when}</dt><dd><a class="link" href={a.href} target="_blank" rel="noopener">{a.title}</a>, {a.where}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="section--tight wrap">
+    <h2 class="h2">Pictures from the films</h2>
+    <p class="dek small">Frames from The Dreamer’s films. High-resolution files and approved portraits are sent on request, with the credit to use.</p>
+    <ul class="stills">
+      {stills.map((s) => { const r = responsive(s.src); return (
+        <li><figure>
+          <span class="frame r-16x9"><img src={s.src} srcset={r.srcset} width={r.width} height={r.height} sizes="(max-width: 880px) 100vw, 30vw" alt={s.alt} loading="lazy" decoding="async" /></span>
+          <figcaption class="caption">{s.caption} © The Dreamer.</figcaption>
+        </figure></li>); })}
+    </ul>
+  </section>
+
+  <section class="section--tight wrap">
+    <h2 class="h2">Coverage</h2>
+    <ul class="rows">
+      {press.map((p) => (
+        <li><a href={p.href} target="_blank" rel="noopener">
+          <span class="meta">{p.when ?? ''}</span>
+          <span class="t" lang={p.lang === 'In French' ? 'fr' : undefined}>{p.title}</span>
+          <span class="meta">{p.outlet}, {p.lang.replace('In ', 'in ')}</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section wrap close">
+    <h2 class="h1">Need files, an interview or a screening copy?</h2>
+    <a class="btn btn--solid" href="/contact/">Get in touch</a>
+  </section>
+</Base>
+<style>
+  .head { padding-top: calc(76px + clamp(48px, 8vh, 120px)); padding-bottom: clamp(24px, 3vw, 48px); display: grid; gap: 22px; justify-items: start; }
+  .head .dek { max-width: 50ch; }
+  .two { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 6vw, 96px); align-items: start; border-top: 1px solid var(--ink-2); }
+  .two > div { display: grid; gap: 20px; }
+  .facts { margin: 0; display: grid; gap: 0; }
+  .facts div { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--ink-2); }
+  .facts dd { margin: 0; font-family: var(--serif); font-size: 1.125rem; }
+  .small { font-size: 1.0625rem; max-width: 56ch; margin: 12px 0 28px; }
+  .stills { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  figure { margin: 0; display: grid; gap: 10px; }
+  .rows { list-style: none; margin: 24px 0 0; padding: 0; }
+  .rows a { display: grid; grid-template-columns: 9em 1fr 14em; gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--ink-2); align-items: baseline; }
+  .rows .t { font-family: var(--serif); font-size: 1.1875rem; transition: color var(--t-fast); }
+  .rows a:hover .t { color: var(--olive); }
+  .close { display: grid; gap: 28px; justify-items: start; border-top: 1px solid var(--ink-2); }
+  @media (max-width: 880px) { .two, .stills { grid-template-columns: 1fr; } .rows a { grid-template-columns: 1fr; } }
+</style>
