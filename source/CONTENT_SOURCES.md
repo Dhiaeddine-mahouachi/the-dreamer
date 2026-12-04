@@ -329,3 +329,21 @@ All footage is the client's own: `the dreamer/home/videoplayback.webm` (1080p co
   describes only what is visible; species are not named.
 - `clips/sea-journey`: the same boat shot from the 1080×1920 original, top 10 % cropped (watermark), 720×1152.
 - Homepage Films: the Tunisia film now plays inline through `YouTubeFacade` (privacy-enhanced embed, loads on click).
+
+## 2026-12-04 — One clip per place: no film repeated across pages; HD upgrades
+
+Client request: upgrade most videos, make the backgrounds match, and stop the same clips repeating.
+- Removed from Home: the reel (`films/the-dreamer-reel.*`). It was the full `hero-new/landing-bg.mp4` cut, so it repeated the
+  page's own clips (vulture, hedgehog, spoonbills, the field team). The Tunisia film plays on Home through YouTube instead.
+- Home, collaborations: `clips/fieldwork` (new) replaces the Enda clip. Wildlife Wonders trailer, 13 shots of people at work in
+  the field (0:59–1:15), 5:8 crop that excludes the watermark; its own soundtrack. People are not named.
+- `clips/defender-bts`: the same behind-the-scenes edit, now from the client's 720×1280 original (`the dreamer/projects/AQM1…mp4`,
+  first 21.3 s, before the end titles and logos) instead of the 540-wide copy. Shown on Home only.
+- Collaborations head: `clips/across-tunisia` (new), Tunisia-film shots used nowhere else on the site (aqueduct, palm grove,
+  desert canyon, green ravine, a fortress on a headland, coast, an island at dusk); watermark and place captions cropped out;
+  music from `hero-new/landing-bg.mp4` 0:40. The Defender and Enda entries further down now show still frames, so neither
+  video plays twice: Defender on Home, Enda on Impact.
+- Impact clip row: `clips/forest-above`, `clips/water-birds`, `clips/reef` (new; Tunisia film and Wildlife Wonders, same crops).
+  Birds and fish are described, not named to species.
+- About: `about/wildlife-720.mp4` (the 720×1280 original, replacing the 540 copy); `clips/this-is-tunisia` re-cut at 720×1152 with
+  the same crop and start (3.2 s). It now plays on About only.

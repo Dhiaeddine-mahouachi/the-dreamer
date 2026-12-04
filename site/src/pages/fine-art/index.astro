@@ -28,7 +28,7 @@ const lr = responsive(lead.ph.src);
     </div>
   </section>
 
-  <section class="wrap steps" aria-label="How buying works">
+  <section class="wrap steps" id="how" aria-label="How buying works">
     <ol>
       <li><span class="meta num">1</span><span><b>Choose</b> a photograph, then a format and a size.</span></li>
       <li><span class="meta num">2</span><span><b>Add it to your bag</b> and send the order from the checkout.</span></li>
@@ -36,7 +36,7 @@ const lr = responsive(lead.ph.src);
     </ol>
   </section>
 
-  <section class="wrap offer" aria-label="Formats and sizes">
+  <section class="wrap offer" id="formats" aria-label="Formats and sizes">
     <div><h2 class="meta">Formats</h2><ul>{formats.map((f) => <li><b>{f.label}</b><span>{f.note}</span></li>)}</ul></div>
     <div><h2 class="meta">Sizes</h2><ul>{sizes.map((s) => <li><b>{s.label}</b><span>{s.note}</span></li>)}</ul></div>
   </section>

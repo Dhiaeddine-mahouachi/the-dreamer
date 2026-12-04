@@ -1471,23 +1471,6 @@
    "#dabd92"
   ]
  },
- "/media/clips/defender-bts.jpg": {
-  "width": 540,
-  "height": 864,
-  "variants": [
-   {
-    "w": 480,
-    "src": "/media/r/19e7b48cc9-defender-bts-480.webp"
-   }
-  ],
-  "colors": [
-   "#e2dbbb",
-   "#c5c4a5",
-   "#8e9173",
-   "#e5f1ee",
-   "#eef4e8"
-  ]
- },
  "/media/clips/enda-award.jpg": {
   "width": 540,
   "height": 960,
@@ -1503,6 +1486,23 @@
    "#6b544b",
    "#473932",
    "#8e7065"
+  ]
+ },
+ "/media/clips/fieldwork.jpg": {
+  "width": 540,
+  "height": 864,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/9a8a6cca3c-fieldwork-480.webp"
+   }
+  ],
+  "colors": [
+   "#5d5b50",
+   "#958b7c",
+   "#1a191a",
+   "#31363a",
+   "#47403e"
   ]
  },
  "/media/clips/podcast.jpg": {
@@ -1566,11 +1566,11 @@
    }
   ],
   "colors": [
-   "#427a8b",
-   "#426e75",
-   "#315c60",
-   "#6399ac",
-   "#505868"
+   "#71542a",
+   "#533b18",
+   "#95a4af",
+   "#9baeba",
+   "#87724f"
   ]
  },
  "/media/films/bizerte-yt.jpg": {
@@ -1851,27 +1851,6 @@
    "#5e8b6a",
    "#467b77",
    "#81a887"
-  ]
- },
- "/media/films/the-dreamer-reel.jpg": {
-  "width": 1280,
-  "height": 720,
-  "variants": [
-   {
-    "w": 480,
-    "src": "/media/r/eb7c4dc674-the-dreamer-reel-480.webp"
-   },
-   {
-    "w": 960,
-    "src": "/media/r/eb7c4dc674-the-dreamer-reel-960.webp"
-   }
-  ],
-  "colors": [
-   "#10150d",
-   "#85b7e0",
-   "#2c2e20",
-   "#465555",
-   "#142324"
   ]
  },
  "/media/films/tunisia/frame-01.jpg": {

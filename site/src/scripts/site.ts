@@ -1,5 +1,6 @@
 // The Dreamer — small progressive-enhancement layer. Every feature works (or degrades) without it.
 import './bag';
+import { nav } from '../data/nav';
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const narrow = window.matchMedia('(max-width: 880px)').matches;
 document.documentElement.classList.add('js');
@@ -9,6 +10,11 @@ const io = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
 }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
 document.querySelectorAll('[data-reveal], [data-reveal-image]').forEach((el) => io.observe(el));
+// Headlines wipe in (section titles only; the hero title has its own entrance).
+if (!reduce) document.querySelectorAll<HTMLElement>('main h2.display, main h2.h1').forEach((el) => {
+  if (el.closest('[data-hero]')) return;
+  el.setAttribute('data-wipe', ''); io.observe(el);
+});
 
 // Header: transparent over hero → solid after scrolling past ~60% of the viewport
 const header = document.querySelector<HTMLElement>('[data-header]');
@@ -26,6 +32,89 @@ if (mbar) {
     last = y;
   }, { passive: true });
 }
+// Header steps away while reading down (desktop and phone), returns on the way up or near the top.
+if (header && !reduce) {
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY, busy = document.documentElement.classList.contains('menu-open') || header.matches(':hover, :focus-within');
+    header.classList.toggle('is-away', !busy && y > lastY + 4 && y > window.innerHeight * 0.8);
+    if (y < lastY - 4 || y < window.innerHeight * 0.8) header.classList.remove('is-away');
+    lastY = y;
+  }, { passive: true });
+}
+// Full-bleed pictures drift slower than the page.
+const drift = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
+if (drift.length && !reduce) {
+  let ticking = false;
+  const move = () => {
+    ticking = false;
+    for (const el of drift) {
+      const r = el.parentElement!.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) continue;
+      const off = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      el.style.setProperty('--py', `${(off * -9).toFixed(2)}%`);
+    }
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+  move();
+}
+// Reading progress on stories.
+if (/^\/stories\/[^/]+\/?$/.test(location.pathname) && !reduce) {
+  const bar = document.createElement('div'); bar.className = 'read-progress'; bar.setAttribute('aria-hidden', 'true'); document.body.append(bar);
+  const set = () => { const h = document.documentElement.scrollHeight - window.innerHeight; bar.style.setProperty('--p', String(h > 0 ? Math.min(1, window.scrollY / h) : 0)); };
+  window.addEventListener('scroll', set, { passive: true }); set();
+}
+// Section menus: panels and their styles are built here, once, when the browser is idle (or as soon as the reader
+// reaches for the header), so every page's HTML stays light. Top links work without JS.
+const MENU_CSS = `
+.panel{position:absolute;left:0;right:0;top:100%;background:rgb(8 10 9/.97);border-top:1px solid var(--ink-2);border-bottom:1px solid var(--ink-2);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity 250ms var(--ease),transform 350ms var(--ease),visibility 0s linear 250ms}
+.has-sub:hover .panel,.has-sub:focus-within .panel{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.panel-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);padding-top:36px;padding-bottom:44px}
+.panel-t{grid-column:1/span 3;margin:0}
+.panel-t a{font-family:var(--serif);font-size:clamp(2rem,1.4rem + 1.6vw,3rem);line-height:1;letter-spacing:-.01em;color:var(--stone)}
+.panel-l{list-style:none;margin:0;padding:0;grid-column:5/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(var(--rows),auto);grid-auto-flow:column;gap:0 var(--gutter)}
+.panel-l li{border-top:1px solid var(--ink-2);opacity:0;transform:translateY(6px);transition:opacity 300ms var(--ease),transform 400ms var(--ease)}
+.has-sub:hover .panel-l li,.has-sub:focus-within .panel-l li{opacity:1;transform:none;transition-delay:calc(60ms + var(--i)*25ms)}
+.panel-l a{display:block;padding:12px 0;font-size:1rem;color:var(--stone)}
+.panel-l a:hover{color:var(--olive)}
+.site-header.is-overlay:has(.has-sub:hover),.site-header.is-overlay:has(.has-sub:focus-within){background:rgb(8 10 9/.97)}
+#mobile-nav details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 0;cursor:pointer;font-family:var(--serif);font-size:clamp(1.75rem,7.5vw,2.25rem);line-height:1.1}
+#mobile-nav details>summary::-webkit-details-marker{display:none}
+#mobile-nav details>summary::after{content:'';width:9px;height:9px;border-right:1.5px solid var(--stone-faint);border-bottom:1.5px solid var(--stone-faint);transform:rotate(45deg);transition:transform 250ms var(--ease)}
+#mobile-nav details[open]>summary::after{transform:rotate(225deg)}
+#mobile-nav summary[aria-current=page]{color:var(--olive)}
+#mobile-nav .m-sub{list-style:none;margin:0;padding:0 0 14px}
+#mobile-nav .m-sub li{border:0}
+#mobile-nav .m-sub a{display:block;padding:9px 0;font-family:var(--sans);font-size:1.0625rem;line-height:1.3;color:var(--stone)}
+#mobile-nav .m-sub a::after{display:none}
+@media (prefers-reduced-motion:reduce){.panel,.panel-l li{transition:none!important}}`;
+const link = (label: string, href: string) => { const a = document.createElement('a'); a.href = href; a.textContent = label; return a; };
+let menusBuilt = false;
+const buildMenus = () => {
+  if (menusBuilt) return; menusBuilt = true;
+  const st = document.createElement('style'); st.textContent = MENU_CSS; document.head.append(st);
+  for (const { href, label, items } of nav) {
+    const li = document.querySelector(`.has-sub .top[href="${href}"]`)?.closest('.has-sub');
+    if (li) {
+      const panel = document.createElement('div'); panel.className = 'panel';
+      const inner = document.createElement('div'); inner.className = 'wrap panel-in';
+      const t = document.createElement('p'); t.className = 'panel-t'; t.append(link(label, href));
+      const ul = document.createElement('ul'); ul.className = 'panel-l'; ul.style.setProperty('--rows', String(Math.ceil(items.length / 3)));
+      items.forEach(([l, h], i) => { const it = document.createElement('li'); it.style.setProperty('--i', String(i)); it.append(link(l, h)); ul.append(it); });
+      inner.append(t, ul); panel.append(inner); li.append(panel);
+    }
+    const m = document.querySelector<HTMLElement>(`#mobile-nav .m-sub[data-sub="${href}"]`);
+    if (m) m.replaceChildren(...items.map(([l, h]) => { const it = document.createElement('li'); it.append(link(l, h)); return it; }));
+  }
+};
+('requestIdleCallback' in window ? (window as any).requestIdleCallback : (f: () => void) => setTimeout(f, 300))(buildMenus);
+header?.addEventListener('pointerover', buildMenus, { once: true });
+header?.addEventListener('focusin', buildMenus, { once: true });
+document.querySelector('[data-menu]')?.addEventListener('click', buildMenus, { once: true });
+// Section menus: Escape closes the open panel.
+document.querySelectorAll<HTMLElement>('.has-sub').forEach((li) => li.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { (li.querySelector('.top') as HTMLElement | null)?.focus(); (document.activeElement as HTMLElement | null)?.blur(); }
+}));
 const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu]');
 const mobileNav = document.getElementById('mobile-nav');
 const setMenu = (open: boolean) => {

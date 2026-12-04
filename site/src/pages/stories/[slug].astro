@@ -108,6 +108,9 @@ const articleLd = [{
   .side :global(.rmap circle) { fill: #5d6b4c; }
   .article :global(h2) { font-size: var(--fs-h2); margin: 1.8em 0 0.6em; }
   .article :global(p + p) { margin-top: 1.1em; }
+  /* Magazine opening: the first paragraph a step larger, with a drop cap. */
+  .article :global(> p:first-child) { font-size: 1.14em; line-height: 1.6; }
+  .article :global(> p:first-child::first-letter) { float: left; font-size: 3.6em; line-height: 0.86; padding: 0.06em 0.1em 0 0; font-variation-settings: 'opsz' 72; color: var(--paper-ink); }
   .article :global(blockquote) { margin: 1.6em 0; padding: 0; border: 0; font-size: var(--fs-h2); line-height: 1.25; letter-spacing: -0.01em; font-variation-settings: 'opsz' 36; }
   .article :global(blockquote p + p) { margin-top: 0.8em; }
   .article :global(cite) { display: block; font-family: var(--sans); font-style: normal; font-size: var(--fs-caption); color: #545850; letter-spacing: 0; }

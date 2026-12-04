@@ -1,10 +1,7 @@
 ---
+import { nav } from '../data/nav';
 interface Props { overlay?: boolean; current?: string }
 const { overlay = false, current = '' } = Astro.props;
-const nav = [
-  ['Films', '/films/'], ['Photography', '/photography/'], ['Conservation', '/impact/'], ['Collaborations', '/collaborations/'],
-  ['Speaking', '/speaking/'], ['Fine Art', '/fine-art/'], ['About', '/about/'],
-];
 ---
 <header class:list={['site-header', { 'is-overlay': overlay }]} data-header>
   <div class="wrap bar">
@@ -14,8 +11,10 @@ const nav = [
     </a>
     <nav aria-label="Main">
       <ul>
-        {nav.map(([label, href]) => (
-          <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></li>
+        {nav.map((s) => (
+          <li class="has-sub">
+            <a class="top" href={s.href} aria-current={current === s.href ? 'page' : undefined} aria-haspopup="true">{s.label}</a>
+          </li>
         ))}
       </ul>
       <a class="cta" href="/contact/">Work with me</a>
@@ -27,7 +26,14 @@ const nav = [
   </div>
   <div id="mobile-nav" class="mobile" hidden>
     <ul>
-      {nav.map(([label, href]) => <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></li>)}
+      {nav.map((s) => (
+        <li>
+          <details>
+            <summary aria-current={current === s.href ? 'page' : undefined}>{s.label}</summary>
+            <ul class="m-sub" data-sub={s.href}><li><a href={s.href}>{s.label}</a></li></ul>
+          </details>
+        </li>
+      ))}
     </ul>
     <div class="m-foot">
       <a class="btn btn--solid m-cta" href="/contact/">Work with me</a>
@@ -82,4 +88,13 @@ const nav = [
   @media (max-width: 1360px) { nav { display: none; } .menu { display: block; } }
   @media (max-width: 880px) { .bar { height: 64px; } }
   @media (min-width: 881px) { .mobile { inset: 76px 0 0 0; } }
+
+  /* Section menus (panels are built by scripts/site.ts, with their styles). */
+  .site-header nav { align-self: stretch; }
+  .site-header nav > ul { height: 100%; }
+  .bar { position: static; }
+  .has-sub { display: flex; align-items: center; }
+  .top { position: relative; padding: 6px 0; }
+  .top::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--olive); transform: scaleX(0); transform-origin: left; transition: transform 300ms var(--ease); }
+  .has-sub:hover .top::after, .has-sub:focus-within .top::after, .top[aria-current='page']::after { transform: scaleX(1); }
 </style>

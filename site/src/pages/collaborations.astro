@@ -7,8 +7,8 @@ import Base from '../layouts/Base.astro';
 import LogoRow from '../components/LogoRow.astro';
 import SoundButton from '../components/SoundButton.astro';
 import { responsive } from '../lib/img';
-import { collaborations, partners } from '../data/site';
-const road = '/media/clips/tunisia-road';
+import { collaborations, partners, collabId } from '../data/site';
+const road = '/media/clips/across-tunisia';
 ---
 <Base title="Projects & Collaborations" image="/media/og/films.jpg" current="/collaborations/" overlayHeader
   description="Projects and collaborations by The Dreamer, Rabii Ben Brahim: documentaries with WWF, a campaign for Land Rover with YKONE, a wildlife film with an ecologist, festivals and community screenings in Tunisia.">
@@ -22,7 +22,7 @@ const road = '/media/clips/tunisia-road';
       <div class="frame r-9x16" data-sv>
         <img src={`${road}.jpg`} alt="" width="540" height="864" fetchpriority="high" decoding="async" />
         <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={`${road}.mp4`}
-          aria-label="Tunisia from the air: a car on a forest track, a rocky coast, a shipwreck in clear water, wind turbines, a Roman amphitheatre, aqueduct arches, a desert canyon and horses in a meadow"></video>
+          aria-label="Tunisia from the air: aqueduct arches over farmland, a palm grove, a desert canyon, a green river in a ravine, a fortress on a headland, a green coast over turquoise water and an island at dusk"></video>
         <SoundButton />
       </div>
       <figcaption class="caption">Field footage from across Tunisia. The Dreamer.</figcaption>
@@ -36,7 +36,7 @@ const road = '/media/clips/tunisia-road';
   {collaborations.map((c, i) => {
     const r = c.media && !c.media.video ? responsive(c.media.src) : undefined;
     return (
-      <section class:list={['section--tight wrap collab', { rev: i % 2 === 1, 'no-media': !c.media }]}>
+      <section class:list={['section--tight wrap collab', { rev: i % 2 === 1, 'no-media': !c.media }]} id={collabId(c)}>
         {c.media && (
           <figure class:list={['media', `m-${c.media.ratio}`]}>
             {c.media.sound ? (

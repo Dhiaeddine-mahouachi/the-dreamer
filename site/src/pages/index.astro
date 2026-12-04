@@ -88,19 +88,6 @@ const bts = '/media/clips/defender-bts';
     </div>
   </section>
 
-  <!-- 3b. The reel: the longest piece on the page, with its own sound (off until the reader turns it on) -->
-  <section class="section wrap reel">
-    <figure>
-      <div class="frame r-16x9" data-reveal-image data-sv>
-        <img src="/media/films/the-dreamer-reel.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" />
-        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/films/the-dreamer-reel.mp4"
-          aria-label="Clouds over mountains, a vulture, a hedgehog, an insect on a branch, an eagle landing on a rock and a man on a beach"></video>
-        <SoundButton />
-      </div>
-      <figcaption class="caption">Wildlife and landscapes, with the film’s own sound. The Dreamer.</figcaption>
-    </figure>
-  </section>
-
   <!-- 4. Photography -->
   <section class="section wrap">
     <header class="sec-head">
@@ -127,7 +114,7 @@ const bts = '/media/clips/defender-bts';
 
   <!-- 5. Conservation & Impact: one full-bleed picture, one line -->
   <section class="impact">
-    <img src="/media/films/tunisia/frame-08.jpg" srcset={impact.srcset} width={impact.width} height={impact.height} sizes="100vw"
+    <img data-parallax src="/media/films/tunisia/frame-08.jpg" srcset={impact.srcset} width={impact.width} height={impact.height} sizes="100vw"
       alt="A rocky shoreline over clear turquoise water, seen from directly above" loading="lazy" decoding="async" />
     <div class="wrap impact-text" data-reveal>
       <h2 class="display">Conservation & Impact</h2>
@@ -151,12 +138,12 @@ const bts = '/media/clips/defender-bts';
       </figure>
       <figure class="collab-clip">
         <div class="frame r-9x16" data-reveal-image data-sv>
-          <img src="/media/clips/enda-award.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" />
-          <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/enda-award.mp4"
-            aria-label="Plastic on a beach, a rider on a hill road, wind turbines and green coastline, and Rabii speaking to camera, with English subtitles"></video>
+          <img src="/media/clips/fieldwork.jpg" alt="" width="540" height="864" loading="lazy" decoding="async" />
+          <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/fieldwork.mp4"
+            aria-label="People at work in the field: kneeling by rocks, looking through binoculars, holding a small insect with tweezers, photographing in tall grass and crouching on a beach"></video>
           <SoundButton />
         </div>
-        <figcaption class="caption">For Enda’s Michael Philip Cracknell Environmental Award.</figcaption>
+        <figcaption class="caption">Fieldwork for Wildlife Wonders, made with a wildlife ecologist.</figcaption>
       </figure>
     </div>
     <div class="collab-text" data-reveal>
@@ -205,7 +192,6 @@ const bts = '/media/clips/defender-bts';
   .collab-clips { grid-column: 1 / span 6; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-items: start; }
   .collab-clip { margin: 0; display: grid; gap: 10px; }
   .collab-clip + .collab-clip { margin-top: 18%; }
-  .reel figure { margin: 0; display: grid; gap: 12px; }
   .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .collab-text { grid-column: 7 / -1; display: grid; gap: 28px; justify-items: start; }
   .names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 32px; }
