@@ -64,12 +64,12 @@ const imageLd = all.map((ph) => {
           const sp = ph.species ? speciesById[ph.species] : undefined;
           const where = placeLine(ph);
           const big = (s.layout === 'lead' || s.layout === 'lead-right' || s.layout === 'wide') && i === 0 || s.layout === 'pair' && i < 2;
-          const sizes = s.layout === 'scope' ? '(max-width: 880px) 100vw, 50vw' : s.layout === 'wide' && i === 0 ? '100vw' : big ? '(max-width: 640px) 100vw, 50vw' : s.layout === 'strip' || s.layout === 'wide' ? '(max-width: 640px) 50vw, 20vw' : '(max-width: 640px) 50vw, 25vw';
+          const sizes = s.layout === 'scope' ? '(max-width: 880px) 100vw, 50vw' : s.layout === 'wide' && i === 0 ? '(max-width: 640px) 100vw, 60vw' : big ? '(max-width: 640px) 100vw, 50vw' : s.layout === 'strip' || s.layout === 'wide' ? '(max-width: 640px) 50vw, 20vw' : '(max-width: 640px) 50vw, 25vw';
           return (
             <li class:list={{ big }} id={`p-${id}`} data-species={ph.species ?? ''}>
               <button class="item" {...info(ph.src)}
                 aria-label={`View larger: ${ph.alt}`}>
-                <span class:list={['frame', s.layout === 'scope' ? 'r-scope' : s.layout === 'wide' && i === 0 ? 'r-wide' : 'r-4x5']} data-reveal-image>
+                <span class:list={['frame', s.layout === 'scope' ? 'r-scope' : 'r-4x5']} data-reveal-image>
                   <img src={ph.src} srcset={r.srcset} width={r.width} height={r.height} alt={ph.alt}
                     loading="lazy" decoding="async" sizes={sizes} />
                 </span>
@@ -138,9 +138,12 @@ const imageLd = all.map((ph) => {
   .series--lead .big { grid-column: 1 / span 2; grid-row: span 2; }
   .series--lead-right .big { grid-column: 3 / span 2; grid-row: 1 / span 2; }
   .series--pair .big { grid-column: span 2; }
-  .series--wide .big { grid-column: 1 / -1; }
+  /* Coast: the client's pictures are 900×1125 portraits, so the lead stays a portrait (2 columns × 2 rows) instead of a
+     21:9 crop stretched to full width (blurry). 1 + 2 + 3 fills a three-column grid exactly. */
+  .series--wide .big { grid-column: 1 / span 2; grid-row: 1 / span 2; }
   /* Coast (1 + 5) and people (10) fill whole rows of five. */
-  .series--strip .grid, .series--wide .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .series--strip .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .series--wide .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .r-wide { aspect-ratio: 21 / 9; }
   .series--scope .grid { grid-template-columns: 1fr 1fr; }
   li { display: grid; gap: 10px; scroll-margin-top: 96px; }

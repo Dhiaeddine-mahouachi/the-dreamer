@@ -18,7 +18,7 @@ const lr = responsive(lead.ph.src);
 
   <section class="shop-head">
     <a class="head-img" href={printHref(lead.id)} aria-label={`${lead.ph.caption} — view the print`}>
-      <img src={lead.ph.src} srcset={lr.srcset} width={lr.width} height={lr.height} sizes="100vw" alt={lead.ph.alt} fetchpriority="high" decoding="async" />
+      <img src={lead.ph.src} srcset={lr.srcset} width={lr.width} height={lr.height} sizes="(max-width: 880px) 100vw, 40vw" alt={lead.ph.alt} fetchpriority="high" decoding="async" />
     </a>
     <div class="wrap head-text">
       <p class="kicker">Fine Art</p>
@@ -91,10 +91,13 @@ const lr = responsive(lead.ph.src);
 </script>
 
 <style>
-  .shop-head { position: relative; min-height: 78svh; display: flex; align-items: flex-end; overflow: hidden; background: var(--ink-0); }
-  .head-img, .head-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .shop-head::after { content: ''; position: absolute; inset: 0; background: var(--scrim-top), var(--scrim); pointer-events: none; }
-  .head-text { position: relative; z-index: 1; display: grid; gap: 18px; padding-bottom: clamp(40px, 7vh, 88px); pointer-events: none; }
+  /* The lead print is a 900×1125 portrait: shown at a size it can hold, beside the words, like a print on a wall. */
+  .shop-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--gutter);
+    max-width: var(--max, 1440px); margin-inline: auto; padding: calc(76px + clamp(40px, 6vh, 88px)) var(--margin) clamp(48px, 7vh, 96px); }
+  .head-img { order: 2; justify-self: end; width: min(100%, 560px); }
+  .head-img img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 30px 80px rgb(0 0 0 / 0.45); }
+  .head-text { order: 1; display: grid; gap: 18px; align-content: center; padding: 0 !important; }
+  @media (max-width: 880px) { .shop-head { grid-template-columns: 1fr; padding-top: calc(64px + 28px); } .head-img { order: 0; justify-self: stretch; width: 100%; } }
   .head-text .display { max-width: 10ch; }
   .steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); border-bottom: 1px solid var(--ink-2); }
   .steps li { display: grid; grid-template-columns: 2rem 1fr; gap: 8px; padding: 26px 0; font-family: var(--serif); font-size: 1.0625rem; line-height: 1.4; }

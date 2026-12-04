@@ -50,7 +50,7 @@
   --max: 1680px;
   --margin: clamp(20px, 5vw, 96px);
   --gutter: clamp(16px, 2vw, 40px);
-  --section: clamp(96px, 12vw, 200px);
+  --section: clamp(64px, 7.5vw, 128px);   /* was clamp(96px, 12vw, 200px): less empty black between sections */
   --measure: 62ch;   /* editorial line length (was 68ch) */
 
   /* Motion */

@@ -347,3 +347,14 @@ Client request: upgrade most videos, make the backgrounds match, and stop the sa
   Birds and fish are described, not named to species.
 - About: `about/wildlife-720.mp4` (the 720×1280 original, replacing the 540 copy); `clips/this-is-tunisia` re-cut at 720×1152 with
   the same crop and start (3.2 s). It now plays on About only.
+
+## 2026-12-05 — Sharper Tunisia film frames; client photos shown at sizes they can hold
+
+- `site/public/media/films/tunisia/frame-01/02/06/08/09/14.jpg` and `poster.jpg`: the same shots, re-taken from the 1080p
+  copy of the film (`the dreamer/home/videoplayback.webm`) at 26.0, 43.0, 125.0, 183.9, 206.6, 298.0 and 314.8 s (matched to the
+  old frames by feature matching). 1600×900 cropped from (40,60): drops the watermark and the burned-in place names, as before.
+  They were 1344×756 and are shown up to 1640 px wide (Home Conservation picture, Impact, the Tunisia film page).
+- The client's photographs are 900×1125 portraits. Photography "The coast from above" no longer crops its lead to 21:9 at full
+  width; Fine Art's header shows its lead print beside the words instead of stretched across the screen.
+- Not changed: Torda keeps its title card. Its YouTube thumbnail ("Lost in the Med") looks generated, which rule 3 rules out.
+  Bizerte's thumbnail exists only at 640 px on YouTube.
