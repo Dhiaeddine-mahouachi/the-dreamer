@@ -11,10 +11,24 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
 document.querySelectorAll('[data-reveal], [data-reveal-image]').forEach((el) => io.observe(el));
 // Headlines wipe in (section titles only; the hero title has its own entrance).
-if (!reduce) document.querySelectorAll<HTMLElement>('main h2.display, main h2.h1').forEach((el) => {
-  if (el.closest('[data-hero]')) return;
-  el.setAttribute('data-wipe', ''); io.observe(el);
-});
+// A fully clipped element never "intersects", so watch the heading's container and reveal the heading from it.
+if (!reduce) {
+  const wipeIo = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-wipe]').forEach((h) => h.classList.add('is-in')); wipeIo.unobserve(e.target);
+    }
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+  document.querySelectorAll<HTMLElement>('main h2.display, main h2.h1').forEach((el) => {
+    if (el.closest('[data-hero]') || !el.parentElement) return;
+    el.setAttribute('data-wipe', ''); wipeIo.observe(el.parentElement);
+  });
+  // Safety net: anything still hidden once the page has settled is shown (never leave an empty block).
+  window.addEventListener('load', () => setTimeout(() => {
+    document.querySelectorAll<HTMLElement>('[data-wipe]:not(.is-in)').forEach((h) => {
+      if (h.getBoundingClientRect().top < window.innerHeight) h.classList.add('is-in');
+    });
+  }, 1500));
+}
 
 // Header: transparent over hero → solid after scrolling past ~60% of the viewport
 const header = document.querySelector<HTMLElement>('[data-header]');
