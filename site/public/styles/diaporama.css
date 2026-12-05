@@ -18,9 +18,9 @@
   .sequence { margin-bottom: 28px; }
   .stage { display: none; }
   &.is-sticky {
-    .sequence { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); gap: var(--gutter); }
+    .sequence { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: var(--gutter); }
     .steps { gap: 0; }
-    .stage { display: block; position: sticky; align-self: start; top: max(76px, 12svh); width: min(100%, 80svh); justify-self: center; aspect-ratio: 1 / 1; max-height: 80svh; overflow: hidden; background: var(--ink-1); }
+    .stage { display: block; position: sticky; align-self: start; top: 3svh; width: min(100%, 94svh); justify-self: center; aspect-ratio: 1 / 1; max-height: 94svh; overflow: hidden; background: var(--ink-1); }
     .step { display: grid; align-items: center; min-height: 62svh; border-top: 1px solid var(--ink-2); }
     .step:last-child { border-bottom: 1px solid var(--ink-2); }
     figure > img, figure > video, .chapter-media { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
@@ -64,7 +64,7 @@
 .diaporama .chapter-story:focus-visible { outline-offset: -3px; }
 @media (min-width: 881px) {
   .diaporama .chapter-story { display: none; }
-  .diaporama:not(.is-sticky) .chapter-media { width: min(100%, 80svh); aspect-ratio: 1 / 1; }
+  .diaporama:not(.is-sticky) .chapter-media { width: min(100%, 94svh); aspect-ratio: 1 / 1; }
   .diaporama:not(.is-sticky) .chapter-media > img, .diaporama:not(.is-sticky) .chapter-media > video { object-fit: cover; }
 }
 .diaporama.is-sticky .step .chapter-media { visibility: hidden; }
