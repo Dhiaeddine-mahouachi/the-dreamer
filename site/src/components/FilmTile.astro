@@ -1,0 +1,57 @@
+---
+/** One film on the Films index: picture (or a silent preview, playing while in view), kicker, title, logline. */
+import { responsive } from '../lib/img';
+interface Props {
+  href: string; title: string; subtitle?: string; logline: string; meta: string; partners: string[];
+  card?: { image: string; alt: string; preview?: string; loop?: string };
+  lead?: boolean; reveal?: boolean;
+}
+const { href, title, subtitle, logline, meta, partners, card, lead = false, reveal = true } = Astro.props;
+const r = card ? responsive(card.image) : undefined;
+---
+<a class:list={['tile', { 'tile--lead': lead }]} href={href} data-film>
+  <div class="frame r-16x9 tile-img" data-reveal-image={reveal ? '' : undefined}>
+    {card && r ? (
+      <img src={card.image} srcset={r.srcset} width={r.width} height={r.height}
+        sizes={lead ? '(max-width: 880px) 100vw, 64vw' : '(max-width: 880px) 82vw, 32vw'}
+        alt={card.alt} loading="lazy" decoding="async" />
+    ) : <span class="noimg h3">{title}</span>}
+    {card?.loop ? <video class="auto" muted playsinline loop preload="none" data-autoplay-visible data-src={card.loop} aria-hidden="true"></video>
+      : card?.preview && <video muted playsinline loop preload="none" data-preview={card.preview} aria-hidden="true"></video>}
+    {(card?.preview || card?.loop) && <span class="badge" aria-hidden="true"><span class="play"></span>Preview</span>}
+  </div>
+  <div class="tile-text">
+    <p class="kicker">{meta}</p>
+    <h3 class="t">{title}{subtitle && <span class="sub">{subtitle}</span>}</h3>
+    <p class="logline">{logline}</p>
+    {partners.length > 0 && <p class="meta">With {partners.join(', ')}</p>}
+  </div>
+</a>
+<style>
+  .tile { display: grid; gap: 18px; align-content: start; }
+  .tile-img { position: relative; background: var(--ink-1, #101311); }
+  .tile-img img { transition: transform 1.2s var(--ease); }
+  .tile:hover .tile-img img { transform: scale(1.025); }
+  .tile-img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 500ms var(--ease); }
+  .tile.is-previewing video, .tile-img video.auto.is-playing { opacity: 1; }
+  .noimg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--stone-dim); }
+  .badge { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 8px;
+    background: rgb(8 10 9 / 0.62); color: var(--stone); font-size: var(--fs-kicker); letter-spacing: var(--track-kicker); text-transform: uppercase;
+    transition: opacity 0.3s; }
+  .tile.is-previewing .badge { opacity: 0; }
+  .badge .play { width: 0; height: 0; border-left: 7px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+  .tile-text { display: grid; gap: 8px; justify-items: start; }
+  .tile-text .kicker { color: var(--stone-dim); }
+  .t { margin: 0; font-family: var(--serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.2; color: var(--stone); transition: color var(--t-fast); }
+  .tile--lead .t { font-size: var(--fs-h1); line-height: 1.05; }
+  .t .sub { display: block; margin-top: 4px; font-size: 0.6em; color: var(--stone-dim); }
+  .tile--lead .t .sub { font-size: 0.42em; }
+  .tile:hover .t { color: var(--olive); }
+  .logline { margin: 0; color: var(--stone-dim); max-width: 52ch; text-wrap: pretty; }
+  .tile--lead .logline { font-family: var(--serif); font-size: 1.1875rem; color: var(--stone); }
+  @media (max-width: 880px) {
+    .tile--lead .t { font-size: var(--fs-h2); }
+    .tile--lead .t .sub { font-size: 0.6em; }
+    .tile:not(.tile--lead) .logline { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  }
+</style>

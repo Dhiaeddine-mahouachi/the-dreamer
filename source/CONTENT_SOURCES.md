@@ -446,3 +446,5 @@ Encoded with `scripts/encode-dec05-media.sh`. The source files are not committed
 - Phones: `hero/phone-720.mp4|webm`, 9:16 reframed shot by shot so each animal stays in frame (`scripts/encode-hero-mobile.sh`).
 - Credit on the page: "Wildlife filmed by The Dreamer". TODO(client): name the film if the montage comes from one.
 - The previous loops (from the Wildlife Wonders teaser and "bg phone.mp4") are no longer used on the homepage.
+- Films page, phone loop (5 Dec 2026): `wildlife-wonders/feature-phone-540.mp4` (540×960, 16 s, silent), from the
+  same teaser span as `feature-1600.mp4` (6–22 s), a 9:16 strip placed on the animal in each shot, left of the logo.

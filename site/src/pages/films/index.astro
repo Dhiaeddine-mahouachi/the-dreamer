@@ -6,6 +6,7 @@
 import Base from '../../layouts/Base.astro';
 import FilmCard from '../../components/FilmCard.astro';
 import { responsive } from '../../lib/img';
+import FilmTile from '../../components/FilmTile.astro';
 import { allFilms, filmHref, typeLabel } from '../../lib/films';
 import { placeById } from '../../data/places';
 
@@ -22,17 +23,35 @@ const byId = Object.fromEntries(films.map((x) => [x.f.id, x.f]));
 const names = films.map(({ f }) => f.data.title);
 const feature = byId['wildlife-wonders'];
 const fp = responsive('/media/films/wildlife-wonders/feature-poster.jpg');
+const fpm = responsive('/media/films/wildlife-wonders/feature-phone-poster.jpg');
+const tile = ({ f, card, meta }: (typeof films)[number]) => ({ href: filmHref(f), title: f.data.title, subtitle: f.data.subtitle, logline: f.data.logline, meta, partners: f.data.partners, card });
 ---
 <Base title="Films" image="/media/og/films.jpg" current="/films/" overlayHeader
   description={`${films.length} films by The Dreamer, Rabii Ben Brahim: ${names.slice(0, -1).join(', ')} and ${names.at(-1)}. Documentaries, films of place and commissions from Tunisia.`}>
 
-  <!-- Featured film: a wide screen that plays a silent cut of the teaser; the film itself is one click away. -->
+  <!-- Featured film: a silent cut of the teaser, wide on computers and reframed tall on phones (feature-phone-540,
+       9:16 placed on the animal in each shot); the film itself is one click away. -->
   {feature && (
     <section class="feature" aria-labelledby="feat-t">
       <div class="feature-media">
-        <img src="/media/films/wildlife-wonders/feature-poster.jpg" srcset={fp.srcset} sizes="100vw" width={fp.width} height={fp.height}
-          alt="" fetchpriority="high" decoding="async" />
-        <video muted playsinline loop preload="none" data-autoplay-visible data-wide-only data-src="/media/films/wildlife-wonders/feature-1600.mp4" aria-hidden="true"></video>
+        <picture>
+          <source media="(max-width: 880px)" srcset={fpm.srcset} sizes="100vw" />
+          <img src="/media/films/wildlife-wonders/feature-poster.jpg" srcset={fp.srcset} sizes="100vw" width={fp.width} height={fp.height}
+            alt="" fetchpriority="high" decoding="async" />
+        </picture>
+        <video muted playsinline loop preload="none" data-feature-video aria-hidden="true"
+          data-src="/media/films/wildlife-wonders/feature-1600.mp4" data-src-mobile="/media/films/wildlife-wonders/feature-phone-540.mp4"></video>
+        <script is:inline>(function () {
+          // Starts at once, like the homepage film (same rules: never under reduced motion or on a slow line).
+          var v = document.querySelector('[data-feature-video]'), c = navigator.connection;
+          if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ''))) return;
+          v.addEventListener('playing', function () { v.classList.add('is-playing'); }, { once: true });
+          v.preload = 'auto';
+          v.src = matchMedia('(max-width: 880px)').matches ? v.dataset.srcMobile : v.dataset.src;
+          var p = v.play(); if (p) p.catch(function () {});
+          addEventListener('pointerdown', function () { if (v.paused) v.play().catch(function () {}); }, { once: true });
+        })();</script>
       </div>
       <div class="wrap feature-text">
         <p class="kicker">Films · Featured documentary</p>
@@ -48,6 +67,10 @@ const fp = responsive('/media/films/wildlife-wonders/feature-poster.jpg');
   <section class="wrap intro">
     <h2 class="h1">Stories in motion</h2>
     <p class="dek">Documentaries, films of place and commissions, filmed across Tunisia’s coasts, forests and deserts. {films.length} films so far.</p>
+    <nav class="jump" aria-label="Kinds of film">
+      {groups.map((g) => <a href={`#g-${g.t}`}>{groupLabel[g.t]} <span>{g.rows.length}</span></a>)}
+      <a href="#arch-t">Archive</a>
+    </nav>
   </section>
 
   {groups.map((g, gi) => (
@@ -57,32 +80,20 @@ const fp = responsive('/media/films/wildlife-wonders/feature-poster.jpg');
         <p class="meta">{g.rows.length} {g.rows.length === 1 ? 'film' : 'films'}</p>
       </header>
       <div class:list={['tiles', `tiles--${Math.min(g.rows.length, 3)}`]}>
-        {g.rows.map(({ f, card, meta }, i) => (
-          <a class:list={['tile', { 'tile--lead': i === 0 && g.rows.length > 1 }]} href={filmHref(f)} data-film>
-            <div class="frame r-16x9 tile-img" data-reveal-image={gi === 0 && i === 0 ? undefined : ''}>
-              {card ? (() => { const r = responsive(card.image); return (
-                <img src={card.image} srcset={r.srcset} width={r.width} height={r.height}
-                  sizes={i === 0 && g.rows.length > 1 ? '(max-width: 880px) 100vw, 64vw' : '(max-width: 880px) 100vw, 32vw'}
-                  alt={card.alt} loading="lazy" decoding="async" />); })()
-                : <span class="noimg h3">{f.data.title}</span>}
-              {card?.loop ? <video class="auto" muted playsinline loop preload="none" data-autoplay-visible data-src={card.loop} aria-hidden="true"></video>
-                : card?.preview && <video muted playsinline loop preload="none" data-preview={card.preview} aria-hidden="true"></video>}
-              {(card?.preview || card?.loop) && <span class="badge" aria-hidden="true"><span class="play"></span>Preview</span>}
-            </div>
-            <div class="tile-text">
-              <p class="kicker">{meta}</p>
-              <h3 class="t">{f.data.title}{f.data.subtitle && <span class="sub">{f.data.subtitle}</span>}</h3>
-              <p class="logline">{f.data.logline}</p>
-              {f.data.partners.length > 0 && <p class="meta">With {f.data.partners.join(', ')}</p>}
-            </div>
-          </a>
-        ))}
+        <FilmTile {...tile(g.rows[0])} lead={g.rows.length > 1} reveal={gi !== 0} />
+        {g.rows.length > 1 && (
+          <div class="rest" data-swipe>
+            {g.rows.slice(1).map((x) => <FilmTile {...tile(x)} />)}
+          </div>
+        )}
       </div>
     </section>
   ))}
 
   <section class="wrap archive" aria-labelledby="arch-t">
     <h2 class="h2" id="arch-t">The archive</h2>
+    <details class="arch" open data-arch>
+    <summary class="btn">Show all {films.length} films as a list</summary>
     <div class="tbl-wrap">
       <table class="tbl stack" data-sortable>
         <thead><tr>
@@ -107,6 +118,8 @@ const fp = responsive('/media/films/wildlife-wonders/feature-poster.jpg');
         </tbody>
       </table>
     </div>
+    </details>
+    <script is:inline>if (matchMedia('(max-width: 880px)').matches) { var d = document.querySelector('[data-arch]'); if (d) d.open = false; }</script>
     <p class="caption">A dash means the fact is not confirmed yet. <a class="u" href="/places/">Places on a map</a></p>
     <!-- TODO(client): years and runtimes for each film (redesign/client-packet/film-fact-sheet.csv). -->
   </section>
@@ -154,31 +167,25 @@ const fp = responsive('/media/films/wildlife-wonders/feature-poster.jpg');
     border-bottom: 1px solid var(--ink-2); }
   .shelf-head .meta { text-transform: uppercase; letter-spacing: var(--track-ui); color: var(--stone-dim); }
   .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(40px, 4vw, 64px) var(--gutter); }
-  .tile { grid-column: span 4; display: grid; gap: 18px; align-content: start; }
-  .tiles--1 .tile { grid-column: 1 / span 8; }
-  .tiles--2 .tile { grid-column: span 6; }
-  .tile--lead { grid-column: 1 / span 8; grid-row: span 2; }
-  .tiles--2 .tile--lead { grid-column: span 6; grid-row: auto; }
-  .tile-img { position: relative; background: var(--ink-1, #101311); }
-  .tile-img img { transition: transform 1.2s var(--ease); }
-  .tile:hover .tile-img img { transform: scale(1.025); }
-  .tile-img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 500ms var(--ease); }
-  .tile.is-previewing video, .tile-img video.auto.is-playing { opacity: 1; }
-  .noimg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--stone-dim); }
-  .badge { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 8px;
-    background: rgb(8 10 9 / 0.62); color: var(--stone); font-size: var(--fs-kicker); letter-spacing: var(--track-kicker); text-transform: uppercase;
-    transition: opacity 0.3s; }
-  .tile.is-previewing .badge { opacity: 0; }
-  .badge .play { width: 0; height: 0; border-left: 7px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
-  .tile-text { display: grid; gap: 8px; justify-items: start; }
-  .tile-text .kicker { color: var(--stone-dim); }
-  .t { margin: 0; font-family: var(--serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.2; color: var(--stone); transition: color var(--t-fast); }
-  .tile--lead .t { font-size: var(--fs-h1); line-height: 1.05; }
-  .t .sub { display: block; margin-top: 4px; font-size: 0.6em; color: var(--stone-dim); }
-  .tile--lead .t .sub { font-size: 0.42em; }
-  .tile:hover .t { color: var(--olive); }
-  .logline { margin: 0; color: var(--stone-dim); max-width: 52ch; text-wrap: pretty; }
-  .tile--lead .logline { font-family: var(--serif); font-size: 1.1875rem; color: var(--stone); }
+  .rest { display: contents; }
+  .tiles :global(.tile) { grid-column: span 4; }
+  .tiles--1 :global(.tile) { grid-column: 1 / span 8; }
+  .tiles--2 :global(.tile) { grid-column: span 6; }
+  .tiles :global(.tile--lead) { grid-column: 1 / span 8; grid-row: span 2; }
+  .tiles--2 :global(.tile--lead) { grid-column: span 6; grid-row: auto; }
+  /* quick links to each kind of film */
+  .jump { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .jump a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--ink-2); color: var(--stone);
+    font-family: var(--sans); font-size: var(--fs-kicker); letter-spacing: var(--track-kicker); text-transform: uppercase; white-space: nowrap;
+    transition: border-color var(--t-fast), color var(--t-fast); }
+  .jump a:hover { border-color: var(--olive); color: var(--olive); }
+  .jump span { color: var(--stone-dim); }
+  .shelf { scroll-margin-top: 72px; }
+  .shelf-head .h2, #arch-t { scroll-margin-top: 88px; }
+  /* archive: open on computers; folded behind a button on phones */
+  .arch > summary { display: none; list-style: none; cursor: pointer; justify-self: start; }
+  .arch > summary::-webkit-details-marker { display: none; }
+  .arch[open] > summary { margin-bottom: 24px; }
   /* archive */
   .archive { display: grid; gap: 24px; padding-top: clamp(64px, 8vw, 120px); padding-bottom: var(--section); }
   .tbl-wrap { overflow-x: auto; }
@@ -196,8 +203,16 @@ const fp = responsive('/media/films/wildlife-wonders/feature-poster.jpg');
     .feature { min-height: 80svh; }
     .feature-text > *, .feature-text .credit { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
     .intro .h1, .intro .dek { grid-column: 1 / -1; }
-    .tile, .tiles--1 .tile, .tiles--2 .tile, .tile--lead, .tiles--2 .tile--lead { grid-column: 1 / -1; grid-row: auto; }
-    .tile--lead .t { font-size: var(--fs-h2); }
-    .tile--lead .t .sub { font-size: 0.6em; }
+    .tiles { display: block; }
+    .tiles :global(.tile--lead) { margin-bottom: 36px; }
+    /* the other films of a kind: a row to swipe through, each card playing its preview while in view */
+    .rest { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+      margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); scroll-padding-inline: var(--margin); scrollbar-width: none; }
+    .rest::-webkit-scrollbar { display: none; }
+    .rest > :global(.tile) { flex: 0 0 82%; scroll-snap-align: start; }
+    .rest > :global(.tile:only-child) { flex-basis: 100%; }
+    .jump { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); scrollbar-width: none; }
+    .jump::-webkit-scrollbar { display: none; }
+    .arch > summary { display: inline-flex; }
   }
 </style>
