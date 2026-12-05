@@ -13,10 +13,10 @@ hero:
   video: /media/films/tunisia/loop-1600.mp4
   videoMobile: /media/films/tunisia/loop-720.mp4
   caption: Film frame from the closing sequence.
-card:
-  image: /media/films/tunisia/frame-09.jpg
-  alt: Aerial view of a green headland above turquoise water
-  preview: /media/hero/preview-wildlife-960.mp4
+card:   # owner-supplied 90 s cut of the film (Video Project 32.mp4), cropped 4:5 from the centre, silent
+  image: /media/films/tunisia/card-poster.jpg
+  alt: A cliff coast above turquoise water, seen from the air. Film frame.
+  loop: /media/films/tunisia/card-loop.mp4
 stills:
   - { src: /media/films/tunisia/frame-01.jpg, alt: Cloud drifting over dark forested hills, caption: Cloud over forest. Film frame., kind: film-frame }
   - { src: /media/films/tunisia/frame-02.jpg, alt: Granite rocks on a green headland above the sea, caption: Cap Negro. Film frame., kind: film-frame }

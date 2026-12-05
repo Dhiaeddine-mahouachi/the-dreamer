@@ -84,7 +84,7 @@ const latest = (await allStories()).slice(0, 2);
       <div class="f-a">
         <!-- TODO(client): confirm this film's year. Title verified from YouTube (OtJVufo3IrA). -->
         <FilmCard ratio="4x5" href="/films/tunisia/" title="Tunisia: Like you’ve never seen before" kind={['Film', tn.runtime].filter(Boolean).join(', ')}
-          image={tn.card!.image} alt={tn.card!.alt} preview={tn.card!.preview} />
+          image={tn.card!.image} alt={tn.card!.alt} loop={tn.card!.loop} />
       </div>
       <div class="f-b">
         <FilmCard href="/films/blue-future/" title="Blue Future" partner="WWF" kind={['Documentary', bf.runtime].filter(Boolean).join(', ')} year={bf.year}

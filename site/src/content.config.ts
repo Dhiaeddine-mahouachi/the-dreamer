@@ -43,7 +43,7 @@ const films = defineCollection({
       ratio: z.enum(['16x9', '4x5', 'scope']).default('16x9'),
       caption: z.string().optional(),
     }),
-    card: z.object({ image: z.string(), alt: z.string(), preview: z.string().optional() }).optional(),
+    card: z.object({ image: z.string(), alt: z.string(), preview: z.string().optional(), loop: z.string().optional() }).optional(),
     stills: z.array(still).default([]),
     credits: z.array(credit).default([]),
     sources: z.array(z.url()).default([]),

@@ -394,3 +394,6 @@ Client request: upgrade most videos, make the backgrounds match, and stop the sa
   70 s, 1280×720), remuxed with faststart, unchanged otherwise. Produced by WWF with the COGITO project (same trailer
   as YouTube OyaSu8oF-D8). `trailer-poster.jpg` is the frame at 0:03; `preview-960.mp4` is its first 14 s, silent,
   for the card hover preview.
+- `site/public/media/films/tunisia/card-loop.mp4` and `card-poster.jpg`: the owner-supplied 90 s cut of the Tunisia
+  film ("Video Project 32.mp4", 1920×1080), cropped 4:5 from the centre (738×922 from 591,52, which also drops the
+  letterbox, logo and place names), 720×900, silent. Plays by itself on the homepage Tunisia card.

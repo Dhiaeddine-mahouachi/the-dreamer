@@ -3,16 +3,19 @@ import { responsive } from '../lib/img';
 /** Film card. Caption: title in the serif with partners beneath it, type and year set as metadata on the right. */
 interface Props {
   href: string; title: string; image: string; alt?: string; partner?: string; year?: number | string;
-  kind?: string; preview?: string; size?: 'lg' | 'md' | 'sm'; ratio?: 'scope' | '16x9' | '4x5'; trim?: boolean; sizes?: string; eager?: boolean;
+  kind?: string; preview?: string;
+  /** A silent clip that plays by itself while the card is in view (instead of the hover preview). */
+  loop?: string; size?: 'lg' | 'md' | 'sm'; ratio?: 'scope' | '16x9' | '4x5'; trim?: boolean; sizes?: string; eager?: boolean;
 }
-const { href, title, image, alt = '', partner, year, kind, preview, size = 'md', ratio = '16x9', trim = false, eager = false,
+const { href, title, image, alt = '', partner, year, kind, preview, loop, size = 'md', ratio = '16x9', trim = false, eager = false,
   sizes = size === 'lg' ? '100vw' : '(max-width: 880px) 100vw, 60vw' } = Astro.props;
 const r = responsive(image);
 ---
 <a class:list={['film', `film--${size}`]} href={href} data-film>
   <div class:list={['frame', `r-${ratio}`, { trim }]} data-reveal-image={eager ? undefined : ''}>
     <img src={image} srcset={r.srcset} sizes={sizes} width={r.width} height={r.height} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
-    {preview && <video muted playsinline loop preload="none" data-preview={preview} aria-hidden="true"></video>}
+    {loop ? <video class="auto" muted playsinline loop preload="none" data-autoplay-visible data-src={loop} aria-hidden="true"></video>
+      : preview && <video muted playsinline loop preload="none" data-preview={preview} aria-hidden="true"></video>}
   </div>
   <div class="cap">
     <p class="title">
@@ -26,7 +29,8 @@ const r = responsive(image);
   .frame img { transition: transform 1.2s var(--ease), opacity var(--t-reveal); }
   .frame video { position: absolute; inset: 0; opacity: 0; transition: opacity 500ms var(--ease); }
   .film:hover .frame:not(.trim) img { transform: scale(1.02); }
-  .film.is-previewing video { opacity: 1; }
+  .film.is-previewing video, .frame video.auto.is-playing { opacity: 1; }
+  .frame video.auto { width: 100%; height: 100%; object-fit: cover; }
   .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-top: 14px; border-top: 1px solid var(--ink-2); }
   .title { display: grid; gap: 4px; }
   .t { color: var(--stone); font-family: var(--serif); font-size: var(--fs-h3); line-height: 1.25; transition: color var(--t-fast); }
