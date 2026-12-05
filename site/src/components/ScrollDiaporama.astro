@@ -164,40 +164,4 @@ const { chapters } = Astro.props as Props;
   }
 </script>
 
-<style is:global>
- .diaporama {
-  padding-block: clamp(38px, 6vw, 90px) clamp(72px, 9vw, 144px);
-  scroll-margin-top: 80px;
-  .introduction { display: flex; gap: 20px var(--gutter); align-items: baseline; justify-content: space-between; flex-wrap: wrap; margin-bottom: clamp(24px, 4vw, 56px); }
-  .chapters { display: flex; flex-wrap: wrap; gap: 12px 24px; }
-  .chapters a { color: var(--stone); font-size: .875rem; text-underline-offset: .35em; }
-  .chapters a:hover, .chapters a[aria-current] { color: var(--olive); text-decoration: underline; }
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 36px; }
-  .step { scroll-margin-top: 88px; }
-  figure { margin: 0; display: grid; gap: 16px; }
-  figure > img, figure > video { display: block; width: 100%; height: auto; }
-  .chapter-media { position: relative; isolation: isolate; width: min(100%, calc(78svh * 9 / 16)); aspect-ratio: var(--chapter-ratio, 9 / 16); margin-inline: auto; overflow: hidden; background: var(--ink-0); }
-  .chapter-media > img, .chapter-media > video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
-  .chapter-media > video { opacity: 0; }
-  .chapter-media > video.has-frame { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { .chapter-media > video { opacity: 0; } }
-  figcaption { display: grid; gap: 9px; }
-  .sequence { margin-bottom: 28px; }
-  .stage { display: none; }
-  &.is-sticky {
-    .sequence { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); gap: var(--gutter); }
-    .steps { gap: 0; }
-    .stage { display: block; position: sticky; align-self: start; top: max(76px, 12svh); aspect-ratio: 16 / 10; max-height: 73svh; overflow: hidden; background: var(--ink-1); }
-    .step { display: grid; align-items: center; min-height: 62svh; border-top: 1px solid var(--ink-2); }
-    .step:last-child { border-bottom: 1px solid var(--ink-2); }
-    figure > img, figure > video, .chapter-media { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
-  }
-  .stage img, .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .42s var(--ease); }
-  .stage video { object-fit: contain; background: var(--ink-0); }
-  .stage img.is-active, .stage video.is-active { opacity: 1; }
-  @media (max-width: 640px) {
-    .chapters { gap: 8px 16px; }
-    .chapters a { padding-block: 7px; }
-  }
- }
-</style>
+
