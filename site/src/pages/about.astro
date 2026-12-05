@@ -5,7 +5,6 @@
  * (2014 start, the company); see source/CONTENT_SOURCES.md. The one quote is verbatim from Arab News, with a translation.
  */
 import Base from '../layouts/Base.astro';
-import SplitFrame from '../components/SplitFrame.astro';
 import SoundButton from '../components/SoundButton.astro';
 import Diptych from '../components/Diptych.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
@@ -13,18 +12,34 @@ import { talks, press, awards, timeline } from '../data/site';
 import { responsive } from '../lib/img';
 import { info } from '../lib/info';
 const still = responsive('/assets/documentaries-poster.jpg');
+const openingFilm = responsive('/media/about/this-is-tunisia-720.jpg');
 const sil = responsive('/assets/photography/526285315.jpg');
 ---
 <Base title="About" image="/media/og/about.jpg" type="profile" current="/about/" overlayHeader
   description="Rabii Ben Brahim, The Dreamer: a Tunisian filmmaker and photographer drawing attention to his country’s natural and cultural heritage.">
 
-  <section class="wrap opening">
-    <!-- Owner-supplied "This is Tunisia" film (Dec 2026), whole and with its sound (opt-in). -->
-    <SplitFrame reverse big eager video="/media/about/this-is-tunisia-720.mp4" poster="/media/about/this-is-tunisia-720.jpg"
-      alt="Rabii sits on a rock under the title This is Tunisia as a drone takes off, then a red sunset over hills, a turquoise sea below cliffs, an amphitheatre from above, a desert road, boats on a lagoon and a lighthouse" caption="This is Tunisia. A film by The Dreamer; press the speaker for sound." sound>
-      <h1 class="display">Rabii Ben Brahim</h1>
+  <section class="about-hero" aria-labelledby="about-title">
+    <img class="about-backdrop" src="/assets/documentaries-poster.jpg" srcset={still.srcset} width={still.width} height={still.height} sizes="100vw"
+      alt="A man in a camouflage jacket sits on the bow of a boat, looking towards a forested coast" fetchpriority="high" loading="eager" decoding="async" />
+    <div class="wrap about-hero-copy">
+      <h1 class="display" id="about-title">Rabii Ben Brahim</h1>
       <p class="dek">Filmmaker and photographer, known as The Dreamer. His films and photographs draw attention to Tunisia’s natural and cultural heritage.</p>
-    </SplitFrame>
+      <p class="caption about-credit">On the bow, the coast ahead.</p>
+    </div>
+  </section>
+
+  <section class="section--tight wrap opening">
+    <!-- Preserve the original owner-supplied film below the new photo hero. -->
+    <figure class="opening-film">
+      <div class="frame r-9x16" data-reveal-image data-sv>
+        <img src="/media/about/this-is-tunisia-720.jpg" srcset={openingFilm.srcset} width={openingFilm.width} height={openingFilm.height}
+          sizes="(max-width: 880px) 100vw, 40vw" alt="" loading="lazy" decoding="async" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/about/this-is-tunisia-720.mp4"
+          aria-label="Rabii sits on a rock under the title This is Tunisia as a drone takes off, then a red sunset over hills, a turquoise sea below cliffs, an amphitheatre from above, a desert road, boats on a lagoon and a lighthouse"></video>
+        <SoundButton />
+      </div>
+      <figcaption class="caption">This is Tunisia. A film by The Dreamer; press the speaker for sound.</figcaption>
+    </figure>
   </section>
 
   <section class="section wrap chapters">
@@ -57,11 +72,7 @@ const sil = responsive('/assets/photography/526285315.jpg');
     </ol>
   </section>
 
-  <figure class="wide-still">
-    <img src="/assets/documentaries-poster.jpg" srcset={still.srcset} width={still.width} height={still.height} sizes="100vw"
-      alt="A man in a camouflage jacket sits on the bow of a boat, looking towards a forested coast" loading="lazy" decoding="async" />
-    <figcaption class="caption wrap">On the bow, the coast ahead.</figcaption>
-  </figure>
+
 
   <section class="section wrap said">
     <blockquote>
@@ -147,8 +158,14 @@ const sil = responsive('/assets/photography/526285315.jpg');
   .timeline a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); }
   .timeline a:hover { color: var(--olive); }
   @media (max-width: 880px) { .timeline h2, .timeline ol { grid-column: 1 / -1; } .timeline li { grid-template-columns: 1fr; } }
-  .opening { padding-top: calc(76px + clamp(40px, 7vh, 96px)); }
-  .opening .display { max-width: 9ch; }
+  .about-hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 94svh; background: var(--ink-0); overflow: hidden; }
+  .about-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -2; }
+  .about-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(8 10 9 / .86), rgb(8 10 9 / .25) 47%, transparent 75%); }
+  .about-hero-copy { position: relative; width: 100%; display: grid; gap: 18px; padding-top: 120px; padding-bottom: clamp(48px, 8svh, 100px); }
+  .about-hero-copy .dek { max-width: 42ch; color: var(--stone); text-shadow: 0 1px 8px #080a09; }
+  .about-credit { color: var(--stone-dim); }
+  .opening-film { margin: 0 auto; width: min(100%, 440px, calc(78svh * 9 / 16)); display: grid; gap: 14px; }
+  @media (max-width: 880px) { .about-hero { min-height: 88svh; } .about-hero-copy { padding-bottom: 48px; } }
   .chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px) var(--gutter); }
   .chapter { display: grid; gap: 20px; align-content: start; justify-items: start; padding-top: 24px; border-top: 1px solid var(--ink-2); }
   .chapter .h1 { font-size: var(--fs-h2); }
@@ -171,8 +188,6 @@ const sil = responsive('/assets/photography/526285315.jpg');
   .recog-list a { display: grid; gap: 6px; padding: 18px 0 22px; border-top: 1px solid var(--ink-2); }
   .recog-list a:hover .h3 { color: var(--olive); }
   .block-label { margin-bottom: 28px; }
-  .wide-still { margin: var(--section) 0 0; display: grid; gap: 14px; }
-  .wide-still img { width: 100%; height: auto; max-height: 86vh; object-fit: cover; }
   @media (max-width: 880px) {
     .chapters, .recog-list { grid-template-columns: 1fr; }
     .mission-photo, .mission-text, .recog-head, .recog-list { grid-column: 1 / -1; }
