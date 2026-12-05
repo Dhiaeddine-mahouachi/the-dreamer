@@ -9,7 +9,7 @@ import Base from '../layouts/Base.astro';
 import HeroFilm from '../components/HeroFilm.astro';
 import ClipRow from '../components/ClipRow.astro';
 import FilmCard from '../components/FilmCard.astro';
-import YouTubeFacade from '../components/YouTubeFacade.astro';
+import FilmPlayer from '../components/FilmPlayer.astro';
 import SoundButton from '../components/SoundButton.astro';
 import { partners } from '../data/site';
 import { getEntry } from 'astro:content';
@@ -68,26 +68,27 @@ const latest = (await allStories()).slice(0, 2);
     ]} />
   </section>
 
-  <!-- 3. Films -->
-  <section class="section--tight wrap">
-    <header class="sec-head">
+  <!-- 3. Films: Wildlife Wonders full width, playing muted by itself; Tunisia and Blue Future below. -->
+  <section class="section--tight films-sec">
+    <header class="wrap sec-head">
       <h2 class="display">Films</h2>
       <a class="link" href="/films/">All films</a>
     </header>
-    <div class="films">
-      <div class="f-feature">
-        <!-- TODO(client): confirm this film's year. Title verified from YouTube (OtJVufo3IrA). -->
-        <YouTubeFacade id="OtJVufo3IrA" title="Tunisia: Like you’ve never seen before" poster="/media/films/tunisia/frame-09.jpg"
-          sizes="(max-width: 880px) 100vw, 90vw" />
-        <p class="caption f-cap"><a class="link" href="/films/tunisia/">Tunisia: Like you’ve never seen before</a> {['Film', tn.runtime].filter(Boolean).join(', ')}. On The Dreamer’s YouTube channel.</p>
-      </div>
+    <div class="f-feature">
+      <!-- Owner-supplied copy of the full film (26 min 44 s). Opens muted on its title sequence (1:37). -->
+      <FilmPlayer src="/media/films/wildlife-wonders/film-720.mp4" poster="/media/films/wildlife-wonders/poster.jpg" start={97.5}
+        label="Wildlife Wonders, the full documentary, with English subtitles" sizes="100vw" />
+      <p class="wrap caption f-cap"><a class="link" href="/films/wildlife-wonders/">Wildlife Wonders</a>: {ww.subtitle}. {ww.logline} {['Documentary', ww.runtime, ww.year].filter(Boolean).join(', ')}. The full film, with English subtitles. Sound is off until you turn it on in the player.</p>
+    </div>
+    <div class="wrap films">
       <div class="f-a">
-        <FilmCard ratio="4x5" href="/films/wildlife-wonders/" title="Wildlife Wonders" kind={['Documentary', ww.runtime].filter(Boolean).join(', ')} year={ww.year}
-          image="/media/films/wildlife-wonders-otter.jpg" alt="An otter looks out from dark water among reeds" />
+        <!-- TODO(client): confirm this film's year. Title verified from YouTube (OtJVufo3IrA). -->
+        <FilmCard ratio="4x5" href="/films/tunisia/" title="Tunisia: Like you’ve never seen before" kind={['Film', tn.runtime].filter(Boolean).join(', ')}
+          image={tn.card!.image} alt={tn.card!.alt} preview={tn.card!.preview} />
       </div>
       <div class="f-b">
         <FilmCard href="/films/blue-future/" title="Blue Future" partner="WWF" kind={['Documentary', bf.runtime].filter(Boolean).join(', ')} year={bf.year}
-          image="/media/films/blue-future-yt.jpg" alt="Blue Future poster: a profile silhouette filled with sea" />
+          image={bf.card!.image} alt={bf.card!.alt} preview={bf.card!.preview} />
       </div>
     </div>
   </section>
@@ -198,8 +199,8 @@ const latest = (await allStories()).slice(0, 2);
 <style>
   .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: clamp(32px, 4vw, 56px); border-top: 1px solid var(--ink-2); padding-top: 24px; }
 
-  .films { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) var(--gutter); }
-  .f-feature { grid-column: 1 / -1; display: grid; gap: 14px; }
+  .films { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) var(--gutter); margin-top: clamp(48px, 6vw, 96px); }
+  .f-feature { display: grid; gap: 14px; }
   .f-a { grid-column: 1 / span 4; }
   .f-b { grid-column: 6 / -1; align-self: end; }
 

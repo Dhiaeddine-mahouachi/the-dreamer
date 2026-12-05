@@ -8,6 +8,7 @@ import Base from '../../layouts/Base.astro';
 import HeroFilm from '../../components/HeroFilm.astro';
 import FilmHeroFramed from '../../components/FilmHeroFramed.astro';
 import YouTubeFacade from '../../components/YouTubeFacade.astro';
+import FilmPlayer from '../../components/FilmPlayer.astro';
 import KeepExploring from '../../components/KeepExploring.astro';
 import { relatedForFilm } from '../../lib/related';
 import { allStories } from '../../lib/stories';
@@ -53,9 +54,9 @@ const portrait = d.stills.length > 0 && (responsive(d.stills[0].src).height ?? 0
 const nextImg = next.data.card ?? (next.data.hero.image ? { image: next.data.hero.image, alt: next.data.hero.alt } : undefined);
 const nr = nextImg ? responsive(nextImg.image) : undefined;
 // Framed films with a YouTube video: the player is the title-page image (key art = poster, never shown twice).
-const playerInHero = d.hero.mode === 'framed' && !!d.youtube && !d.hero.video;
+const playerInHero = d.hero.mode === 'framed' && (!!d.youtube || !!d.player) && !d.hero.video;
 const watchHref = d.youtube && !playerInHero ? '#watch' : undefined;
-const watchCaption = d.youtube && `${d.youtube.label === 'Watch the trailer' ? 'Trailer' : 'Full film'}, published on YouTube by ${d.youtube.channel}. Plays with sound when you press play.`;
+const watchCaption = d.player ? `${d.player.kind}, by ${d.player.by}. It plays muted by itself; sound and full screen are in the player.` : d.youtube && `${d.youtube.label === 'Watch the trailer' ? 'Trailer' : 'Full film'}, published on YouTube by ${d.youtube.channel}. Plays with sound when you press play.`;
 const ogImage = `/media/og/film-${film.id}.jpg`;
 // Meta description (AUDIT step 91): the logline plus the facts we have, never padded with claims.
 const description = [d.logline, [typeLabel[d.type], d.year, d.runtime].filter(Boolean).join(', ') + '.',
@@ -93,7 +94,10 @@ const nextMeta = [typeLabel[next.data.type], next.data.year, next.data.runtime].
     <FilmHeroFramed kicker={kicker} title={d.title} subtitle={d.subtitle} dek={d.logline}
       image={d.hero.image} alt={d.hero.alt} video={d.hero.video} ratio={d.hero.ratio} caption={playerInHero ? watchCaption : d.hero.caption}
       watch={watchHref} stacked={thin}>
-      {playerInHero && d.youtube && (
+      {playerInHero && d.player && (
+        <FilmPlayer slot="player" eager src={d.player.src} poster={d.player.poster} label={d.player.label} start={d.player.start} sizes="(max-width: 880px) 100vw, 55vw" />
+      )}
+      {playerInHero && !d.player && d.youtube && (
         <YouTubeFacade slot="player" eager id={d.youtube.id} title={fullTitle(film)} poster={d.youtube.poster}
           label={d.youtube.label === 'Watch the trailer' ? 'Play trailer' : 'Play film'} />
       )}

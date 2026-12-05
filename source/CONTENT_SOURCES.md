@@ -381,3 +381,16 @@ Client request: upgrade most videos, make the backgrounds match, and stop the sa
   closing fieldwork shots of people (brand logos on clothing). 720×1280 with the film's sound, opt-in via the sound
   button (shown on phones only, since the desktop loop is silent). TODO(client): the phone film's title.
 - The source films are not committed (79 MB and 224 MB).
+
+## 2026-12-05 — Wildlife Wonders full film and Blue Future trailer (owner-supplied)
+
+- `media/films/wildlife-wonders/film-720.mp4`: the full documentary "Wildlife Wonders Tunisia: The Fight to Save It"
+  (owner-supplied MP4, 1280×720, 26:44, burned-in English subtitles and "The Dreamer" logo), re-encoded H.264 CRF 26
+  + AAC 96k with faststart. Over 50 MB, so it is committed as parts under `.media-parts/media/films/wildlife-wonders/`
+  and rebuilt by `scripts/assemble-media.py` (checksummed in `scripts/media-manifest.json`). On the homepage it plays
+  muted when in view, opening at 1:37.5 (the title sequence); the reader can rewind, unmute or go full screen.
+  `poster.jpg` is the frame at 1:37.6. The runtime is still not shown on the site (see the film's TODO).
+- `site/public/media/films/blue-future/trailer.mp4`: the owner-supplied English trailer (BLUE_FUTURE_TRAILER_ENGLISH.mp4,
+  70 s, 1280×720), remuxed with faststart, unchanged otherwise. Produced by WWF with the COGITO project (same trailer
+  as YouTube OyaSu8oF-D8). `trailer-poster.jpg` is the frame at 0:03; `preview-960.mp4` is its first 14 s, silent,
+  for the card hover preview.

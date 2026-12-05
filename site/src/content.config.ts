@@ -31,6 +31,8 @@ const films = defineCollection({
       label: z.string().default('Watch the film'),
       poster: z.string().optional(),
     }).optional(),
+    // A self-hosted copy supplied by the owner (FilmPlayer.astro): replaces the YouTube embed on the film page.
+    player: z.object({ src: z.string(), poster: z.string(), label: z.string(), kind: z.enum(['Trailer', 'Full film']), by: z.string(), start: z.number().optional() }).optional(),
     hero: z.object({
       mode: z.enum(['full', 'framed']),
       image: z.string().optional(),

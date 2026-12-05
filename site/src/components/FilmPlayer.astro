@@ -1,0 +1,17 @@
+---
+/** A self-hosted film or trailer: starts muted by itself when it scrolls into view (never under reduced motion or on a
+ *  slow connection; see site.ts), with the browser's own controls for sound, seeking and full screen.
+ *  `start` opens it at a given second (a media fragment), e.g. on the title sequence instead of a dark first shot. */
+import { responsive } from '../lib/img';
+interface Props { src: string; poster: string; label: string; start?: number; sizes?: string; eager?: boolean }
+const { src, poster, label, start, sizes = '(max-width: 880px) 100vw, 90vw', eager = false } = Astro.props;
+const p = responsive(poster);
+---
+<div class="player frame r-16x9">
+  <img src={poster} srcset={p.srcset} sizes={sizes} width={p.width} height={p.height} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <video class="over" muted playsinline controls preload="none" data-autoplay-visible data-src={start ? `${src}#t=${start}` : src} aria-label={label}></video>
+</div>
+<style>
+  .player { background: var(--ink-0); }
+  .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: transparent; }
+</style>

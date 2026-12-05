@@ -6,6 +6,8 @@ role: Co-filmmaker
 partners: [WWF, COGITO]
 logline: Three Mediterranean stories about sustainable work tied to the sea, including Rania’s story in Tunisia.
 youtube: { id: OyaSu8oF-D8, channel: WWF Mediterranean, label: Watch the trailer, poster: /media/films/blue-future-yt.jpg }
+# Owner-supplied English trailer (BLUE_FUTURE_TRAILER_ENGLISH.mp4, 70 s), the same trailer as the YouTube link.
+player: { src: /media/films/blue-future/trailer.mp4, poster: /media/films/blue-future/trailer-poster.jpg, label: 'Blue Future, the English trailer', kind: Trailer, by: 'WWF Mediterranean and the COGITO project' }
 hero:
   mode: framed
   image: /media/films/blue-future-yt.jpg
@@ -13,8 +15,9 @@ hero:
   ratio: 16x9
   caption: Poster.
 card:
-  image: /media/films/blue-future-yt.jpg
-  alt: Blue Future poster, a profile silhouette filled with sea
+  image: /media/films/blue-future/trailer-poster.jpg
+  alt: Waves breaking on a rocky shore, seen from directly above. Frame from the trailer.
+  preview: /media/films/blue-future/preview-960.mp4
 credits:
   - { role: Filmmaker, name: Ante Gugić }
   - { role: Filmmaker, name: Rabii Ben Brahim }

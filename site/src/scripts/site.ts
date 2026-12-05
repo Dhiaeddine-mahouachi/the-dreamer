@@ -168,9 +168,17 @@ if (hero && auto) {
 const vis = new IntersectionObserver((entries) => {
   for (const e of entries) {
     const v = e.target as HTMLVideoElement;
-    if (e.isIntersecting) { load(v); v.play().catch(() => {}); } else if (v.muted) v.pause();
+    if (e.isIntersecting) { if (v.paused && !v.dataset.userPaused) { load(v); v.play().catch(() => {}); } }
+    else if ((v.muted || v.controls) && !v.paused) { v.dataset.autoPause = '1'; v.pause(); }
   }
 }, { threshold: 0.35 });
+// Films with controls (FilmPlayer.astro) get their source at once, so play works even when nothing autoplays;
+// preload="none" keeps the browser from downloading until it plays. A reader's own pause is respected.
+document.querySelectorAll<HTMLVideoElement>('video[controls][data-src]').forEach((v) => {
+  load(v);
+  v.addEventListener('pause', () => { if (v.dataset.autoPause) delete v.dataset.autoPause; else if (!v.ended) v.dataset.userPaused = '1'; });
+  v.addEventListener('play', () => { delete v.dataset.userPaused; });
+});
 // Start clips only after the page has loaded, so they never compete with the first paint.
 if (auto) {
   const watch = () => document.querySelectorAll('video[data-autoplay-visible]').forEach((v) => vis.observe(v));
