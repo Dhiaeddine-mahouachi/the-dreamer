@@ -110,6 +110,7 @@ const firstRows: Record<string, number> = { savannah: 9, 'small-lives': 6, 'peop
 </Base>
 
 <script>
+  import { ui } from '../lib/locale';
   const sel = document.querySelector<HTMLSelectElement>('[data-species-filter]');
   const fromUrl = new URLSearchParams(location.search).get('species');
   sel?.addEventListener('change', () => {
@@ -129,7 +130,7 @@ const firstRows: Record<string, number> = { savannah: 9, 'small-lives': 6, 'peop
     const more = sec.querySelectorAll('li[data-more]').length, all = sec.querySelectorAll('li[data-species]').length;
     if (!more) return;
     sec.classList.add('collapsed');
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn show-all'; b.textContent = `Show all ${all} photographs`;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn show-all'; b.textContent = ui('Show all {count} photographs', { count: all });
     b.addEventListener('click', () => { sec.classList.remove('collapsed'); b.remove(); });
     sec.querySelector('.grid')?.after(b);
   });

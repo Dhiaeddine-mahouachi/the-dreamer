@@ -1,9 +1,22 @@
 // The Dreamer — small progressive-enhancement layer. Every feature works (or degrades) without it.
 import './bag';
 import { nav } from '../data/nav';
+import { locale, localPath, ui } from '../lib/locale';
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const narrow = window.matchMedia('(max-width: 880px)').matches;
 document.documentElement.classList.add('js');
+const languageLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[hreflang]'));
+const updateLanguageLink = (link: HTMLAnchorElement) => {
+  const target = new URL(link.href);
+  target.search = location.search;
+  target.hash = location.hash;
+  link.href = target.href;
+};
+languageLinks.forEach((link) => {
+  updateLanguageLink(link);
+  link.addEventListener('click', () => updateLanguageLink(link));
+});
+window.addEventListener('hashchange', () => languageLinks.forEach(updateLanguageLink));
 
 // Reveal once on scroll
 const io = new IntersectionObserver((entries) => {
@@ -102,13 +115,14 @@ const MENU_CSS = `
 #mobile-nav .m-sub a{display:block;padding:9px 0;font-family:var(--sans);font-size:1.0625rem;line-height:1.3;color:var(--stone)}
 #mobile-nav .m-sub a::after{display:none}
 @media (prefers-reduced-motion:reduce){.site-header .nav-panel,.site-header .nav-panel-l li{transition:none!important}}`;
-const link = (label: string, href: string) => { const a = document.createElement('a'); a.href = href; a.textContent = label; return a; };
+const link = (label: string, href: string) => { const a = document.createElement('a'); a.href = localPath(href); a.textContent = ui(label); return a; };
 let menusBuilt = false;
 const buildMenus = () => {
   if (menusBuilt) return; menusBuilt = true;
   const st = document.createElement('style'); st.textContent = MENU_CSS; document.head.append(st);
   for (const { href, label, items } of nav) {
-    const li = document.querySelector(`.has-sub .top[href="${href}"]`)?.closest('.has-sub');
+    const localizedHref = localPath(href);
+    const li = document.querySelector(`.has-sub .top[href="${localizedHref}"]`)?.closest('.has-sub');
     if (li) {
       const panel = document.createElement('div'); panel.className = 'nav-panel';
       const inner = document.createElement('div'); inner.className = 'wrap nav-panel-in';
@@ -117,7 +131,7 @@ const buildMenus = () => {
       items.forEach(([l, h], i) => { const it = document.createElement('li'); it.style.setProperty('--i', String(i)); it.append(link(l, h)); ul.append(it); });
       inner.append(t, ul); panel.append(inner); li.append(panel);
     }
-    const m = document.querySelector<HTMLElement>(`#mobile-nav .m-sub[data-sub="${href}"]`);
+    const m = document.querySelector<HTMLElement>(`#mobile-nav .m-sub[data-sub="${localizedHref}"]`);
     if (m) m.replaceChildren(...items.map(([l, h]) => { const it = document.createElement('li'); it.append(link(l, h)); return it; }));
   }
 };
@@ -133,7 +147,7 @@ const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu]');
 const mobileNav = document.getElementById('mobile-nav');
 const setMenu = (open: boolean) => {
   if (!menuBtn) return;
-  menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? 'Close' : 'Menu';
+  menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = ui(open ? 'Close' : 'Menu');
   if (mobileNav) mobileNav.hidden = !open;
   document.documentElement.classList.toggle('menu-open', open);
   header?.classList.toggle('is-solid', open || window.scrollY > window.innerHeight * 0.6);
@@ -168,7 +182,7 @@ if (hero && motionButton) {
   let wantsMotion = auto;
   let visible = true;
   const updateLabel = () => {
-    motionButton.textContent = hero.paused ? 'Play background video' : 'Pause background video';
+    motionButton.textContent = ui(hero.paused ? 'Play background video' : 'Pause background video');
   };
   const syncPlayback = () => {
     if (wantsMotion && visible && !document.hidden) {
@@ -233,7 +247,7 @@ const loud = new Set<HTMLVideoElement>();
 const setSound = (v: HTMLVideoElement, on: boolean) => {
   v.muted = !on;
   const b = v.closest('[data-sv]')?.querySelector<HTMLButtonElement>('[data-sound]');
-  if (b) { b.setAttribute('aria-pressed', String(on)); b.querySelector('[data-snd-label]')!.textContent = on ? 'Sound on' : 'Sound off'; }
+  if (b) { b.setAttribute('aria-pressed', String(on)); b.querySelector('[data-snd-label]')!.textContent = ui(on ? 'Sound on' : 'Sound off'); }
   if (on) loud.add(v); else { loud.delete(v); if (!auto) v.pause(); }
 };
 const away = new IntersectionObserver((entries) => {
@@ -315,7 +329,7 @@ if (dlg) {
     // Facts
     const facts = q('facts'); facts.replaceChildren();
     const row = (label: string, ...val: (Node | string)[]) => {
-      const dd = el('dd'); dd.append(...val); facts.append(el('dt', label), dd);
+      const dd = el('dd'); dd.append(...val); facts.append(el('dt', ui(label)), dd);
     };
     if (d.common) {
       const name = d.speciesHref ? link(d.common, d.speciesHref) : el('span', d.common);
@@ -325,33 +339,35 @@ if (dlg) {
       const s = el('span', '', { class: 'iucn' });
       const b = el('b', d.iucn); b.style.background = IUCN_COLOR[d.iucn] ?? '#999';
       s.append(b, el('span', d.iucnLabel ?? ''));
-      row('Red List', s, ...(d.iucnUrl ? [link('IUCN assessment', d.iucnUrl)] : []));
+      row('Red List', s, ...(d.iucnUrl ? [link(ui('IUCN assessment'), d.iucnUrl)] : []));
     }
     if (d.group) row('Group', d.group);
-    if (d.withheld) row('Place', 'Withheld to protect the animal');
+    if (d.withheld) row('Place', ui('Withheld to protect the animal'));
     else if (d.place) row('Place', d.place);
     if (d.film) row('Film', d.filmHref ? link(d.film, d.filmHref) : d.film, ...(d.filmYear ? [el('span', d.filmYear)] : []));
     if (d.series && d.seriesHref) row('Series', link(d.series, d.seriesHref));
     if (d.w && d.h) {
       const w = +d.w, h = +d.h;
-      row('Image', `${w.toLocaleString('en')} × ${h.toLocaleString('en')} px`, el('span', `${d.ratio}, ${w > h * 1.05 ? 'landscape' : h > w * 1.05 ? 'portrait' : 'square'} · ${((w * h) / 1e6).toFixed(1)} megapixels`));
+      const orientation = ui(w > h * 1.05 ? 'landscape' : h > w * 1.05 ? 'portrait' : 'square');
+      const megapixels = ui('{count} megapixels', { count: ((w * h) / 1e6).toFixed(1) });
+      row('Image', `${w.toLocaleString(locale())} × ${h.toLocaleString(locale())} px`, el('span', `${d.ratio}, ${orientation} · ${megapixels}`));
     }
     // Colours measured from the file
     const col = q('colors'); col.replaceChildren();
     const cs = (d.colors ?? '').split(',').filter(Boolean);
     if (cs.length) {
-      const sw = el('div', '', { class: 'sw', role: 'img', 'aria-label': `Main colours: ${cs.join(', ')}` });
+      const sw = el('div', '', { class: 'sw', role: 'img', 'aria-label': ui('Main colours: {colours}', { colours: cs.join(', ') }) });
       const hx = el('div', '', { class: 'hex', 'aria-hidden': 'true' });
       cs.forEach((c) => { const s = el('span'); s.style.background = c; sw.append(s); hx.append(el('span', c)); });
-      col.append(el('p', 'Main colours', { class: 'meta' }), sw, hx);
+      col.append(el('p', ui('Main colours'), { class: 'meta' }), sw, hx);
     }
     // Actions
     const act = q('actions'); act.replaceChildren();
-    if (d.printHref) { const a = link('Order a print', d.printHref); a.className = 'solid'; act.append(a); }
-    if (d.moreHref && d.common && !location.search.includes(d.moreHref.split('?')[1] ?? '~')) act.append(link(`More: ${d.common}`, d.moreHref));
-    const copy = el('button', 'Copy link', { type: 'button' });
+    if (d.printHref) { const a = link(ui('Order a print'), d.printHref); a.className = 'solid'; act.append(a); }
+    if (d.moreHref && d.common && !location.search.includes(d.moreHref.split('?')[1] ?? '~')) act.append(link(ui('More: {name}', { name: d.common }), d.moreHref));
+    const copy = el('button', ui('Copy link'), { type: 'button' });
     copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(location.href); copy.textContent = 'Link copied'; } catch { copy.textContent = location.href; }
+      try { await navigator.clipboard.writeText(location.href); copy.textContent = ui('Link copied'); } catch { copy.textContent = location.href; }
     });
     act.append(copy);
     q('credit').textContent = d.credit ? `${d.credit}. © The Dreamer — Wild & Free.`.replace('..', '.') : '';
@@ -367,14 +383,15 @@ if (dlg) {
   });
   prev.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
-  dlg.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowLeft') step(-1); if (ev.key === 'ArrowRight') step(1); });
+  const direction = locale() === 'ar' ? -1 : 1;
+  dlg.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowLeft') step(-direction); if (ev.key === 'ArrowRight') step(direction); });
   dlg.addEventListener('click', (ev) => { if ((ev.target as Element).closest('[data-lightbox-close]')) dlg.close(); });
   // Swipe on the picture
   const stage = q('stage'); let x0 = 0, y0 = 0;
   stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   stage.addEventListener('touchend', (e) => {
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? direction : -direction);
   }, { passive: true });
   dlg.addEventListener('close', () => {
     if (/^#[pi]-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
@@ -392,8 +409,8 @@ if (dlg) {
 document.querySelectorAll<HTMLElement>('[data-yt]').forEach((el) => {
   el.querySelector('button')?.addEventListener('click', () => {
     const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1&rel=0&modestbranding=1`;
-    f.title = el.dataset.ytTitle ?? 'Film'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.src = `https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1&rel=0&modestbranding=1&hl=${locale()}&cc_lang_pref=${locale()}`;
+    f.title = el.dataset.ytTitle ?? ui('Film'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
     el.replaceChildren(f);
   }, { once: true });
 });

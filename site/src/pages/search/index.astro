@@ -47,14 +47,17 @@ const entries: Entry[] = [
   </section>
 </Base>
 <script>
+  import { ui } from '../../lib/locale';
   const q = document.querySelector<HTMLInputElement>('#q')!, count = document.querySelector('#count')!;
   const items = [...document.querySelectorAll<HTMLLIElement>('#results li')];
-  const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/ى/g, 'ي').toLowerCase();
   const hay = items.map((li) => fold(li.dataset.s ?? ''));
   const run = () => {
     const words = fold(q.value).split(/\s+/).filter(Boolean); let n = 0;
     items.forEach((li, i) => { const show = words.every((w) => hay[i].includes(w)); li.hidden = !show; if (show) n++; });
-    count.textContent = words.length ? (n ? `${n} ${n === 1 ? 'result' : 'results'}` : 'Nothing found. Try a place or an animal.') : `${items.length} entries`;
+    count.textContent = words.length
+      ? (n ? ui(n === 1 ? '{count} result' : '{count} results', { count: n }) : ui('Nothing found. Try a place or an animal.'))
+      : ui('{count} entries', { count: items.length });
   };
   const init = new URLSearchParams(location.search).get('q'); if (init) q.value = init;
   q.addEventListener('input', () => { run(); history.replaceState(null, '', q.value ? `?q=${encodeURIComponent(q.value)}` : location.pathname); });
