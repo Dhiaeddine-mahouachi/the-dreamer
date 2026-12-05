@@ -211,15 +211,34 @@ document.addEventListener('click', (e) => {
   setSound(v, on);
 });
 
-// Film card hover previews (desktop pointers only)
-if (!reduce && window.matchMedia('(hover: hover)').matches) {
+// Film card previews play (silent) while the card is well in view, on every device, so a "Preview" card is never
+// still; each pauses again when its card leaves the screen.
+if (!reduce && auto) {
+  const start = (card: HTMLElement, v: HTMLVideoElement) => {
+    if (!v.src) v.src = v.dataset.preview!;
+    v.play().then(() => card.classList.add('is-previewing')).catch(() => {});
+  };
+  const stop = (card: HTMLElement, v: HTMLVideoElement) => { card.classList.remove('is-previewing'); v.pause(); };
+  const inView = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = e.target as HTMLVideoElement; const card = v.closest<HTMLElement>('[data-film]')!;
+      if (e.isIntersecting) start(card, v); else stop(card, v);
+    }
+  }, { threshold: 0.6 });
   document.querySelectorAll<HTMLElement>('[data-film]').forEach((card) => {
     const v = card.querySelector<HTMLVideoElement>('video[data-preview]'); if (!v) return;
-    let t: number | undefined;
-    card.addEventListener('mouseenter', () => { t = window.setTimeout(() => {
-      if (!v.src) v.src = v.dataset.preview!; v.play().then(() => card.classList.add('is-previewing')).catch(() => {}); }, 250); });
-    card.addEventListener('mouseleave', () => { clearTimeout(t); card.classList.remove('is-previewing'); v.pause(); });
+    v.loop = true;
+    inView.observe(v);
   });
+}
+
+// Where the browser refuses to autoplay (battery or data saver), start the silent clips in view at the first touch.
+if (auto) {
+  const nudge = () => document.querySelectorAll<HTMLVideoElement>('video[data-autoplay-visible]').forEach((v) => {
+    const r = v.getBoundingClientRect();
+    if (v.paused && !v.dataset.userPaused && r.bottom > 0 && r.top < innerHeight) { load(v); v.play().catch(() => {}); }
+  });
+  ['pointerdown', 'touchstart', 'keydown'].forEach((e) => addEventListener(e, nudge, { once: true, passive: true }));
 }
 
 // Image viewer with data sheet (Lightbox.astro + src/lib/info.ts). DOM built with textContent only.

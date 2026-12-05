@@ -1,14 +1,16 @@
 ---
 /** Full-viewport opening. Video is muted + inline; poster is the LCP image and the reduced-motion fallback. */
 interface Props {
-  video?: string; videoMobile?: string; videoWebm?: string; videoMobileWebm?: string; poster: string; posterMobile?: string; posterAlt?: string;
+  video?: string; videoMobile?: string; videoWebm?: string; videoMobileWebm?: string;
+  /** A lighter copy (720p) for computers on a slow line, and to switch to when the full film stalls. */
+  videoLow?: string; poster: string; posterMobile?: string; posterAlt?: string;
   kicker?: string; title: string; dek?: string;
   primary?: { label: string; href: string; play?: boolean };
   credit?: string; height?: 'full' | 'tall';
   /** true: the video has sound everywhere; 'mobile': only the phone video has sound, so the button shows on phones only. */
   sound?: boolean | 'mobile';
 }
-const { video, videoMobile, videoWebm, videoMobileWebm, poster, posterMobile, posterAlt = '', kicker, title, dek, primary, credit, height = 'full', sound = false } = Astro.props;
+const { video, videoMobile, videoWebm, videoMobileWebm, videoLow, poster, posterMobile, posterAlt = '', kicker, title, dek, primary, credit, height = 'full', sound = false } = Astro.props;
 import SoundButton from './SoundButton.astro';
 import { responsive } from '../lib/img';
 const rp = responsive(poster);
@@ -23,8 +25,9 @@ const rm = posterMobile ? responsive(posterMobile) : undefined;
     {video && (
       <video data-hero-video muted playsinline loop preload="none" aria-hidden="true"
         data-src={video} data-src-mobile={videoMobile ?? video}
-        data-src-webm={videoWebm} data-src-mobile-webm={videoMobileWebm}></video>
+        data-src-webm={videoWebm} data-src-mobile-webm={videoMobileWebm} data-src-low={videoLow}></video>
     )}
+    {video && <span class="loadline" aria-hidden="true"><span></span></span>}
     {video && (
       /* Starts the film while the page is still arriving, not after the scripts (same rules as site.ts: never under
          reduced motion or on a slow connection; MP4 first, WebM only where MP4 cannot play). */
@@ -34,10 +37,31 @@ const rm = posterMobile ? responsive(posterMobile) : undefined;
         if (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ''))) return;
         var narrow = matchMedia('(max-width: 880px)').matches;
         var webm = v.canPlayType('video/mp4; codecs="avc1.640028"') === '' && v.canPlayType('video/webm; codecs="vp9"') !== '';
-        v.addEventListener('playing', function () { v.classList.add('is-playing'); }, { once: true });
+        // Computers on a line slower than about 8 Mbit/s start on the 720p copy.
+        var low = !narrow && !webm && d.srcLow && c && c.downlink && c.downlink < 8;
+        v.addEventListener('playing', function () { v.classList.add('is-playing'); v.closest('[data-hero]').classList.remove('is-waiting'); });
+        v.closest('[data-hero]').classList.add('is-starting');
         v.preload = 'auto';
-        v.src = narrow ? (webm && d.srcMobileWebm) || d.srcMobile || d.src : (webm && d.srcWebm) || d.src;
-        var p = v.play(); if (p) p.catch(function () {});
+        v.src = low ? d.srcLow : narrow ? (webm && d.srcMobileWebm) || d.srcMobile || d.src : (webm && d.srcWebm) || d.src;
+        var play = function () { var p = v.play(); if (p) p.catch(function () {}); };
+        play();
+        // If the film stops to buffer, show the loading line; if it stays stuck for over a second (or stalls a
+        // second time), carry on from the same moment with the 720p copy.
+        var stalls = 0, timer;
+        v.addEventListener('waiting', function () {
+          if (v.classList.contains('is-playing')) v.closest('[data-hero]').classList.add('is-waiting');
+          stalls++; clearTimeout(timer);
+          if (narrow || webm || !d.srcLow || v.src.indexOf(d.srcLow) > -1) return;
+          timer = setTimeout(function () {
+            if (v.readyState >= 3) return;
+            var t = v.currentTime; v.src = d.srcLow;
+            v.addEventListener('loadedmetadata', function () { v.currentTime = t; play(); }, { once: true });
+          }, stalls > 1 ? 0 : 1000);
+        });
+        v.addEventListener('canplay', function () { clearTimeout(timer); });
+        // Where the browser blocks autoplay (battery saver, data saver), start at the first touch, click or key.
+        var nudge = function () { if (v.paused) play(); };
+        ['pointerdown', 'touchstart', 'keydown'].forEach(function (e) { addEventListener(e, nudge, { once: true, passive: true }); });
       })();</script>
     )}
   </div>
@@ -66,6 +90,13 @@ const rm = posterMobile ? responsive(posterMobile) : undefined;
   /* watermark is cropped out of the encoded loop itself (see source/CONTENT_SOURCES.md) */
   .media video { opacity: 0; transition: opacity 0.5s var(--ease); }
   .media video.is-playing { opacity: 1; }
+  /* Loading line: runs along the foot of the film until it plays, and again whenever it stops to buffer. */
+  .loadline { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 2px; overflow: hidden; background: rgb(233 228 216 / 0.12);
+    opacity: 0; transition: opacity 0.4s; }
+  .loadline span { display: block; width: 30%; height: 100%; background: var(--olive); animation: hero-load 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+  .hero.is-starting .media video:not(.is-playing) ~ .loadline, .hero.is-waiting .loadline { opacity: 1; }
+  @keyframes hero-load { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+  @media (prefers-reduced-motion: reduce) { .loadline { display: none; } }
   .media::after { content: ''; position: absolute; inset: 0; background: var(--scrim-top), var(--scrim); }
   .hero--tall .media::after { background: var(--scrim-top), linear-gradient(to right, rgb(8 10 9 / 0.5), transparent 55%), var(--scrim); }
   .content { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);

@@ -46,6 +46,7 @@ const latest = (await allStories()).slice(0, 2);
        TODO(client): is this montage from a named film? If so, name it in the credit. -->
   <HeroFilm
     video="/media/hero/montage-1920.mp4"
+    videoLow="/media/hero/montage-1280.mp4"
     videoMobile="/media/hero/montage-phone-720.mp4"
     videoWebm="/media/hero/montage-1920.webm"
     videoMobileWebm="/media/hero/montage-phone-720.webm"
@@ -76,8 +77,8 @@ const latest = (await allStories()).slice(0, 2);
       <a class="link" href="/films/">All films</a>
     </header>
     <div class="f-feature">
-      <!-- Owner-supplied copy of the full film (26 min 44 s). Opens muted on its title sequence (1:37). -->
-      <FilmPlayer src="/media/films/wildlife-wonders/film-720.mp4" poster="/media/films/wildlife-wonders/poster.jpg" start={97.5}
+      <!-- Owner-supplied copy of the full film. Opens muted where the film page opens it (client request: 0:38). -->
+      <FilmPlayer src={ww.player!.src} poster={ww.player!.poster} start={ww.player!.start}
         label="Wildlife Wonders, the full documentary, with English subtitles" sizes="100vw" />
       <p class="wrap caption f-cap"><a class="link" href="/films/wildlife-wonders/">Wildlife Wonders</a>: {ww.subtitle}. {ww.logline} {['Documentary', ww.runtime, ww.year].filter(Boolean).join(', ')}. The full film, with English subtitles. Sound is off until you turn it on in the player.</p>
     </div>

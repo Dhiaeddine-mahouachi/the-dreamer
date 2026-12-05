@@ -1,14 +1,15 @@
 ---
 /**
  * Loading screen and page-to-page progress line.
- * First page of a visit: the mark and the name over ink, with a thin line that runs while the page loads, then the
- * whole screen lifts away. It never stays longer than 1.6 s, and later pages in the same visit skip it.
+ * Every page load: the mark and the name over ink, with a thin line that runs while the page loads, then the whole
+ * screen lifts away. It stays at least 0.45 s (so it never flickers) and never longer than 1.6 s (client request,
+ * Dec 2026: show it on every page, not only the first of a visit). Pages restored from the back/forward cache skip it.
  * Every link to another page of the site: a thin olive line runs along the top until the next page arrives.
  * Reduced motion: no movement, a plain fade.
  */
 ---
 <script is:inline>
-  try { if (!sessionStorage.getItem('td-seen')) { document.documentElement.classList.add('is-loading'); sessionStorage.setItem('td-seen', '1'); } } catch (e) {}
+  document.documentElement.classList.add('is-loading');
 </script>
 <div class="loader" aria-hidden="true">
   <div class="inner">
@@ -24,7 +25,7 @@
     var root = document.documentElement, t0 = Date.now();
     function done() {
       if (!root.classList.contains('is-loading')) return;
-      var wait = Math.max(0, 650 - (Date.now() - t0)); // long enough to read the name, never a stall
+      var wait = Math.max(0, 450 - (Date.now() - t0)); // long enough to see the mark, never a stall
       setTimeout(function () { root.classList.add('is-loaded'); setTimeout(function () { root.classList.remove('is-loading', 'is-loaded'); }, 900); }, wait);
     }
     if (root.classList.contains('is-loading')) {
@@ -57,7 +58,7 @@
     opacity: 0; animation: ld-in 0.8s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
   .loader .line { display: block; width: 120px; height: 1px; margin-top: 18px; background: rgb(233 228 216 / 0.14); overflow: hidden; }
   .loader .line span { display: block; height: 100%; width: 100%; background: var(--olive, #a3a86a); transform-origin: left; transform: scaleX(0);
-    animation: ld-run 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    animation: ld-run 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
   .navline { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 1001; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
   .navline span { display: block; height: 100%; background: var(--olive, #a3a86a); transform-origin: left; transform: scaleX(0); }
   html.is-navigating .navline { opacity: 1; }
