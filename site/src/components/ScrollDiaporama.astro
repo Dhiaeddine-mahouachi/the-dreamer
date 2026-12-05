@@ -159,7 +159,7 @@ const { chapters } = Astro.props as Props;
         const source = next.querySelector<HTMLVideoElement>('.chapter-video') ?? next.querySelector<HTMLImageElement>('img')!;
         frame = source.cloneNode() as HTMLImageElement | HTMLVideoElement;
         if (frame instanceof HTMLImageElement) { frame.loading = 'eager'; frame.alt = ''; }
-        else { frame.muted = true; frame.defaultMuted = true; frame.preload = 'metadata'; frame.classList.remove('chapter-video', 'has-frame'); frame.setAttribute('aria-hidden', 'true'); frame.src = frame.src.replace(/\.mp4$/, '-square.mp4'); frame.poster = frame.poster.replace(/\.jpg$/, '-square.jpg'); }
+        else { frame.muted = true; frame.defaultMuted = true; frame.preload = 'metadata'; frame.classList.remove('chapter-video', 'has-frame'); frame.setAttribute('aria-hidden', 'true'); }
         frame.style.objectPosition = next.querySelector('figure')!.style.getPropertyValue('--focal-point');
         stage.append(frame);
         frames.set(next, frame);
