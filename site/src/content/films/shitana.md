@@ -16,6 +16,14 @@ hero:
 card:
   image: /media/films/shitana/poster.jpg
   alt: A red earth path through green scrub, seen from the air. Film frame.
+  preview: /media/films/shitana/preview-960.mp4
+stills:
+  - { src: /media/films/shitana/frame-30.jpg, alt: 'A long sandy beach and dunes beside green water, seen from the air', caption: 'Dunes down to the sea. Film frame.', kind: film-frame }
+  - { src: /media/films/shitana/frame-15.jpg, alt: 'Two walkers on a sandy track through dense green scrub, seen from directly above', caption: 'A track through the scrub. Film frame.', kind: film-frame }
+  - { src: /media/films/shitana/frame-51.jpg, alt: 'Hands breaking flatbread beside a dish of olive oil, olives and cheese', caption: 'Bread and olive oil. Film frame.', kind: film-frame }
+  - { src: /media/films/shitana/frame-36.jpg, alt: 'A woman in a red patterned headscarf looks down at her work', caption: 'At work. Film frame.', kind: film-frame }
+  - { src: /media/films/shitana/frame-84.jpg, alt: 'A woman in an embroidered dress holds a wide clay dish', caption: 'A clay dish. Film frame.', kind: film-frame }
+  - { src: /media/films/shitana/frame-72.jpg, alt: 'A woman in a headscarf and apron works a small metal machine', caption: 'At the machine. Film frame.', kind: film-frame }
 credits:
   - { role: Director, name: Rabii Ben Brahim }
 order: 5

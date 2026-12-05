@@ -8,11 +8,13 @@ interface Props {
   watch?: string;
   /** Short pages: text above, player below, so a one-line page doesn't leave a half-empty screen (AUDIT step 82). */
   stacked?: boolean;
+  /** The film itself on the title page: title and line above, the player across the full width below. */
+  cinema?: boolean;
 }
-const { kicker, title, subtitle, dek, image, alt = '', video, ratio = '16x9', caption, watch, stacked = false } = Astro.props;
+const { kicker, title, subtitle, dek, image, alt = '', video, ratio = '16x9', caption, watch, stacked = false, cinema = false } = Astro.props;
 const r = image ? responsive(image) : undefined;
 ---
-<section class:list={['fh', `fh--${Astro.slots.has('player') ? '16x9' : ratio}`, { 'fh--text': !image && !Astro.slots.has('player'), 'fh--stacked': stacked }]}>
+<section class:list={['fh', `fh--${Astro.slots.has('player') ? '16x9' : ratio}`, { 'fh--text': !image && !Astro.slots.has('player'), 'fh--stacked': stacked, 'fh--cinema': cinema }]}>
   <div class="wrap grid">
     <div class="text">
       {kicker && <p class="kicker">{kicker}</p>}
@@ -51,7 +53,19 @@ const r = image ? responsive(image) : undefined;
   .fh--stacked .art { grid-column: 1 / span 10; }
   .sub { display: block; margin-top: 0.3em; font-size: var(--fs-h2); line-height: 1.2; letter-spacing: -0.005em; color: var(--stone-dim); }
   .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* cinema: a wide, near full-bleed screen under the title (Dec 2026, client request) */
+  .fh--cinema { padding-bottom: clamp(40px, 5vw, 80px); }
+  .fh--cinema .grid { row-gap: clamp(28px, 3.5vw, 48px); }
+  .fh--cinema .text { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+  .fh--cinema .text > * { grid-column: 1 / span 7; }
+  .fh--cinema .text > .dek { grid-column: 8 / -1; grid-row: 2; align-self: end; margin: 0 0 0.5em; }
+  .fh--cinema .display { max-width: 16ch; }
+  .fh--cinema .art { grid-column: 1 / -1; margin-inline: calc(var(--gutter) * -0.5); }
+  @media (min-width: 1600px) { .fh--cinema .art { margin-inline: -48px; } }
   @media (max-width: 880px) {
+    .fh--cinema .text > *, .fh--cinema .text > .dek { grid-column: 1 / -1; grid-row: auto; }
+    .fh--cinema .art { margin-inline: calc(var(--margin) * -1); }
+    .fh--cinema .art :global(figcaption) { padding-inline: var(--margin); }
     .text, .art, .fh--4x5 .text, .fh--4x5 .art, .fh--text .text { grid-column: 1 / -1; }
     .fh--4x5 .art { max-width: 78%; }
   }

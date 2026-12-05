@@ -16,6 +16,11 @@ hero:
 card:
   image: /media/films/gokova/poster.jpg
   alt: A small harbour on a blue bay, seen from the air. Film frame.
+  preview: /media/films/gokova/preview-960.mp4
+stills:
+  - { src: /media/films/gokova/frame-12.jpg, alt: 'A man in a knitted cap and sunglasses on a boat, a forested shore behind him', caption: 'On the water. Film frame.', kind: film-frame }
+  - { src: /media/films/gokova/frame-36.jpg, alt: 'A smiling fisher with a grey moustache by the harbour', caption: 'A fisher in the harbour. Film frame.', kind: film-frame }
+  - { src: /media/films/gokova/frame-48.jpg, alt: 'A fisher holds up a fishing net on his boat', caption: 'Mending the net. Film frame.', kind: film-frame }
 order: 6
 filmedIn: []
 status: draft

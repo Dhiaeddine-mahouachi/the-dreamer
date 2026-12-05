@@ -5,6 +5,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import Lightbox from '../components/Lightbox.astro';
 import MobileBar from '../components/MobileBar.astro';
 import BagDrawer from '../components/BagDrawer.astro';
+import PageLoader from '../components/PageLoader.astro';
 import { personLd } from '../data/site';
 interface Props {
   title: string; description?: string; overlayHeader?: boolean; current?: string; noindex?: boolean; chrome?: boolean; footerCta?: boolean;
@@ -53,6 +54,7 @@ const ld = [personLd(site.href), ...jsonLd];
     <link rel="preload" href="/fonts/archivo-sub.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body id="top">
+    {chrome && <PageLoader />}
     <a class="skip" href="#main">Skip to content</a>
     {chrome && <SiteHeader overlay={overlayHeader} current={current} />}
     <main id="main"><slot /></main>

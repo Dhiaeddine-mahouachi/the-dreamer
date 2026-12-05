@@ -19,6 +19,13 @@ hero:
 card:
   image: /media/films/mejerda/poster.jpg
   alt: Fog over a forested ridge, seen from the air. Film frame.
+  preview: /media/films/mejerda/preview-960.mp4
+stills:
+  - { src: /media/films/mejerda/frame-592.jpg, alt: 'A wide river winding through marshes and red fields below hills, seen from the air', caption: 'The river in the plain. Film frame.', kind: film-frame }
+  - { src: /media/films/mejerda/frame-440.jpg, alt: 'Clear water rushing over rocks past oleander leaves', caption: 'A tributary over the rocks. Film frame.', kind: film-frame }
+  - { src: /media/films/mejerda/frame-98.jpg, alt: 'A turtle walking on dry sand', caption: 'A turtle on the bank. Film frame.', kind: film-frame }
+  - { src: /media/films/mejerda/frame-231.jpg, alt: 'Ruined stone walls and columns among cypress trees', caption: 'Ruins along the way. Film frame.', kind: film-frame }
+  - { src: /media/films/mejerda/frame-345.jpg, alt: 'Vegetable beds behind reed fences beside a wide body of water', caption: 'Gardens by the water. Film frame.', kind: film-frame }
 credits:
   - { role: Director and camera, name: Rabii Ben Brahim }
   - { role: Voice, name: Rabii Ben Brahim }

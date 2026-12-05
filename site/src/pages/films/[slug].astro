@@ -93,9 +93,9 @@ const nextMeta = [typeLabel[next.data.type], next.data.year, next.data.runtime].
   ) : (
     <FilmHeroFramed kicker={kicker} title={d.title} subtitle={d.subtitle} dek={d.logline}
       image={d.hero.image} alt={d.hero.alt} video={d.hero.video} ratio={d.hero.ratio} caption={playerInHero ? watchCaption : d.hero.caption}
-      watch={watchHref} stacked={thin}>
+      watch={watchHref} stacked={thin && !playerInHero} cinema={playerInHero}>
       {playerInHero && d.player && (
-        <FilmPlayer slot="player" eager src={d.player.src} poster={d.player.poster} label={d.player.label} start={d.player.start} sizes="(max-width: 880px) 100vw, 55vw" />
+        <FilmPlayer slot="player" eager src={d.player.src} poster={d.player.poster} label={d.player.label} start={d.player.start} sizes="100vw" />
       )}
       {playerInHero && !d.player && d.youtube && (
         <YouTubeFacade slot="player" eager id={d.youtube.id} title={fullTitle(film)} poster={d.youtube.poster}

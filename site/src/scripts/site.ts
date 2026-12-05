@@ -181,7 +181,7 @@ document.querySelectorAll<HTMLVideoElement>('video[controls][data-src]').forEach
 });
 // Start clips only after the page has loaded, so they never compete with the first paint.
 if (auto) {
-  const watch = () => document.querySelectorAll('video[data-autoplay-visible]').forEach((v) => vis.observe(v));
+  const watch = () => document.querySelectorAll<HTMLVideoElement>('video[data-autoplay-visible]').forEach((v) => { if (!(narrow && v.dataset.wideOnly !== undefined)) vis.observe(v); });
   document.readyState === 'complete' ? watch() : window.addEventListener('load', () => setTimeout(watch, 600), { once: true });
 }
 

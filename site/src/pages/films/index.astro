@@ -1,7 +1,7 @@
 ---
 /**
- * Films index — an editorial list with a sticky preview frame (desktop) and stacked cards (mobile).
- * No filters: eight entries read better as one list.
+ * Films index (Dec 2026 redesign, client request: wider, fuller, editorial): a featured film on a wide screen,
+ * then one shelf per kind of film with a large lead picture, then the archive table. No filters.
  */
 import Base from '../../layouts/Base.astro';
 import FilmCard from '../../components/FilmCard.astro';
@@ -19,69 +19,68 @@ const groupLabel: Record<string, string> = {
 const order = ['documentary', 'place-film', 'brand-film', 'field-story'] as const;
 const groups = order.map((t) => ({ t, rows: films.map((x, i) => ({ ...x, i })).filter((x) => x.f.data.type === t) })).filter((g) => g.rows.length);
 const byId = Object.fromEntries(films.map((x) => [x.f.id, x.f]));
-// Where to start (AUDIT step 49): three films, each for a reason stated in its own facts.
-const start = [
-  { id: 'tunisia', why: 'Six minutes, the whole country from the air.' },
-  { id: 'wildlife-wonders', why: 'The documentary on Tunisia’s wildlife, made with an ecologist.' },
-  { id: 'blue-future', why: 'A WWF documentary from 2021, one of three Mediterranean stories.' },
-].filter((s) => byId[s.id]);
 const names = films.map(({ f }) => f.data.title);
+const feature = byId['wildlife-wonders'];
+const fp = responsive('/media/films/wildlife-wonders/feature-poster.jpg');
 ---
 <Base title="Films" image="/media/og/films.jpg" current="/films/" overlayHeader
   description={`${films.length} films by The Dreamer, Rabii Ben Brahim: ${names.slice(0, -1).join(', ')} and ${names.at(-1)}. Documentaries, films of place and commissions from Tunisia.`}>
-  <section class="wrap head">
-    <h1 class="display">Stories in motion</h1>
-    <p class="dek">Documentaries, films of place and commissions, filmed across Tunisia’s coasts, forests and deserts.</p>
-  </section>
 
-  <section class="wrap start" aria-labelledby="start-t">
-    <h2 class="h3" id="start-t">If you watch three</h2>
-    <ol>
-      {start.map((s) => (<li><a href={filmHref(byId[s.id])} class="h2">{byId[s.id].data.title}</a><span class="caption">{s.why}</span></li>))}
-    </ol>
-  </section>
-
-  <section class="wrap index-wrap">
-    <div class="list" data-film-list>
-      {groups.map((g) => (
-        <section aria-labelledby={`g-${g.t}`}>
-          <h2 class="kicker glabel" id={`g-${g.t}`}>{groupLabel[g.t]}</h2>
-          <ol>
-            {g.rows.map(({ f, i }) => (
-              <li>
-                <a href={filmHref(f)} data-film-row={i} data-caption={f.data.logline} class:list={{ 'is-active': i === 0 }}>
-                  <span class="t h2">{f.data.title}</span>
-                  <span class="p meta">{f.data.partners.join(', ')}</span>
-                  <span class="y meta num">{[f.data.year, f.data.runtime].filter(Boolean).join(', ')}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
-    </div>
-    <div class="preview" aria-hidden="true">
-      <div class="frame r-16x9 stage">
-        {films.map(({ card }, i) => card && (() => {
-          const r = responsive(card.image);
-          return (
-            <img data-film-img={i} class:list={{ 'is-active': i === 0 }} src={card.image} srcset={r.srcset} width={r.width} height={r.height}
-              sizes="45vw" alt="" loading="lazy" decoding="async" />
-          );
-        })())}
+  <!-- Featured film: a wide screen that plays a silent cut of the teaser; the film itself is one click away. -->
+  {feature && (
+    <section class="feature" aria-labelledby="feat-t">
+      <div class="feature-media">
+        <img src="/media/films/wildlife-wonders/feature-poster.jpg" srcset={fp.srcset} sizes="100vw" width={fp.width} height={fp.height}
+          alt="" fetchpriority="high" decoding="async" />
+        <video muted playsinline loop preload="none" data-autoplay-visible data-wide-only data-src="/media/films/wildlife-wonders/feature-1600.mp4" aria-hidden="true"></video>
       </div>
-      <p class="caption" data-film-cap>{films[0].f.data.logline}</p>
-    </div>
+      <div class="wrap feature-text">
+        <p class="kicker">Films · Featured documentary</p>
+        <h1 class="display" id="feat-t"><span class="sr">Films. Featured: </span>{feature.data.title}</h1>
+        <p class="dek">{feature.data.subtitle}. {feature.data.logline}</p>
+        <p class="feat-meta meta">{[typeLabel[feature.data.type], feature.data.year].filter(Boolean).join(', ')}</p>
+        <p class="actions"><a class="btn" href={filmHref(feature)}><span class="play" aria-hidden="true"></span>Watch the film</a></p>
+        <p class="credit meta">From the teaser for Wildlife Wonders.</p>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap intro">
+    <h2 class="h1">Stories in motion</h2>
+    <p class="dek">Documentaries, films of place and commissions, filmed across Tunisia’s coasts, forests and deserts. {films.length} films so far.</p>
   </section>
 
-  <section class="wrap cards">
-    {films.map(({ f, card, meta }, i) => card ? (
-      <FilmCard eager={i === 0} href={filmHref(f)} title={f.data.title} partner={f.data.partners.join(', ') || undefined} kind={meta}
-        image={card.image} alt={card.alt} sizes="100vw" />
-    ) : (
-      <a class="card-text" href={filmHref(f)}><span class="h2">{f.data.title}</span><span class="meta">{meta}</span></a>
-    ))}
-  </section>
+  {groups.map((g, gi) => (
+    <section class="wrap shelf" aria-labelledby={`g-${g.t}`}>
+      <header class="shelf-head">
+        <h2 class="h2" id={`g-${g.t}`}>{groupLabel[g.t]}</h2>
+        <p class="meta">{g.rows.length} {g.rows.length === 1 ? 'film' : 'films'}</p>
+      </header>
+      <div class:list={['tiles', `tiles--${Math.min(g.rows.length, 3)}`]}>
+        {g.rows.map(({ f, card, meta }, i) => (
+          <a class:list={['tile', { 'tile--lead': i === 0 && g.rows.length > 1 }]} href={filmHref(f)} data-film>
+            <div class="frame r-16x9 tile-img" data-reveal-image={gi === 0 && i === 0 ? undefined : ''}>
+              {card ? (() => { const r = responsive(card.image); return (
+                <img src={card.image} srcset={r.srcset} width={r.width} height={r.height}
+                  sizes={i === 0 && g.rows.length > 1 ? '(max-width: 880px) 100vw, 64vw' : '(max-width: 880px) 100vw, 32vw'}
+                  alt={card.alt} loading="lazy" decoding="async" />); })()
+                : <span class="noimg h3">{f.data.title}</span>}
+              {card?.loop ? <video class="auto" muted playsinline loop preload="none" data-autoplay-visible data-src={card.loop} aria-hidden="true"></video>
+                : card?.preview && <video muted playsinline loop preload="none" data-preview={card.preview} aria-hidden="true"></video>}
+              {(card?.preview || card?.loop) && <span class="badge" aria-hidden="true"><span class="play"></span>Preview</span>}
+            </div>
+            <div class="tile-text">
+              <p class="kicker">{meta}</p>
+              <h3 class="t">{f.data.title}{f.data.subtitle && <span class="sub">{f.data.subtitle}</span>}</h3>
+              <p class="logline">{f.data.logline}</p>
+              {f.data.partners.length > 0 && <p class="meta">With {f.data.partners.join(', ')}</p>}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
   <section class="wrap archive" aria-labelledby="arch-t">
     <h2 class="h2" id="arch-t">The archive</h2>
     <div class="tbl-wrap">
@@ -115,14 +114,6 @@ const names = films.map(({ f }) => f.data.title);
 </Base>
 
 <script>
-  const rows = document.querySelectorAll<HTMLAnchorElement>('[data-film-row]');
-  const imgs = document.querySelectorAll<HTMLImageElement>('[data-film-img]');
-  const cap = document.querySelector<HTMLElement>('[data-film-cap]');
-  const show = (i: number) => {
-    rows.forEach((r) => r.classList.toggle('is-active', r.dataset.filmRow === String(i)));
-    imgs.forEach((im) => im.classList.toggle('is-active', im.dataset.filmImg === String(i)));
-    if (cap) cap.textContent = rows[i]?.dataset.caption ?? '';
-  };
   // Sortable archive table (no library): click a header to sort by it, again to reverse.
   document.querySelectorAll<HTMLTableElement>('[data-sortable]').forEach((t) => {
     const body = t.tBodies[0];
@@ -135,24 +126,61 @@ const names = films.map(({ f }) => f.data.title);
         return dir * (isNaN(n) ? x.localeCompare(y) : n); }).forEach((tr) => body.append(tr));
     }));
   });
-  rows.forEach((r) => {
-    const i = Number(r.dataset.filmRow);
-    r.addEventListener('mouseenter', () => show(i));
-    r.addEventListener('focus', () => show(i));
-  });
 </script>
 
 <style>
-  .head { padding-top: calc(76px + clamp(56px, 10vh, 140px)); padding-bottom: clamp(48px, 6vw, 96px); display: grid; gap: 22px; }
-  .index-wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-bottom: var(--section); }
-  .list { grid-column: 1 / span 6; display: grid; gap: 40px; }
-  .list ol { list-style: none; margin: 0; padding: 0; }
-  .glabel { margin-bottom: 10px; }
-  .start { display: grid; gap: 20px; padding-bottom: clamp(48px, 6vw, 96px); }
-  .start ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
-  .start li { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--stone-faint); align-content: start; }
-  .start a:hover { color: var(--olive); }
-  .archive { display: grid; gap: 24px; padding-bottom: var(--section); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* featured film */
+  .feature { position: relative; min-height: min(92svh, 980px); display: flex; align-items: flex-end; overflow: hidden; background: var(--ink-0); }
+  .feature-media, .feature-media img, .feature-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .feature-media video { opacity: 0; transition: opacity 0.6s var(--ease); }
+  .feature-media video.is-playing { opacity: 1; }
+  .feature-media::after { content: ''; position: absolute; inset: 0; background: var(--scrim-top), linear-gradient(to right, rgb(8 10 9 / 0.62), transparent 60%), var(--scrim); }
+  .feature-text { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 18px;
+    padding-top: 140px; padding-bottom: clamp(40px, 7vh, 88px); }
+  .feature-text > * { grid-column: 1 / span 7; margin: 0; }
+  .feature-text .display { max-width: 12ch; }
+  .feature-text .dek { max-width: 44ch; }
+  .feature-text .actions { margin-top: 8px; }
+  .feature-text .credit { grid-column: 9 / -1; grid-row: 6; justify-self: end; align-self: end; color: var(--stone-dim); }
+  /* intro */
+  .intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 20px; align-items: end;
+    padding-top: clamp(64px, 9vw, 140px); padding-bottom: clamp(24px, 3vw, 48px); }
+  .intro .h1 { grid-column: 1 / span 6; }
+  .intro .dek { grid-column: 8 / -1; margin: 0; }
+  /* shelves */
+  .shelf { padding-top: clamp(40px, 5vw, 80px); padding-bottom: clamp(24px, 3vw, 40px); }
+  .shelf-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-bottom: 18px; margin-bottom: clamp(24px, 3vw, 40px);
+    border-bottom: 1px solid var(--ink-2); }
+  .shelf-head .meta { text-transform: uppercase; letter-spacing: var(--track-ui); color: var(--stone-dim); }
+  .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(40px, 4vw, 64px) var(--gutter); }
+  .tile { grid-column: span 4; display: grid; gap: 18px; align-content: start; }
+  .tiles--1 .tile { grid-column: 1 / span 8; }
+  .tiles--2 .tile { grid-column: span 6; }
+  .tile--lead { grid-column: 1 / span 8; grid-row: span 2; }
+  .tiles--2 .tile--lead { grid-column: span 6; grid-row: auto; }
+  .tile-img { position: relative; background: var(--ink-1, #101311); }
+  .tile-img img { transition: transform 1.2s var(--ease); }
+  .tile:hover .tile-img img { transform: scale(1.025); }
+  .tile-img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 500ms var(--ease); }
+  .tile.is-previewing video, .tile-img video.auto.is-playing { opacity: 1; }
+  .noimg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--stone-dim); }
+  .badge { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 8px;
+    background: rgb(8 10 9 / 0.62); color: var(--stone); font-size: var(--fs-kicker); letter-spacing: var(--track-kicker); text-transform: uppercase;
+    transition: opacity 0.3s; }
+  .tile.is-previewing .badge { opacity: 0; }
+  .badge .play { width: 0; height: 0; border-left: 7px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+  .tile-text { display: grid; gap: 8px; justify-items: start; }
+  .tile-text .kicker { color: var(--stone-dim); }
+  .t { margin: 0; font-family: var(--serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.2; color: var(--stone); transition: color var(--t-fast); }
+  .tile--lead .t { font-size: var(--fs-h1); line-height: 1.05; }
+  .t .sub { display: block; margin-top: 4px; font-size: 0.6em; color: var(--stone-dim); }
+  .tile--lead .t .sub { font-size: 0.42em; }
+  .tile:hover .t { color: var(--olive); }
+  .logline { margin: 0; color: var(--stone-dim); max-width: 52ch; text-wrap: pretty; }
+  .tile--lead .logline { font-family: var(--serif); font-size: 1.1875rem; color: var(--stone); }
+  /* archive */
+  .archive { display: grid; gap: 24px; padding-top: clamp(64px, 8vw, 120px); padding-bottom: var(--section); }
   .tbl-wrap { overflow-x: auto; }
   .tbl { width: 100%; border-collapse: collapse; min-width: 720px; }
   .tbl th, .tbl td { text-align: left; padding: 14px 20px 14px 0; border-bottom: 1px solid var(--ink-2); font-weight: 400; font-size: var(--fs-caption); vertical-align: baseline; }
@@ -164,22 +192,12 @@ const names = films.map(({ f }) => f.data.title);
   .tbl tbody th { font-family: var(--serif); font-size: 1.1875rem; }
   .tbl tbody th a:hover { color: var(--olive); }
   .u { text-decoration: underline; text-underline-offset: 3px; }
-  .list a { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; row-gap: 4px; padding: 22px 0; border-top: 1px solid var(--ink-2);
-    color: var(--stone-dim); transition: color var(--t-fast); }
-  .list li:last-child a { border-bottom: 1px solid var(--ink-2); }
-  .list a.is-active, .list a:hover, .list a:focus-visible { color: var(--stone); }
-  .list a.is-active .t { color: var(--stone); }
-  .t { grid-column: 1; color: inherit; }
-  .p { grid-column: 1; }
-  .y { grid-column: 2; grid-row: 1; align-self: center; text-transform: uppercase; letter-spacing: var(--track-ui); }
-  .preview { grid-column: 8 / -1; position: sticky; top: 112px; align-self: start; display: grid; gap: 14px; }
-  .stage img { position: absolute; inset: 0; opacity: 0; transition: opacity 500ms var(--ease); }
-  .stage img.is-active { opacity: 1; }
-  .cards { display: none; }
   @media (max-width: 880px) {
-    .start ol { grid-template-columns: 1fr; }
-    .index-wrap { display: none; }
-    .cards { display: grid; gap: 56px; padding-bottom: clamp(64px, 10vw, 120px); }
-    .card-text { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--ink-2); }
+    .feature { min-height: 80svh; }
+    .feature-text > *, .feature-text .credit { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
+    .intro .h1, .intro .dek { grid-column: 1 / -1; }
+    .tile, .tiles--1 .tile, .tiles--2 .tile, .tile--lead, .tiles--2 .tile--lead { grid-column: 1 / -1; grid-row: auto; }
+    .tile--lead .t { font-size: var(--fs-h2); }
+    .tile--lead .t .sub { font-size: 0.6em; }
   }
 </style>

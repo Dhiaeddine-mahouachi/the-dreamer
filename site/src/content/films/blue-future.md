@@ -18,6 +18,12 @@ card:
   image: /media/films/blue-future/trailer-poster.jpg
   alt: Waves breaking on a rocky shore, seen from directly above. Frame from the trailer.
   preview: /media/films/blue-future/preview-960.mp4
+stills:
+  - { src: /media/films/blue-future/frame-3.jpg, alt: 'Waves breaking on a rocky shore and a small sandy cove, seen from directly above', caption: 'The shore from above. Frame from the trailer.', kind: film-frame }
+  - { src: /media/films/blue-future/frame-30.jpg, alt: 'A hand holds a crab up against the low sun as it is measured', caption: 'Measuring a crab. Frame from the trailer.', kind: film-frame }
+  - { src: /media/films/blue-future/frame-45.jpg, alt: 'Two scientists in white coats examine a sample in a laboratory', caption: 'In the laboratory. Frame from the trailer.', kind: film-frame }
+  - { src: /media/films/blue-future/frame-50.jpg, alt: 'A woman smiles on a boat at sunset, a hillside village behind her', caption: 'On the water at sunset. Frame from the trailer.', kind: film-frame }
+  - { src: /media/films/blue-future/frame-22.jpg, alt: 'Hands in a wetsuit pull on a glove at the water’s edge', caption: 'Getting ready. Frame from the trailer.', kind: film-frame }
 credits:
   - { role: Filmmaker, name: Ante Gugić }
   - { role: Filmmaker, name: Rabii Ben Brahim }

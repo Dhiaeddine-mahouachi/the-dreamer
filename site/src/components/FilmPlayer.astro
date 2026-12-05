@@ -10,8 +10,27 @@ const p = responsive(poster);
 <div class="player frame r-16x9">
   <img src={poster} srcset={p.srcset} sizes={sizes} width={p.width} height={p.height} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
   <video class="over" muted playsinline controls preload="none" data-autoplay-visible data-src={start ? `${src}#t=${start}` : src} aria-label={label}></video>
+  <span class="buffer" aria-hidden="true"><span class="bar"></span><span class="label">Loading the film</span></span>
 </div>
+<script>
+  // While the film is fetching (first start, or a pause to buffer): a thin running line and a quiet label.
+  document.querySelectorAll<HTMLVideoElement>('.player video').forEach((v) => {
+    const p = v.closest('.player')!;
+    const on = () => p.classList.add('is-buffering'), off = () => p.classList.remove('is-buffering');
+    v.addEventListener('play', () => { if (v.readyState < 3) on(); });
+    v.addEventListener('waiting', () => { if (!v.paused) on(); });
+    ['playing', 'pause', 'error', 'canplaythrough'].forEach((ev) => v.addEventListener(ev, off));
+  });
+</script>
 <style>
   .player { background: var(--ink-0); }
+  .buffer { position: absolute; left: 0; right: 0; top: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.4s; }
+  .player.is-buffering .buffer { opacity: 1; }
+  .bar { display: block; height: 2px; background: rgb(217 215 206 / 0.18); overflow: hidden; position: relative; }
+  .bar::after { content: ''; position: absolute; inset: 0; width: 30%; background: var(--olive); animation: fp-run 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+  .label { position: absolute; left: 20px; top: 18px; font-family: var(--sans); font-size: var(--fs-kicker); letter-spacing: var(--track-kicker);
+    text-transform: uppercase; color: var(--stone); text-shadow: 0 1px 8px rgb(0 0 0 / 0.6); }
+  @keyframes fp-run { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+  @media (prefers-reduced-motion: reduce) { .bar::after { animation: none; width: 100%; opacity: 0.5; } }
   .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: transparent; }
 </style>

@@ -1,0 +1,73 @@
+---
+/**
+ * Loading screen and page-to-page progress line.
+ * First page of a visit: the mark and the name over ink, with a thin line that runs while the page loads, then the
+ * whole screen lifts away. It never stays longer than 1.6 s, and later pages in the same visit skip it.
+ * Every link to another page of the site: a thin olive line runs along the top until the next page arrives.
+ * Reduced motion: no movement, a plain fade.
+ */
+---
+<script is:inline>
+  try { if (!sessionStorage.getItem('td-seen')) { document.documentElement.classList.add('is-loading'); sessionStorage.setItem('td-seen', '1'); } } catch (e) {}
+</script>
+<div class="loader" aria-hidden="true">
+  <div class="inner">
+    <img src="/media/mark-sm.png" alt="" width="93" height="70" decoding="sync" />
+    <p class="name">The Dreamer</p>
+    <p class="sub">Wild &amp; Free</p>
+    <span class="line"><span></span></span>
+  </div>
+</div>
+<div class="navline" aria-hidden="true"><span></span></div>
+<script is:inline>
+  (function () {
+    var root = document.documentElement, t0 = Date.now();
+    function done() {
+      if (!root.classList.contains('is-loading')) return;
+      var wait = Math.max(0, 650 - (Date.now() - t0)); // long enough to read the name, never a stall
+      setTimeout(function () { root.classList.add('is-loaded'); setTimeout(function () { root.classList.remove('is-loading', 'is-loaded'); }, 900); }, wait);
+    }
+    if (root.classList.contains('is-loading')) {
+      window.addEventListener('load', done, { once: true });
+      setTimeout(done, 1600);
+    }
+    // Page-to-page line: same-site links, same tab, no modifier keys.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.target && a.target !== '_self') return;
+      var u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash) || a.hasAttribute('download')) return;
+      root.classList.add('is-navigating');
+    });
+    window.addEventListener('pageshow', function () { root.classList.remove('is-navigating'); });
+  })();
+</script>
+<style is:global>
+  .loader { position: fixed; inset: 0; z-index: 1000; display: none; place-items: center; background: var(--ink-0, #080a09);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.7, 0, 0.2, 1); }
+  html.is-loading .loader { display: grid; }
+  html.is-loaded .loader { opacity: 0; transform: translateY(-3%); pointer-events: none; }
+  html.is-loading body { overflow: hidden; }
+  .loader .inner { display: grid; justify-items: center; gap: 10px; }
+  .loader img { width: 93px; height: auto; opacity: 0; animation: ld-in 0.8s 0.05s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+  .loader .name { margin: 10px 0 0; font-family: var(--sans); font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--stone, #e9e4d8); padding-left: 0.32em; opacity: 0; animation: ld-in 0.8s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+  .loader .sub { margin: 0; font-family: var(--serif); font-style: italic; font-size: 0.9375rem; color: var(--stone-dim, #a7a294);
+    opacity: 0; animation: ld-in 0.8s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+  .loader .line { display: block; width: 120px; height: 1px; margin-top: 18px; background: rgb(233 228 216 / 0.14); overflow: hidden; }
+  .loader .line span { display: block; height: 100%; width: 100%; background: var(--olive, #a3a86a); transform-origin: left; transform: scaleX(0);
+    animation: ld-run 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+  .navline { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 1001; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+  .navline span { display: block; height: 100%; background: var(--olive, #a3a86a); transform-origin: left; transform: scaleX(0); }
+  html.is-navigating .navline { opacity: 1; }
+  html.is-navigating .navline span { animation: ld-nav 6s cubic-bezier(0.1, 0.7, 0.2, 1) forwards; }
+  @keyframes ld-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes ld-run { to { transform: scaleX(1); } }
+  @keyframes ld-nav { 0% { transform: scaleX(0); } 30% { transform: scaleX(0.55); } 100% { transform: scaleX(0.92); } }
+  @media (prefers-reduced-motion: reduce) {
+    .loader, .loader img, .loader .name, .loader .sub { animation: none; opacity: 1; transform: none; transition: opacity 0.3s; }
+    .loader .line span, html.is-navigating .navline span { animation: none; transform: scaleX(0.6); }
+  }
+  @media print { .loader, .navline { display: none !important; } }
+</style>

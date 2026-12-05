@@ -16,6 +16,16 @@ hero:
 card:
   image: /media/films/wildlife-wonders-otter.jpg
   alt: An otter looks out from dark water among reeds
+  preview: /media/films/wildlife-wonders/preview-960.mp4
+stills:
+  - { src: /media/films/wildlife-wonders/frame-50.jpg, alt: 'Flamingos wading in a lake below a forested shore and a lone mountain', caption: 'Flamingos below the mountain. Film frame.', kind: film-frame }
+  - { src: /media/films/wildlife-wonders/frame-49.jpg, alt: 'Flamingos running across the water to take off, seen from above', caption: 'Taking off. Film frame.', kind: film-frame }
+  - { src: /media/films/wildlife-wonders/frame-15.jpg, alt: 'A great spotted woodpecker on a tree trunk among green leaves', caption: 'A woodpecker at work. Film frame.', kind: film-frame }
+  - { src: /media/films/wildlife-wonders/frame-72.jpg, alt: 'Water buffalo grazing on a green plain below low hills', caption: 'Water buffalo on the plain. Film frame.', kind: film-frame }
+  - { src: /media/films/wildlife-wonders/frame-91.jpg, alt: 'A red admiral butterfly on a purple thistle flower', caption: 'A red admiral on a thistle. Film frame.', kind: film-frame }
+  - { src: /media/films/wildlife-wonders/frame-12.jpg, alt: 'Wind ripples across golden sand dunes', caption: 'Dunes in the south. Film frame.', kind: film-frame }
+  - { src: /media/films/wildlife-wonders/frame-150.jpg, alt: 'A raven on a sand dune beside a dry shrub', caption: 'A raven on the dune. Film frame.', kind: film-frame }
+  - { src: /media/films/wildlife-wonders/frame-154.jpg, alt: 'A cormorant perched on a post in front of breaking waves', caption: 'A cormorant by the sea. Film frame.', kind: film-frame }
 credits:
   - { role: Film by, name: Rabii Ben Brahim }
 sources:
