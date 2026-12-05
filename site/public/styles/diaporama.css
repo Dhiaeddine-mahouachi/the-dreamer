@@ -9,7 +9,7 @@
   .step { scroll-margin-top: 88px; }
   figure { margin: 0; display: grid; gap: 16px; }
   figure > img, figure > video { display: block; width: 100%; height: auto; }
-  .chapter-media { position: relative; isolation: isolate; width: min(100%, calc(78svh * 9 / 16)); aspect-ratio: var(--chapter-ratio, 9 / 16); margin-inline: auto; overflow: hidden; background: var(--ink-0); }
+  .chapter-media { position: relative; isolation: isolate; width: min(80%, 300px, calc(68svh * 9 / 16)); aspect-ratio: var(--chapter-ratio, 9 / 16); margin-inline: auto; overflow: hidden; background: var(--ink-0); }
   .chapter-media > img, .chapter-media > video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
   .chapter-media > video { opacity: 0; }
   .chapter-media > video.has-frame { opacity: 1; }
@@ -20,7 +20,7 @@
   &.is-sticky {
     .sequence { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); gap: var(--gutter); }
     .steps { gap: 0; }
-    .stage { display: block; position: sticky; align-self: start; top: max(76px, 12svh); aspect-ratio: 16 / 10; max-height: 73svh; overflow: hidden; background: var(--ink-1); }
+    .stage { display: block; position: sticky; align-self: start; top: max(76px, 12svh); width: 90%; justify-self: center; aspect-ratio: 16 / 10; max-height: 65svh; overflow: hidden; background: var(--ink-1); }
     .step { display: grid; align-items: center; min-height: 62svh; border-top: 1px solid var(--ink-2); }
     .step:last-child { border-bottom: 1px solid var(--ink-2); }
     figure > img, figure > video, .chapter-media { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
@@ -39,4 +39,42 @@
   .diaporama { overflow-anchor: none; }
   .diaporama .chapter-media { touch-action: pan-y; }
   .diaporama .chapter-media > video, .diaporama .chapter-poster { pointer-events: none; }
+}
+
+/* Tap-to-read field notes; absolute positioning keeps the scroll geometry unchanged. */
+.diaporama .chapter-story {
+  position: absolute; inset: 0; z-index: 3; display: block;
+  width: 100%; height: 100%; padding: 0; border: 0; color: #fff;
+  background: transparent; cursor: pointer; text-align: left; touch-action: pan-y;
+}
+.diaporama .story-hint {
+  position: absolute; bottom: 12px; right: 12px; padding: 8px 12px;
+  background: rgb(8 10 9 / .78); border: 1px solid rgb(255 255 255 / .3);
+  font: 500 .7rem var(--sans); letter-spacing: .08em; text-transform: uppercase;
+}
+.diaporama .story-content {
+  position: absolute; inset: 0; display: grid; align-content: end; gap: 12px;
+  padding: 24px 22px 64px; background: linear-gradient(transparent, rgb(8 10 9 / .88) 42%, rgb(8 10 9 / .96));
+  opacity: 0; visibility: hidden; transition: opacity .25s ease;
+}
+.diaporama .story-content strong { font: 400 clamp(1.55rem, 3vw, 2.2rem)/1.1 var(--serif); }
+.diaporama .story-content > span { font: 400 .95rem/1.5 var(--sans); }
+.diaporama .chapter-story[aria-expanded="true"] .story-content { opacity: 1; visibility: visible; }
+.diaporama .chapter-story:focus-visible { outline-offset: -3px; }
+.diaporama .stage .chapter-story { inset: 0 auto; left: 50%; transform: translateX(-50%); width: auto; aspect-ratio: 9/16; max-width: 100%; }
+.diaporama.is-sticky .step .chapter-media { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .diaporama .story-content { transition: none; } }
+
+/* Homepage photo mosaic; shared stylesheet is loaded only on Home. */
+main {
+.mosaic { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) var(--gutter); align-items: start; }
+  .mosaic li { display: grid; gap: 10px; }
+  .m-a { grid-column: 1 / span 5; grid-row: 1 / span 2; }
+  .m-b { grid-column: 6 / -1; }
+  .m-c { grid-column: 6 / span 3; }
+  .m-d { grid-column: 9 / -1; }
+  .item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .item .frame { display: block; }
+  .item img { transition: transform 1.2s var(--ease); }
+  .item:hover img { transform: scale(1.02); }
 }

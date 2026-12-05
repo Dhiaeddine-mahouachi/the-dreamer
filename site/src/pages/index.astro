@@ -61,13 +61,13 @@ const latest = (await allStories()).slice(0, 2);
 
   <ScrollDiaporama chapters={[
     { id: 'wild-tunisia-forest', title: 'Open water', image: '/media/diaporama/boat.jpg', video: '/media/diaporama/boat.mp4', width: 540, height: 960,
-      alt: 'A small boat crossing deep blue water', caption: 'A boat crosses open water.' },
+      alt: 'A small boat crossing deep blue water', caption: 'A boat crosses open water.', detail: 'A tiny boat against an immense blue horizon — a quiet reminder of the scale of the sea.' },
     { id: 'wild-tunisia-small-lives', title: 'Small lives', image: '/media/diaporama/insects.jpg', video: '/media/diaporama/insects.mp4', width: 540, height: 960,
-      alt: 'Insects filmed close up', caption: 'The small lives we often overlook.' },
+      alt: 'Insects filmed close up', caption: 'The small lives we often overlook.', detail: 'Look closer: the smallest movements reveal a world that is easy to miss.' },
     { id: 'wild-tunisia-coast', title: 'Desert', image: '/media/diaporama/desert.jpg', video: '/media/diaporama/desert.mp4', width: 540, height: 960,
-      alt: 'A vehicle crossing orange sand dunes', caption: 'Across the dunes.' },
+      alt: 'A vehicle crossing orange sand dunes', caption: 'Across the dunes.', detail: 'Wind, sand and solitude. A journey through a landscape shaped by the elements.' },
     { id: 'wild-tunisia-water', title: 'Wild landscapes', image: '/media/diaporama/landscapes.jpg', video: '/media/diaporama/landscapes.mp4', width: 540, height: 960,
-      alt: 'Aerial views and landscapes of Tunisia', caption: 'A journey through Tunisia’s landscapes.' },
+      alt: 'Aerial views and landscapes of Tunisia', caption: 'A journey through Tunisia’s landscapes.', detail: 'From above, familiar landscapes become a different world of shapes, colour and texture.' },
   ]} />
 
   <!-- 3. Films: Wildlife Wonders full width, then Tunisia and Blue Future. -->
@@ -211,16 +211,6 @@ const latest = (await allStories()).slice(0, 2);
   .notes a:hover .t { color: var(--olive); }
   .notes .d { color: var(--stone-dim); max-width: 52ch; }
   .impact-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
-  .mosaic { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) var(--gutter); align-items: start; }
-  .mosaic li { display: grid; gap: 10px; }
-  .m-a { grid-column: 1 / span 5; grid-row: 1 / span 2; }
-  .m-b { grid-column: 6 / -1; }
-  .m-c { grid-column: 6 / span 3; }
-  .m-d { grid-column: 9 / -1; }
-  .item { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-  .item .frame { display: block; }
-  .item img { transition: transform 1.2s var(--ease); }
-  .item:hover img { transform: scale(1.02); }
 
   .impact { position: relative; min-height: 88svh; display: flex; align-items: flex-end; overflow: hidden; background: var(--ink-0); }
   .impact > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

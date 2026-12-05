@@ -8,6 +8,7 @@ interface Chapter {
   video?: string;
   alt: string;
   caption: string;
+  detail?: string;
   width?: number;
   height?: number;
   position?: string;
@@ -25,12 +26,12 @@ const { chapters } = Astro.props as Props;
     </nav>
   </header>
   <div class="sequence">
-    <div class="stage" aria-hidden="true" data-diaporama-stage></div>
+    <div class="stage" data-diaporama-stage></div>
     <ol class="steps">
-      {chapters.map(({ id, title, image, video, alt, caption, width, height, position = 'center' }, i) => {
+      {chapters.map(({ id, title, image, video, alt, caption, detail, width, height, position = 'center' }, i) => {
         const photo = responsive(image);
         return (
-          <li id={id} class="step">
+          <li id={id} class="step" data-detail={detail}>
             <figure style={`--focal-point:${position}`}>
               {video ? <div class="chapter-media" style={width && height ? '--chapter-ratio:' + width + '/' + height : undefined}>
                 <img class="chapter-poster" src={image} width={width} height={height} alt="" loading="eager" decoding="async" />
@@ -61,6 +62,41 @@ const { chapters } = Astro.props as Props;
     const frames = new Map<HTMLElement, HTMLImageElement | HTMLVideoElement>();
     const mobileVideos = Array.from(section.querySelectorAll<HTMLVideoElement>(".chapter-video"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // An in-place overlay: no dialog, focus jump, or change in the media frame's dimensions.
+    const makeStory = (host: HTMLElement) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'chapter-story';
+      const hint = document.createElement('span');
+      hint.className = 'story-hint';
+      const content = document.createElement('span');
+      content.className = 'story-content';
+      const heading = document.createElement('strong');
+      const body = document.createElement('span');
+      content.append(heading, body);
+      button.append(content, hint);
+      const setOpen = (open: boolean) => {
+        button.setAttribute('aria-expanded', String(open));
+        hint.textContent = open ? '− Close' : '+ Read story';
+      };
+      const setChapter = (step: HTMLElement) => {
+        const title = step.querySelector('h3')?.textContent ?? 'Field notes';
+        heading.textContent = title;
+        body.textContent = step.dataset.detail ?? step.querySelector('.caption')?.textContent ?? '';
+        button.setAttribute('aria-label', 'Story: ' + title);
+        setOpen(false);
+      };
+      button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+      button.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
+      setOpen(false);
+      host.append(button);
+      return { setChapter, setOpen };
+    };
+    const stageStory = makeStory(stage);
+    steps.forEach((step) => {
+      const host = step.querySelector<HTMLElement>('.chapter-media');
+      if (host) makeStory(host).setChapter(step);
+    });
     // A fixed-size poster stays mounted beneath the video. Safari can discard a
     // paused video surface during scrolling; never let that remove the chapter.
     mobileVideos.forEach((v) => {
@@ -111,6 +147,7 @@ const { chapters } = Astro.props as Props;
       const next = steps.find((step) => step.getBoundingClientRect().bottom > middle) ?? steps.at(-1);
       if (!next || next === active) return;
       active = next;
+      stageStory.setChapter(next);
       const index = steps.indexOf(next);
       links.forEach((link, i) => {
         if (i === index) link.setAttribute('aria-current', 'step');
@@ -157,6 +194,7 @@ const { chapters } = Astro.props as Props;
     });
     const syncLayout = () => {
       section.classList.toggle('is-sticky', layout.matches);
+      stageStory.setOpen(false);
       active = undefined;
       window.removeEventListener('scroll', schedule);
       observe.disconnect();
