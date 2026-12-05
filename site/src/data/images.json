@@ -2877,6 +2877,27 @@
    "#8c9262"
   ]
  },
+ "/media/films/wildlife-wonders/player-poster.jpg": {
+  "width": 1280,
+  "height": 720,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/00041595a0-player-poster-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/00041595a0-player-poster-960.webp"
+   }
+  ],
+  "colors": [
+   "#946f4e",
+   "#b0845e",
+   "#5d4538",
+   "#bcb893",
+   "#ab996e"
+  ]
+ },
  "/media/films/wildlife-wonders/poster.jpg": {
   "width": 1280,
   "height": 720,
