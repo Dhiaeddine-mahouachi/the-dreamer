@@ -33,3 +33,10 @@
     .chapters a { padding-block: 7px; }
   }
  }
+/* Mobile Safari: video is visual-only and must not take over a swipe. */
+@media (max-width: 880px) {
+  html { scroll-behavior: auto; }
+  .diaporama { overflow-anchor: none; }
+  .diaporama .chapter-media { touch-action: pan-y; }
+  .diaporama .chapter-media > video, .diaporama .chapter-poster { pointer-events: none; }
+}
