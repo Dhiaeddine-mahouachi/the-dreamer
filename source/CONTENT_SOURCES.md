@@ -407,3 +407,28 @@ Client request: upgrade most videos, make the backgrounds match, and stop the sa
   Sound is kept, opt-in. This replaces the Tunisia-film cut (`tunisia-1600.*`), which never went live.
 - The phone loop (`phone-720.*`, from "bg phone.mp4") shows the same shots in portrait, so the hero credit reads
   "From the teaser for Wildlife Wonders". The hero's "Watch the film" button now opens Wildlife Wonders (oBRHiGLC0S4).
+
+## 2026-12-05 (second batch) — three films, About opening film, Impact clips (owner-supplied)
+
+Encoded with `scripts/encode-dec05-media.sh`. The source files are not committed.
+
+- **Shitana** (`media/films/shitana/film-720.mp4`, from "Shitana - Tunisia - 720P.mp4", 1280×676, 1:44, H.264 CRF 23).
+  Its credit card reads "Directed by Rabii Ben Brahim"; the end card shows the logos of Shitana and A.P.M.T.
+  (Association Poney Mogods pour le Tourisme). Poster: frame at 0:25.
+- **Mejerda, the path of water** (`media/films/mejerda/film-720.mp4`, the supplied 1280×720, 10:32 file remuxed with
+  faststart; 59 MB, so committed as parts under `.media-parts/media/films/mejerda/`). End credits (Arabic):
+  direction and camera, voice, editing and colour — Rabii Ben Brahim; WWF North Africa team (six names); sources from
+  the MEDGIRE project (WWF NA with Tour du Valat) and the Ministry of the Environment (2021); end logos The Dreamer,
+  WWF, Restore NAW. "Tunisia's water reservoir" is the film's own subtitle. Poster: frame at 0:41.
+- **Gökova, from local recovery to regional restoration** (`media/films/gokova/film-720.mp4`, from "Video Project
+  23 (1).mp4", 1920×1080, 52 s, scaled to 1280×720). On-screen: the title, and "Can Görgün, President of the Akyaka
+  Fishery Cooperative". No credits in the file, so Rabii's role is a TODO(client). Poster: frame at 0:22.
+- **About opening**: `media/about/this-is-tunisia-720.mp4`, the whole 21 s "This is Tunisia" vertical film (720×1280)
+  with its title and sound (opt-in). The kingfisher clip (`about/wildlife-720.mp4`) moves to the mission section.
+- **Impact, "In the field and on air"**, vertical clips 720×1280 with sound (opt-in), posters at 1.2 s:
+  `clips/kids-walk` (Culture Mag logo, English subtitles), `clips/burnt-forest`, `clips/fish-eagle` (on-screen
+  "Have you ever encountered this bird in the wild?" and "African Fish Eagle, Icthyophaga vocifer"),
+  `clips/radio-interview` (Mosaïque FM studio, Arabic subtitles), `clips/podcast-tunisia` (Blue Podcast logo,
+  Arabic subtitles). Dates and places: TODO(client).
+- The photos sent in the chat the same day (the CinémaJet walk portraits, the festival posters, the "Where is Diana?"
+  poster, the Djerba shoot) arrived as inline images only, not as files, so they are not on the site yet.

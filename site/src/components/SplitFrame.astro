@@ -2,14 +2,14 @@
 import { responsive } from '../lib/img';
 import SoundButton from './SoundButton.astro';
 /** Vertical clip beside text — makes 9:16 phone footage look intentional on a wide screen. */
-interface Props { video?: string; poster: string; alt?: string; caption?: string; reverse?: boolean; trim?: boolean; sound?: boolean }
-const { video, poster, alt = '', caption, reverse = false, trim = false, sound = false } = Astro.props;
+interface Props { video?: string; poster: string; alt?: string; caption?: string; reverse?: boolean; trim?: boolean; sound?: boolean; big?: boolean; eager?: boolean }
+const { video, poster, alt = '', caption, reverse = false, trim = false, sound = false, big = false, eager = false } = Astro.props;
 const r = responsive(poster);
 ---
-<div class:list={['split', { 'split--rev': reverse }]}>
+<div class:list={['split', { 'split--rev': reverse, 'split--big': big }]}>
   <figure class="clip">
     <div class:list={['frame', 'r-9x16', { trim }]} data-reveal-image data-sv={sound ? '' : undefined}>
-      <img src={poster} srcset={r.srcset} sizes="(max-width: 880px) 100vw, 33vw" width={r.width} height={r.height} alt={video ? '' : alt} loading="lazy" decoding="async" />
+      <img src={poster} srcset={r.srcset} sizes={big ? '(max-width: 880px) 100vw, 40vw' : '(max-width: 880px) 100vw, 33vw'} width={r.width} height={r.height} alt={video ? '' : alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
       {video && <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={video} aria-label={alt}></video>}
       {video && sound && <SoundButton />}
     </div>
@@ -24,7 +24,14 @@ const r = responsive(poster);
   .body { grid-column: 7 / span 5; display: grid; gap: 24px; }
   .split--rev .clip { grid-column: 8 / span 4; grid-row: 1; }
   .split--rev .body { grid-column: 2 / span 5; grid-row: 1; }
+  /* big: the clip fills the screen height beside the text */
+  .split--big .clip { grid-column: 1 / span 5; justify-self: center; width: min(100%, calc((100svh - 190px) * 0.5625)); }
+  .split--big .body { grid-column: 7 / -1; }
+  .split--big.split--rev .clip { grid-column: 7 / -1; }
+  .split--big.split--rev .body { grid-column: 1 / span 5; }
   @media (max-width: 880px) {
+    .split--big .clip, .split--big.split--rev .clip { grid-column: 1 / -1; width: 100%; max-width: 520px; justify-self: start; }
+    .split--big .body, .split--big.split--rev .body { grid-column: 1 / -1; }
     .clip, .split--rev .clip { grid-column: 1 / -1; grid-row: auto; max-width: 420px; }
     .body, .split--rev .body { grid-column: 1 / -1; grid-row: auto; margin-top: 40px; }
   }
