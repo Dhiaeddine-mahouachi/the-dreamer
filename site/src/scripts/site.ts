@@ -152,16 +152,16 @@ const auto = !reduce && !slow;
 const load = (v: HTMLVideoElement) => {
   if (v.src) return;
   const d = v.dataset;
-  // Hero: VP9 WebM where supported (smaller), H.264 MP4 otherwise; a portrait cut on phones.
-  const webm = !!d.srcWebm && v.canPlayType('video/webm; codecs="vp9"') !== '';
+  // Hero: H.264 MP4 first (hardware-decoded almost everywhere, so the 1080p film does not stutter); VP9 WebM only
+  // where MP4 cannot play. A portrait cut on phones.
+  const webm = !!d.srcWebm && v.canPlayType('video/mp4; codecs="avc1.640028"') === '' && v.canPlayType('video/webm; codecs="vp9"') !== '';
   v.src = (narrow ? (webm && d.srcMobileWebm) || d.srcMobile || d.src : (webm && d.srcWebm) || d.src) ?? '';
   v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
 };
 const hero = document.querySelector<HTMLVideoElement>('[data-hero-video]');
 if (hero && auto) {
-  // The poster is the LCP; the film fades in once the page has finished loading.
-  const later = () => setTimeout(() => { load(hero); hero.play().catch(() => {}); }, 1200);
-  document.readyState === 'complete' ? later() : window.addEventListener('load', later, { once: true });
+  // Starts at once; the poster (its first frame) stays until the film is really playing, so there is no jump.
+  load(hero); hero.preload = 'auto'; hero.play().catch(() => {});
 }
 
 // Inline clips play only while visible
