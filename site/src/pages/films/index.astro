@@ -20,7 +20,7 @@ const groups = order.map((t) => ({ t, rows: films.map((x, i) => ({ ...x, i })).f
 const byId = Object.fromEntries(films.map((x) => [x.f.id, x.f]));
 const names = films.map(({ f }) => f.data.title);
 const feature = byId['wildlife-wonders'];
-const featureCover = '/media/hero/films-opening.jpg';
+const featureCover = '/media/hero/films-opening-30.jpg';
 const fp = responsive(featureCover);
 ---
 <Base title="Films" image="/media/og/films.jpg" current="/films/" overlayHeader
@@ -32,7 +32,7 @@ const fp = responsive(featureCover);
       <div class="feature-media">
         <img src={featureCover} srcset={fp.srcset} sizes="100vw" width={fp.width} height={fp.height}
           alt="" fetchpriority="high" decoding="async" />
-        <video class="feature-video" muted playsinline loop preload="none" data-src="/media/hero/films-opening.mp4" data-autoplay-visible aria-hidden="true"></video>
+        <video class="feature-video" muted playsinline loop preload="none" data-src="/media/hero/films-opening-30.mp4" data-autoplay-visible aria-hidden="true"></video>
       </div>
       <div class="wrap feature-text">
         <p class="kicker">Films · Featured documentary</p>

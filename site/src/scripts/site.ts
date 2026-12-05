@@ -149,14 +149,20 @@ type Conn = { saveData?: boolean; effectiveType?: string };
 const conn = (navigator as Navigator & { connection?: Conn }).connection;
 const slow = !!conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType ?? ''));
 const auto = !reduce && !slow;
+const watchedVideos = new WeakSet<HTMLVideoElement>();
 const load = (v: HTMLVideoElement) => {
+  // Direct-src videos need the same visibility transition as lazy-loaded clips.
+  if (!watchedVideos.has(v)) {
+    watchedVideos.add(v);
+    v.addEventListener('playing', () => v.classList.add('is-playing'));
+  }
+  if (!v.paused && v.readyState >= 2) v.classList.add('is-playing');
   if (v.src) return;
   const d = v.dataset;
   // Hero: H.264 MP4 first (hardware-decoded almost everywhere, so the 1080p film does not stutter); VP9 WebM only
   // where MP4 cannot play. A portrait cut on phones.
   const webm = !!d.srcWebm && v.canPlayType('video/mp4; codecs="avc1.640028"') === '' && v.canPlayType('video/webm; codecs="vp9"') !== '';
   v.src = (narrow ? (webm && d.srcMobileWebm) || d.srcMobile || d.src : (webm && d.srcWebm) || d.src) ?? '';
-  v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
 };
 const hero = document.querySelector<HTMLVideoElement>('[data-hero-video]');
 const motionButton = hero?.closest('[data-hero]')?.querySelector<HTMLButtonElement>('[data-hero-motion]');
