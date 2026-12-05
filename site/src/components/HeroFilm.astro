@@ -25,6 +25,21 @@ const rm = posterMobile ? responsive(posterMobile) : undefined;
         data-src={video} data-src-mobile={videoMobile ?? video}
         data-src-webm={videoWebm} data-src-mobile-webm={videoMobileWebm}></video>
     )}
+    {video && (
+      /* Starts the film while the page is still arriving, not after the scripts (same rules as site.ts: never under
+         reduced motion or on a slow connection; MP4 first, WebM only where MP4 cannot play). */
+      <script is:inline>(function () {
+        var v = document.querySelector('[data-hero-video]'), d = v && v.dataset, c = navigator.connection;
+        if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ''))) return;
+        var narrow = matchMedia('(max-width: 880px)').matches;
+        var webm = v.canPlayType('video/mp4; codecs="avc1.640028"') === '' && v.canPlayType('video/webm; codecs="vp9"') !== '';
+        v.addEventListener('playing', function () { v.classList.add('is-playing'); }, { once: true });
+        v.preload = 'auto';
+        v.src = narrow ? (webm && d.srcMobileWebm) || d.srcMobile || d.src : (webm && d.srcWebm) || d.src;
+        var p = v.play(); if (p) p.catch(function () {});
+      })();</script>
+    )}
   </div>
   <div class="wrap content">
     <div class="text">

@@ -432,3 +432,6 @@ Encoded with `scripts/encode-dec05-media.sh`. The source files are not committed
   Arabic subtitles). Dates and places: TODO(client).
 - The photos sent in the chat the same day (the CinémaJet walk portraits, the festival posters, the "Where is Diana?"
   poster, the Djerba shoot) arrived as inline images only, not as files, so they are not on the site yet.
+- (later) `wildlife-1920.mp4` re-encoded with its first 3 s at a lighter setting (x264 zone CRF 31, about 1.1 MB for
+  the first 4 s instead of 2.3 MB), so the homepage film starts sooner; the rest is unchanged in quality. The film
+  now starts from an inline script while the page is still arriving.
