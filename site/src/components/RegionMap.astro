@@ -31,7 +31,7 @@ const top = compact ? 0 : 0, h = compact ? 260 : H;
 <style>
   .rmap { margin: 0; display: grid; gap: 12px; }
   svg { width: 100%; height: auto; max-height: 80vh; overflow: visible; }
-  .compact svg { max-height: none; }
+  .compact svg { max-height: none; overflow: hidden; } /* the compact view is cropped to the region: don't draw the rest of the coast over the page */
   .land { fill: var(--ink-1); stroke: var(--stone-faint); stroke-width: 1; vector-effect: non-scaling-stroke; }
   circle { fill: var(--olive); }
   text { fill: var(--stone); font-family: var(--sans); font-size: 13px; font-stretch: 92%; }

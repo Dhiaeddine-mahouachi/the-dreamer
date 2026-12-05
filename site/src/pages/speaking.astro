@@ -102,14 +102,16 @@ const diana = responsive('/assets/projects/where-is-diana.jpg');
   .rows { grid-column: 4 / -1; list-style: none; margin: 0; padding: 0; }
   .group:has(.poster) .rows { grid-column: 4 / span 5; }
   .poster { grid-column: 10 / -1; margin: 0; display: grid; gap: 10px; }
+  .presskit { grid-column: 4 / -1; margin: 0; }
   .rows a { display: grid; grid-template-columns: 9em 1fr; gap: 4px var(--gutter); padding: 16px 0; border-top: 1px solid var(--ink-2); }
   .rows .t { font-family: var(--serif); font-size: 1.1875rem; }
   .rows .w { grid-column: 2; }
   .rows a:hover .t { color: var(--olive); }
   .rows a[target='_blank'] .t::after { content: ' ↗'; color: var(--stone-faint); font-size: 0.8em; }
   @media (max-width: 880px) {
-    .head-text, .clips, .group h2, .rows, .group:has(.poster) .rows, .poster { grid-column: 1 / -1; }
+    .head-text, .clips, .group h2, .rows, .group:has(.poster) .rows, .poster, .presskit { grid-column: 1 / -1; }
     .poster { max-width: 60%; }
     .rows a { grid-template-columns: 1fr; } .rows .w { grid-column: 1; }
   }
+  @media (max-width: 640px) { .poster { max-width: 78%; } }
 </style>

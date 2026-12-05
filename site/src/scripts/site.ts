@@ -81,16 +81,16 @@ if (/^\/stories\/[^/]+\/?$/.test(location.pathname) && !reduce) {
 // Section menus: panels and their styles are built here, once, when the browser is idle (or as soon as the reader
 // reaches for the header), so every page's HTML stays light. Top links work without JS.
 const MENU_CSS = `
-.panel{position:absolute;left:0;right:0;top:100%;background:rgb(8 10 9/.97);border-top:1px solid var(--ink-2);border-bottom:1px solid var(--ink-2);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity 250ms var(--ease),transform 350ms var(--ease),visibility 0s linear 250ms}
-.has-sub:hover .panel,.has-sub:focus-within .panel{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-.panel-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);padding-top:36px;padding-bottom:44px}
-.panel-t{grid-column:1/span 3;margin:0}
-.panel-t a{font-family:var(--serif);font-size:clamp(2rem,1.4rem + 1.6vw,3rem);line-height:1;letter-spacing:-.01em;color:var(--stone)}
-.panel-l{list-style:none;margin:0;padding:0;grid-column:5/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(var(--rows),auto);grid-auto-flow:column;gap:0 var(--gutter)}
-.panel-l li{border-top:1px solid var(--ink-2);opacity:0;transform:translateY(6px);transition:opacity 300ms var(--ease),transform 400ms var(--ease)}
-.has-sub:hover .panel-l li,.has-sub:focus-within .panel-l li{opacity:1;transform:none;transition-delay:calc(60ms + var(--i)*25ms)}
-.panel-l a{display:block;padding:12px 0;font-size:1rem;color:var(--stone)}
-.panel-l a:hover{color:var(--olive)}
+.site-header .nav-panel{position:absolute;left:0;right:0;top:100%;background:rgb(8 10 9/.97);border-top:1px solid var(--ink-2);border-bottom:1px solid var(--ink-2);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity 250ms var(--ease),transform 350ms var(--ease),visibility 0s linear 250ms}
+.has-sub:hover .nav-panel,.has-sub:focus-within .nav-panel{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.site-header .nav-panel-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);padding-top:36px;padding-bottom:44px}
+.site-header .nav-panel-t{grid-column:1/span 3;margin:0}
+.site-header .nav-panel-t a{font-family:var(--serif);font-size:clamp(2rem,1.4rem + 1.6vw,3rem);line-height:1;letter-spacing:-.01em;color:var(--stone)}
+.site-header .nav-panel-l{list-style:none;margin:0;padding:0;grid-column:5/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(var(--rows),auto);grid-auto-flow:column;gap:0 var(--gutter)}
+.site-header .nav-panel-l li{border-top:1px solid var(--ink-2);opacity:0;transform:translateY(6px);transition:opacity 300ms var(--ease),transform 400ms var(--ease)}
+.has-sub:hover .nav-panel-l li,.has-sub:focus-within .nav-panel-l li{opacity:1;transform:none;transition-delay:calc(60ms + var(--i)*25ms)}
+.site-header .nav-panel-l a{display:block;padding:12px 0;font-size:1rem;color:var(--stone)}
+.site-header .nav-panel-l a:hover{color:var(--olive)}
 .site-header.is-overlay:has(.has-sub:hover),.site-header.is-overlay:has(.has-sub:focus-within){background:rgb(8 10 9/.97)}
 #mobile-nav details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 0;cursor:pointer;font-family:var(--serif);font-size:clamp(1.75rem,7.5vw,2.25rem);line-height:1.1}
 #mobile-nav details>summary::-webkit-details-marker{display:none}
@@ -101,7 +101,7 @@ const MENU_CSS = `
 #mobile-nav .m-sub li{border:0}
 #mobile-nav .m-sub a{display:block;padding:9px 0;font-family:var(--sans);font-size:1.0625rem;line-height:1.3;color:var(--stone)}
 #mobile-nav .m-sub a::after{display:none}
-@media (prefers-reduced-motion:reduce){.panel,.panel-l li{transition:none!important}}`;
+@media (prefers-reduced-motion:reduce){.site-header .nav-panel,.site-header .nav-panel-l li{transition:none!important}}`;
 const link = (label: string, href: string) => { const a = document.createElement('a'); a.href = href; a.textContent = label; return a; };
 let menusBuilt = false;
 const buildMenus = () => {
@@ -110,10 +110,10 @@ const buildMenus = () => {
   for (const { href, label, items } of nav) {
     const li = document.querySelector(`.has-sub .top[href="${href}"]`)?.closest('.has-sub');
     if (li) {
-      const panel = document.createElement('div'); panel.className = 'panel';
-      const inner = document.createElement('div'); inner.className = 'wrap panel-in';
-      const t = document.createElement('p'); t.className = 'panel-t'; t.append(link(label, href));
-      const ul = document.createElement('ul'); ul.className = 'panel-l'; ul.style.setProperty('--rows', String(Math.ceil(items.length / 3)));
+      const panel = document.createElement('div'); panel.className = 'nav-panel';
+      const inner = document.createElement('div'); inner.className = 'wrap nav-panel-in';
+      const t = document.createElement('p'); t.className = 'nav-panel-t'; t.append(link(label, href));
+      const ul = document.createElement('ul'); ul.className = 'nav-panel-l'; ul.style.setProperty('--rows', String(Math.ceil(items.length / 3)));
       items.forEach(([l, h], i) => { const it = document.createElement('li'); it.style.setProperty('--i', String(i)); it.append(link(l, h)); ul.append(it); });
       inner.append(t, ul); panel.append(inner); li.append(panel);
     }

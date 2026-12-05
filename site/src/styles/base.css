@@ -202,3 +202,17 @@ html.menu-open { overflow: hidden; }
   [data-sortable] th button { min-height: 40px; padding-inline: 4px; }
 }
 @media (max-width: 640px) { .tbl.stack a { display: inline-block; padding-block: 10px; } }
+/* Phones: a section heading and its "All …" link wrap instead of squeezing (and never push the page sideways). */
+@media (max-width: 640px) {
+  .sec-head, .more-head, .shop-head { flex-wrap: wrap; row-gap: 6px; }
+  .sec-head .link, .more-head .link { white-space: nowrap; }
+}
+/* Phones: finger-sized targets for the remaining small links (filter chips, breadcrumbs, channel lists, sources, tables). */
+@media (max-width: 640px) {
+  .chip { min-height: 44px; }
+  .crumbs a { display: inline-block; padding-block: 12px; }
+  .direct a, .sources a { display: inline-flex; align-items: center; min-height: 44px; }
+  .tbl a { display: inline-block; padding-block: 10px; }
+  .bagbtn { min-width: 44px; justify-content: center; }
+  .site-header .brand { min-height: 44px; }
+}
