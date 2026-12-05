@@ -5,6 +5,7 @@ interface Chapter {
   id: string;
   title: string;
   image: string;
+  video?: string;
   alt: string;
   caption: string;
   width?: number;
@@ -13,7 +14,7 @@ interface Chapter {
 }
 
 interface Props { chapters: Chapter[] }
-const { chapters } = Astro.props;
+const { chapters } = Astro.props as Props;
 ---
 
 <section id="wild-tunisia" class="wrap diaporama" data-diaporama aria-labelledby="wild-tunisia-title">
@@ -26,13 +27,14 @@ const { chapters } = Astro.props;
   <div class="sequence">
     <div class="stage" aria-hidden="true" data-diaporama-stage></div>
     <ol class="steps">
-      {chapters.map(({ id, title, image, alt, caption, width, height, position = 'center' }, i) => {
+      {chapters.map(({ id, title, image, video, alt, caption, width, height, position = 'center' }, i) => {
         const photo = responsive(image);
         return (
           <li id={id} class="step" tabindex="-1">
             <figure style={`--focal-point:${position}`}>
-              <img src={image} srcset={photo.srcset} width={photo.width ?? width} height={photo.height ?? height}
-                sizes="(min-width: 881px) 66vw, 90vw" alt={alt} loading="lazy" decoding="async" />
+              {video ? <video class="chapter-video" src={video} poster={image} width={width} height={height} muted playsinline loop preload="none" aria-label={alt}></video>
+                : <img src={image} srcset={photo.srcset} width={photo.width ?? width} height={photo.height ?? height}
+                  sizes="(min-width: 881px) 66vw, 90vw" alt={alt} loading="lazy" decoding="async" />}
               <figcaption>
                 <p class="meta">Chapter {i + 1} of {chapters.length}</p>
                 <h3 class="h1">{title}</h3>
@@ -53,7 +55,16 @@ const { chapters } = Astro.props;
     const stage = section.querySelector<HTMLElement>('[data-diaporama-stage]')!;
     const steps = Array.from(section.querySelectorAll<HTMLElement>('.step'));
     const links = Array.from(section.querySelectorAll<HTMLAnchorElement>('.chapters a'));
-    const frames = new Map<HTMLElement, HTMLImageElement>();
+    const frames = new Map<HTMLElement, HTMLImageElement | HTMLVideoElement>();
+    const mobileVideos = Array.from(section.querySelectorAll<HTMLVideoElement>(".chapter-video"));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const v = entry.target as HTMLVideoElement;
+        if (!layout.matches && !reduce.matches && entry.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      }
+    }, { threshold: 0.35 });
     let active: HTMLElement | undefined;
     let pending = false;
 
@@ -73,10 +84,10 @@ const { chapters } = Astro.props;
 
       let frame = frames.get(next);
       if (!frame) {
-        const source = next.querySelector('img')!;
-        frame = source.cloneNode() as HTMLImageElement;
-        frame.loading = 'eager';
-        frame.alt = '';
+        const source = next.querySelector<HTMLImageElement | HTMLVideoElement>('img, video')!;
+        frame = source.cloneNode() as HTMLImageElement | HTMLVideoElement;
+        if (frame instanceof HTMLImageElement) { frame.loading = 'eager'; frame.alt = ''; }
+        else { frame.muted = true; frame.defaultMuted = true; frame.preload = 'metadata'; frame.setAttribute('aria-hidden', 'true'); }
         frame.style.objectPosition = next.querySelector('figure')!.style.getPropertyValue('--focal-point');
         stage.append(frame);
         frames.set(next, frame);
@@ -84,9 +95,16 @@ const { chapters } = Astro.props;
       const incoming = frame;
       const show = () => {
         if (active !== next || !layout.matches) return;
-        for (const image of frames.values()) image.classList.toggle('is-active', image === incoming);
+        for (const media of frames.values()) {
+          media.classList.toggle('is-active', media === incoming);
+          if (media instanceof HTMLVideoElement) {
+            if (media === incoming) media.play().catch(() => {});
+            else media.pause();
+          }
+        }
       };
-      if (incoming.complete && incoming.naturalWidth) show();
+      if (incoming instanceof HTMLVideoElement) show();
+      else if (incoming.complete && incoming.naturalWidth) show();
       else incoming.addEventListener('load', show, { once: true });
     };
     const schedule = () => {
@@ -105,18 +123,26 @@ const { chapters } = Astro.props;
       window.removeEventListener('scroll', schedule);
       if (entry.isIntersecting && layout.matches) {
         window.addEventListener('scroll', schedule, { passive: true });
+        active = undefined;
         schedule();
-      }
+      } else for (const media of frames.values()) if (media instanceof HTMLVideoElement) media.pause();
     });
     const syncLayout = () => {
       section.classList.toggle('is-sticky', layout.matches);
       active = undefined;
       window.removeEventListener('scroll', schedule);
       observe.disconnect();
+      mobileObserver.disconnect();
+      for (const media of frames.values()) if (media instanceof HTMLVideoElement) media.pause();
+      mobileVideos.forEach((v) => v.pause());
       if (layout.matches) observe.observe(section);
-      else links.forEach((link) => link.removeAttribute('aria-current'));
+      else {
+        links.forEach((link) => link.removeAttribute('aria-current'));
+        mobileVideos.forEach((v) => mobileObserver.observe(v));
+      }
     };
     layout.addEventListener('change', syncLayout);
+    reduce.addEventListener('change', syncLayout);
     syncLayout();
   }
 </script>
@@ -132,7 +158,8 @@ const { chapters } = Astro.props;
   .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 36px; }
   .step { scroll-margin-top: 88px; }
   figure { margin: 0; display: grid; gap: 16px; }
-  figure > img { display: block; width: 100%; height: auto; }
+  figure > img, figure > video { display: block; width: 100%; height: auto; }
+  figure > video { max-height: 78svh; object-fit: contain; background: var(--ink-0); }
   figcaption { display: grid; gap: 9px; }
   .sequence { margin-bottom: 28px; }
   .stage { display: none; }
@@ -142,10 +169,11 @@ const { chapters } = Astro.props;
     .stage { display: block; position: sticky; align-self: start; top: max(76px, 12svh); aspect-ratio: 16 / 10; max-height: 73svh; overflow: hidden; background: var(--ink-1); }
     .step { display: grid; align-items: center; min-height: 62svh; border-top: 1px solid var(--ink-2); }
     .step:last-child { border-bottom: 1px solid var(--ink-2); }
-    figure > img { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+    figure > img, figure > video { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
   }
-  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .42s var(--ease); }
-  .stage img.is-active { opacity: 1; }
+  .stage img, .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .42s var(--ease); }
+  .stage video { object-fit: contain; background: var(--ink-0); }
+  .stage img.is-active, .stage video.is-active { opacity: 1; }
   @media (max-width: 640px) {
     .chapters { gap: 8px 16px; }
     .chapters a { padding-block: 7px; }

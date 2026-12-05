@@ -20,7 +20,7 @@ const groups = order.map((t) => ({ t, rows: films.map((x, i) => ({ ...x, i })).f
 const byId = Object.fromEntries(films.map((x) => [x.f.id, x.f]));
 const names = films.map(({ f }) => f.data.title);
 const feature = byId['wildlife-wonders'];
-const featureCover = '/media/films/wildlife-wonders/frame-154.jpg';
+const featureCover = '/media/hero/films-opening.jpg';
 const fp = responsive(featureCover);
 ---
 <Base title="Films" image="/media/og/films.jpg" current="/films/" overlayHeader
@@ -31,7 +31,8 @@ const fp = responsive(featureCover);
     <section class="feature" aria-labelledby="feat-t">
       <div class="feature-media">
         <img src={featureCover} srcset={fp.srcset} sizes="100vw" width={fp.width} height={fp.height}
-          alt="A cormorant perched on a post in front of breaking waves" fetchpriority="high" decoding="async" />
+          alt="" fetchpriority="high" decoding="async" />
+        <video class="feature-video" muted playsinline loop preload="none" data-src="/media/hero/films-opening.mp4" data-autoplay-visible aria-hidden="true"></video>
       </div>
       <div class="wrap feature-text">
         <p class="kicker">Films · Featured documentary</p>
@@ -39,7 +40,7 @@ const fp = responsive(featureCover);
         <p class="dek">{feature.data.subtitle}. {feature.data.logline}</p>
         <p class="feat-meta meta">{[typeLabel[feature.data.type], feature.data.year].filter(Boolean).join(', ')}</p>
         <p class="actions"><a class="btn" href={filmHref(feature)}><span class="play" aria-hidden="true"></span>Watch the film</a></p>
-        <p class="credit meta">A cormorant by the sea. Film frame.</p>
+        <p class="credit meta">Footage supplied by The Dreamer.</p>
       </div>
     </section>
   )}
@@ -58,14 +59,14 @@ const fp = responsive(featureCover);
       <div class:list={['tiles', `tiles--${Math.min(g.rows.length, 3)}`]}>
         {g.rows.map(({ f, card, meta }, i) => (
           <a class:list={['tile', { 'tile--lead': i === 0 && g.rows.length > 1 }]} href={filmHref(f)} data-film>
-            <div class="frame r-16x9 tile-img" data-reveal-image={gi === 0 && i === 0 ? undefined : ''}>
-              {card ? (() => { const r = responsive(card.image); return (
+            <div class="frame r-16x9 tile-img" data-reveal-image={f.id === 'wildlife-wonders' || (gi === 0 && i === 0) ? undefined : ''}>
+              {f.id === 'wildlife-wonders' ? <video class="auto direct" src={f.data.card?.preview} muted playsinline loop preload="metadata" data-autoplay-visible aria-hidden="true"></video> : card ? (() => { const r = responsive(card.image); return (
                 <img src={card.image} srcset={r.srcset} width={r.width} height={r.height}
                   sizes={i === 0 && g.rows.length > 1 ? '(max-width: 880px) 100vw, 64vw' : '(max-width: 880px) 100vw, 32vw'}
                   alt={card.alt} loading="lazy" decoding="async" />); })()
                 : <span class="noimg h3">{f.data.title}</span>}
-              {card?.loop ? <video class="auto" muted playsinline loop preload="none" data-autoplay-visible data-src={card.loop} aria-hidden="true"></video>
-                : card?.preview && <video muted playsinline loop preload="none" data-preview={card.preview} aria-hidden="true"></video>}
+              {f.id !== 'wildlife-wonders' && (card?.loop ? <video class="auto" muted playsinline loop preload="none" data-autoplay-visible data-src={card.loop} aria-hidden="true"></video>
+                : card?.preview && <video muted playsinline loop preload="none" data-preview={card.preview} aria-hidden="true"></video>)}
               {(card?.preview || card?.loop) && <span class="badge" aria-hidden="true"><span class="play"></span>Preview</span>}
             </div>
             <div class="tile-text">
@@ -131,7 +132,9 @@ const fp = responsive(featureCover);
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   /* featured film */
   .feature { position: relative; min-height: min(92svh, 980px); display: flex; align-items: flex-end; overflow: hidden; background: var(--ink-0); }
-  .feature-media, .feature-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; }
+  .feature-media, .feature-media img, .feature-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; }
+  .feature-video { opacity: 0; transition: opacity .4s; }
+  .feature-video.is-playing { opacity: 1; }
   .feature-media::after { content: ''; position: absolute; inset: 0; background: var(--scrim-top), radial-gradient(ellipse 78% 85% at 0% 100%, rgb(8 10 9 / .92), rgb(8 10 9 / .4) 62%, transparent 92%); }
   .feature-text { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 18px;
     padding-top: 140px; padding-bottom: clamp(40px, 7vh, 88px); }
@@ -160,7 +163,7 @@ const fp = responsive(featureCover);
   .tile-img img { transition: transform 1.2s var(--ease); }
   .tile:hover .tile-img img { transform: scale(1.025); }
   .tile-img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 500ms var(--ease); }
-  .tile.is-previewing video, .tile-img video.auto.is-playing { opacity: 1; }
+  .tile.is-previewing video, .tile-img video.auto.is-playing, .tile-img video.direct { opacity: 1; }
   .noimg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--stone-dim); }
   .badge { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 8px;
     background: rgb(8 10 9 / 0.62); color: var(--stone); font-size: var(--fs-kicker); letter-spacing: var(--track-kicker); text-transform: uppercase;
@@ -191,7 +194,7 @@ const fp = responsive(featureCover);
   .u { text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 880px) {
     .feature { min-height: 80svh; }
-    .feature-media img { object-position: 51% 42%; }
+    .feature-media img, .feature-media video { object-position: 51% 42%; }
     .feature-media::after { background: var(--scrim-top), linear-gradient(to top, rgb(8 10 9 / .88), rgb(8 10 9 / .48) 43%, transparent 75%); }
     .feature-text > *, .feature-text .credit { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
     .intro .h1, .intro .dek { grid-column: 1 / -1; }

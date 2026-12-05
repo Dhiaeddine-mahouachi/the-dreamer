@@ -97,7 +97,7 @@ const nextMeta = [typeLabel[next.data.type], next.data.year, next.data.runtime].
       watch={watchHref} stacked={thin && !playerInHero} cinema={playerInHero}>
       {playerInHero && d.player && (
         <FilmPlayer slot="player" eager src={d.player.src} poster={d.player.poster} label={d.player.label}
-          start={d.player.start} playLabel={fullFilm ? `Play ${d.title}` : undefined} sizes="100vw" />
+          start={d.player.start} autoplayFilm={film.id === "wildlife-wonders"} playLabel={fullFilm && film.id !== "wildlife-wonders" ? `Play ${d.title}` : undefined} sizes="100vw" />
       )}
       {playerInHero && !d.player && d.youtube && (
         <YouTubeFacade slot="player" eager id={d.youtube.id} title={fullTitle(film)} poster={d.youtube.poster}

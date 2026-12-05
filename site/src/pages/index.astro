@@ -60,14 +60,14 @@ const latest = (await allStories()).slice(0, 2);
   />
 
   <ScrollDiaporama chapters={[
-    { id: 'wild-tunisia-forest', title: 'Forest road', image: '/media/diaporama/forest-road.webp', width: 1600, height: 900,
-      alt: 'A white vehicle on a dirt road through a dense forest', caption: 'A road through the forest, seen from the air. Film frame from Tunisia.' },
-    { id: 'wild-tunisia-small-lives', title: 'Small lives', image: '/media/diaporama/small-lives.webp', width: 1280, height: 720, position: '88% center',
-      alt: 'An orange and black butterfly with its wings open', caption: 'A butterfly opens its wings above the grass. Film frame from Wildlife Wonders.' },
-    { id: 'wild-tunisia-coast', title: 'Coast from above', image: '/media/films/tunisia/frame-08.jpg',
-      alt: 'A rocky shoreline over clear turquoise water, seen from directly above', caption: 'The rocky shore of Dar el Janna. Film frame from Tunisia.' },
-    { id: 'wild-tunisia-water', title: 'Open water', image: '/media/diaporama/open-water.webp', width: 720, height: 450,
-      alt: 'A small red boat crossing dark blue water', caption: 'A red boat crosses open water. Film frame by The Dreamer.' },
+    { id: 'wild-tunisia-forest', title: 'Open water', image: '/media/diaporama/boat.jpg', video: '/media/diaporama/boat.mp4', width: 540, height: 960,
+      alt: 'A small boat crossing deep blue water', caption: 'A boat crosses open water.' },
+    { id: 'wild-tunisia-small-lives', title: 'Small lives', image: '/media/diaporama/insects.jpg', video: '/media/diaporama/insects.mp4', width: 540, height: 960,
+      alt: 'Insects filmed close up', caption: 'The small lives we often overlook.' },
+    { id: 'wild-tunisia-coast', title: 'Desert', image: '/media/diaporama/desert.jpg', video: '/media/diaporama/desert.mp4', width: 540, height: 960,
+      alt: 'A vehicle crossing orange sand dunes', caption: 'Across the dunes.' },
+    { id: 'wild-tunisia-water', title: 'Wild landscapes', image: '/media/diaporama/landscapes.jpg', video: '/media/diaporama/landscapes.mp4', width: 540, height: 960,
+      alt: 'Aerial views and landscapes of Tunisia', caption: 'A journey through Tunisia’s landscapes.' },
   ]} />
 
   <!-- 3. Films: Wildlife Wonders full width, then Tunisia and Blue Future. -->
@@ -78,8 +78,8 @@ const latest = (await allStories()).slice(0, 2);
     </header>
     <div class="f-feature">
       <FilmPlayer src={ww.player!.src} poster="/media/films/wildlife-wonders/frame-50.jpg" start={ww.player!.start}
-        label="Wildlife Wonders, the full documentary, with English subtitles" playLabel="Play Wildlife Wonders" sizes="100vw" />
-      <p class="wrap caption f-cap"><a class="link" href="/films/wildlife-wonders/">Wildlife Wonders</a> · Documentary · 26 min 44 sec · {ww.year} · English subtitles. Cover from the film.</p>
+        label="Wildlife Wonders, the full documentary, with English subtitles" autoplayFilm sizes="100vw" />
+      <p class="wrap caption f-cap"><a class="link" href="/films/wildlife-wonders/">Wildlife Wonders</a> · Documentary · 26 min 44 sec · {ww.year} · English subtitles.</p>
     </div>
     <div class="wrap films">
       <div class="f-a">
