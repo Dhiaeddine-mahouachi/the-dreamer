@@ -22,10 +22,10 @@ tmp=$(mktemp -d)
 ffmpeg -v error -y -i "$SRC" -map 0:v:0 -map 0:a:0 -af "afade=t=in:d=0.4,afade=t=out:st=37.5:d=1" -c:a pcm_s16le \
   -vf "crop=608:1080:x=${X}:y=0,scale=720:1280:flags=lanczos,format=yuv420p" -c:v libx264 -preset ultrafast -crf 4 "$tmp/m.mkv"
 ffmpeg -v error -y -i "$tmp/m.mkv" -c:a aac -b:a 96k -ac 2 -c:v libx264 -preset slow -crf 23 -maxrate 1450k -bufsize 2900k -profile:v high -g 60 \
-  -x264-params zones=0,89,crf=32 -movflags +faststart $OUT/phone-720.mp4 &
+  -x264-params zones=0,89,crf=32 -movflags +faststart $OUT/montage-phone-720.mp4 &
 ffmpeg -v error -y -i "$tmp/m.mkv" -c:a libopus -b:a 80k -c:v libvpx-vp9 -crf 33 -b:v 1300k -row-mt 1 -deadline good -cpu-used 2 -g 60 \
-  $OUT/phone-720.webm &
+  $OUT/montage-phone-720.webm &
 wait
-ffmpeg -v error -y -i "$tmp/m.mkv" -frames:v 1 -q:v 3 $OUT/poster-phone.jpg
+ffmpeg -v error -y -i "$tmp/m.mkv" -frames:v 1 -q:v 3 $OUT/poster-montage-phone.jpg
 rm -rf "$tmp"
-for f in $OUT/phone-720.*; do echo "$f $(du -k "$f" | cut -f1)K $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")s"; done
+for f in $OUT/montage-phone-720.*; do echo "$f $(du -k "$f" | cut -f1)K $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")s"; done

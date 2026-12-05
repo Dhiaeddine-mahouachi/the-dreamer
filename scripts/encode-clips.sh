@@ -2,6 +2,8 @@
 # Re-encode the site's short clips from the client's originals at full source width.
 # Run from the repo root after `python3 scripts/assemble-media.py` (some sources live in _site/assets).
 # Each clip: H.264 (CRF 23, 720 px wide), AAC 96k sound with short fades, +faststart, and a poster frame.
+# Sources community-coast.mp4 and rabii-speaking-background.mp4 were removed from the repo (unused by the site) after
+# commit 253aa56; restore them from git history to re-run this script.
 set -euo pipefail
 C=site/public/media/clips; H=site/public/media/hero; A=site/public/media/about
 CROP="crop=iw:ih*0.9:0:ih*0.1"

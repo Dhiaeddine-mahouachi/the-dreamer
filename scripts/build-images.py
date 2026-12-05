@@ -57,7 +57,9 @@ def main() -> None:
             continue
         im = Image.open(src)
         im = im.convert("RGB")
-        stem = hashlib.sha1(url.encode()).hexdigest()[:10] + "-" + src.stem[:40]
+        # Named from the path and the file's content: a changed picture gets a new name, so no browser or CDN
+        # can keep showing a cached old copy.
+        stem = hashlib.sha1(url.encode() + src.read_bytes()).hexdigest()[:10] + "-" + src.stem[:40]
         variants = []
         for w in WIDTHS:
             if w > im.width and variants:
@@ -70,6 +72,13 @@ def main() -> None:
             if w == im.width:
                 break
         manifest[url] = {"width": im.width, "height": im.height, "variants": variants, "colors": palette(im)}
+    # Remove derivatives no page uses any more (old names, removed pictures).
+    keep = {v["src"].rsplit("/", 1)[1] for m in manifest.values() for v in m["variants"]}
+    stale = [f for f in OUT.glob("*.webp") if f.name not in keep]
+    for f in stale:
+        f.unlink()
+    if stale:
+        print(f"removed {len(stale)} unused derivatives")
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(json.dumps(manifest, indent=1))
     print(f"{len(manifest)} images, manifest at {MANIFEST.relative_to(ROOT)}")

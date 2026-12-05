@@ -11,10 +11,10 @@ ffmpeg -v error -y -i "$SRC" -map 0:v:0 -map 0:a:0 \
   -vf "crop=1720:968:0:56,scale=1920:1080:flags=lanczos,format=yuv420p" -c:v libx264 -preset ultrafast -crf 4 \
   -af "afade=t=in:d=0.4,afade=t=out:st=37.5:d=1" -c:a pcm_s16le "$tmp/d.mkv"
 ffmpeg -v error -y -i "$tmp/d.mkv" -c:v libx264 -preset slow -crf 18 -maxrate 9000k -bufsize 18000k -profile:v high -g 60 -x264-params zones=0,89,crf=30 \
-  -c:a aac -b:a 160k -ac 2 -movflags +faststart $OUT/wildlife-1920.mp4 &
+  -c:a aac -b:a 160k -ac 2 -movflags +faststart $OUT/montage-1920.mp4 &
 ffmpeg -v error -y -i "$tmp/d.mkv" -c:v libvpx-vp9 -crf 24 -b:v 8500k -row-mt 1 -deadline good -cpu-used 2 -g 60 \
-  -c:a libopus -b:a 128k $OUT/wildlife-1920.webm &
+  -c:a libopus -b:a 128k $OUT/montage-1920.webm &
 wait
-ffmpeg -v error -y -i "$tmp/d.mkv" -frames:v 1 -q:v 2 $OUT/poster-wildlife.jpg
+ffmpeg -v error -y -i "$tmp/d.mkv" -frames:v 1 -q:v 2 $OUT/poster-montage.jpg
 rm -rf "$tmp"
-for f in $OUT/wildlife-1920.*; do echo "$f $(du -k "$f" | cut -f1)K $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")s"; done
+for f in $OUT/montage-1920.*; do echo "$f $(du -k "$f" | cut -f1)K $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")s"; done
