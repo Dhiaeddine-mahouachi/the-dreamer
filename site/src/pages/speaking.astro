@@ -1,117 +1,141 @@
 ---
-/**
- * Speaking & Media (client structure, December 2026). Was a redirect to /about/#talks until Phase 9.
- * Talks, interviews, podcasts, screen work, recognition and press. Data: src/data/site.ts.
- */
-import SoundButton from '../components/SoundButton.astro';
 import Base from '../layouts/Base.astro';
+import SoundButton from '../components/SoundButton.astro';
+import LogoRow from '../components/LogoRow.astro';
 import { responsive } from '../lib/img';
 import { talks, press, awards } from '../data/site';
-const groups: [string, string[]][] = [['Talks', ['Talk']], ['Podcasts, radio and television', ['Podcast', 'Radio', 'Television']], ['On screen', ['Acting']]];
-const diana = responsive('/assets/projects/where-is-diana.jpg');
+const categories = ['All appearances','Talks','Podcasts','Radio','Television','Film'];
+const featured = [
+  { title:'What I can do in Tunisia', platform:'TEDxDjerba', kind:'Talks', date:'December 2017', description:'A talk about pursuing a vision for Tunisia and inspiring others to act.', href:'https://www.youtube.com/watch?v=1Ljzaa3w7Bc', source:'https://www.ted.com/talks/rabii_ben_brahim_what_i_can_do_in_tunisia', sourceLabel:'Official TED talk', yt:'1Ljzaa3w7Bc' },
+  { title:'Hikmat Wehbi Podcast, episode 144', platform:'Hikmat Wehbi Podcast', kind:'Podcasts', date:'', description:'Exploring Tunisia with a camera and a backpack, and raising awareness of climate change.', href:'https://www.youtube.com/watch?v=1G0s5EGNE9M', source:'', sourceLabel:'', yt:'1G0s5EGNE9M' },
+  { title:'Nature and living with gratitude', platform:'Kïff Dealer Podcast', kind:'Podcasts', date:'January 2024', description:'A conversation about childhood, personal purpose and how nature shaped Rabii’s life.', href:'https://youtu.be/AcNYeD8vvbw', source:'https://podcasts.apple.com/us/podcast/id1553496708?i=1000642255921', sourceLabel:'Listen on Apple Podcasts', yt:'AcNYeD8vvbw' },
+];
+const extra = [
+  { title:'Live your Dream, Share and inspire', platform:'TEDxTBS', kind:'Talks', date:'October 2015', href:'https://www.youtube.com/watch?v=ZpyQ6WmJ35A', description:'A TEDx talk on pursuing a dream and inspiring others.', yt:'ZpyQ6WmJ35A' },
+  { title:'Sustainable tourism and exploration', platform:'Radio Express FM', kind:'Radio', date:'June 2020', href:'https://radioexpressfm.com/ar/الأخبار/ربيع-بن-إبراهيم-the-dreamer-يجب-خلق-الديناميكية/', description:'A radio conversation on sustainable tourism, discovery and supporting local guesthouses.', yt:'' },
+  { title:'One of Us', platform:'Mosaïque FM', kind:'Radio', date:'', href:'https://www.mosaiquefm.net/amp/fr/podcast/one-of-us/806176/invite-rabii-ben-brahim-thedreamer', description:'Guest appearance on Mosaïque FM.', yt:'' },
+];
+const kindMap: Record<string,string> = {Talk:'Talks',Podcast:'Podcasts',Radio:'Radio',Television:'Television',Acting:'Film'};
+const archive = [...extra,...talks.filter(t=>!['Talk','Podcast'].includes(t.kind)).map(t=>({title:t.title,platform:t.where,kind:kindMap[t.kind],date:t.when??'',href:t.href,description:'',yt:t.kind==='Television'?'dT68BX8jonk':t.kind==='Radio'?'5ZJtvU-VOjw':''}))];
+const clips=[
+  {id:'talk-01',title:'Direct to camera',alt:'Rabii speaking to camera with English and Arabic subtitles'},
+  {id:'podcast',title:'In conversation',alt:'Rabii speaking in the Hikmat Wehbi podcast studio'},
+  {id:'talk-03',title:'In the studio',alt:'Rabii speaking into a microphone with Arabic subtitles'},
+];
+const topics=[
+  {n:'01',title:'Nature and conservation',body:'Biodiversity, climate awareness and the people protecting wild places.'},
+  {n:'02',title:'Visual storytelling',body:'The camera as a tool to share the stories of people, wildlife and landscapes.'},
+  {n:'03',title:'Discovering Tunisia',body:'Natural heritage, exploration and sustainable tourism.'},
+  {n:'04',title:'Purpose and creativity',body:'Turning curiosity into meaningful creative work.'},
+];
+const formats=['Talks and conferences','Podcasts and interviews','Film screenings','Workshops and discussions'];
+const diana=responsive('/assets/projects/where-is-diana.jpg');
 ---
-<Base title="Speaking & Media" image="/media/og/about.jpg" current="/speaking/" overlayHeader
-  description="Rabii Ben Brahim, The Dreamer, on stage and in the media: TEDxDjerba and TEDxTBS talks, podcasts, radio and television, a lead role in a short film, an award, and the press.">
-
-  <section class="wrap head">
-    <div class="head-text">
-      <h1 class="display">On stage, on air, on screen.</h1>
-      <p class="dek">Talks, interviews and conversations about Tunisia’s nature and the people who protect it.</p>
-      <a class="btn" href="/contact/">Invite Rabii to speak</a>
+<Base title="Speaking & Media" image="/media/og/about.jpg" current="/speaking/" overlayHeader footerCta={false}
+  description="Speaking, TEDx talks, podcasts, interviews, press and film appearances by Rabii Ben Brahim, The Dreamer.">
+  <section class="speaker-hero" aria-labelledby="speaker-title">
+    <div class="hero-media">
+      <picture><source media="(max-width: 640px)" srcset="/media/clips/talk-01.jpg"/><img src="/media/hero/speaking-reel.jpg" width="1280" height="720" alt="" fetchpriority="high" decoding="async"/></picture>
+      <video class="over hero-desktop" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/hero/speaking-reel.mp4" aria-hidden="true"></video>
+      <video class="over hero-mobile" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/talk-01.mp4" aria-hidden="true"></video>
     </div>
-    <figure class="clips">
-      <div class="frame r-9x16" data-sv><img src="/media/clips/talk-01.jpg" alt="" width="540" height="960" fetchpriority="high" decoding="async" />
-        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/talk-01.mp4" aria-label="Rabii speaking to camera, with English and Arabic subtitles"></video><SoundButton /></div>
-      <div class="frame r-9x16 low" data-sv><img src="/media/clips/talk-03.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" />
-        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/talk-03.mp4" aria-label="Rabii speaking into a microphone in a studio, with Arabic subtitles"></video><SoundButton /></div>
-      <figcaption class="caption">To camera, and in the studio. Clips from The Dreamer’s channels. Sound is off until you turn it on.</figcaption>
-    </figure>
+    <div class="wrap hero-copy">
+      <p class="kicker">Speaking &amp; Media</p>
+      <h1 class="display" id="speaker-title">Beyond the frame.</h1>
+      <p class="dek">Conversations about nature, storytelling, purpose and the people shaping Tunisia’s future.</p>
+      <div class="actions"><a class="btn" href="#appearances">Explore talks and interviews</a><a class="btn btn--solid" href="/contact/">Invite Rabii to speak</a></div>
+      <p class="caption">Selected clips from The Dreamer’s appearances.</p>
+    </div>
+  </section>
+  <section class="wrap partner-strip"><LogoRow label="On stage and on air" names={['TEDxDjerba','TEDxTBS','Hikmat Wehbi Podcast','Kïff Dealer','Mosaïque FM','Radio Express FM','Sadeem']}/></section>
+
+  <section class="section wrap appearances" id="appearances">
+    <header class="section-head"><div><p class="kicker">The conversations</p><h2 class="display">Selected appearances</h2></div><p class="dek">Watch the talks and listen to the conversations in their original publications.</p></header>
+    <div class="filters" data-filters hidden aria-label="Appearance categories">
+      <label class="appearance-search"><span class="meta">Search appearances</span><input type="search" data-appearance-search placeholder="Search talks, podcasts and media"/></label>
+      {categories.map((c,i)=><button type="button" class="filter" data-category={c} aria-pressed={i===0?'true':'false'}>{c}</button>)}
+    </div>
+    <div class="features">
+      {featured.map((f,i)=><article class:list={['feature',{reverse:i%2===1}]} data-appearance data-group={f.kind}>
+        <a class="feature-media frame r-16x9" href={f.href} target="_blank" rel="noopener" aria-label={f.title}>
+          <img src={'/media/speaking/'+f.yt+'.jpg'} width="480" height="360" alt="" loading="lazy" decoding="async"/>
+          <span class="play-icon" aria-hidden="true">▶</span>
+        </a>
+        <div class="feature-copy"><p class="kicker">{f.kind} {f.date && ' / '+f.date}</p><h3 class="display">{f.title}</h3><p class="partner">{f.platform}</p><p class="prose">{f.description}</p>
+          <div class="actions"><a class="btn" href={f.href} target="_blank" rel="noopener">Watch on YouTube</a>{f.source&&<a class="link" href={f.source} target="_blank" rel="noopener">{f.sourceLabel}</a>}</div>
+        </div>
+      </article>)}
+    </div>
+    <header class="archive-head" data-archive-head><h3 class="h1">More appearances</h3><p class="meta">Talks, radio, television and film</p></header>
+    <div class="archive">
+      {archive.map(a=><article class="archive-card" data-appearance data-group={a.kind}>
+        {a.yt ? <a class="frame r-16x9 archive-media" href={a.href} target="_blank" rel="noopener" aria-label={a.title}><img src={'/media/speaking/'+a.yt+'.jpg'} width="480" height="360" alt="" loading="lazy" decoding="async"/><span class="play-icon" aria-hidden="true">▶</span></a> : a.kind==='Film' ? <a class="frame r-16x9 archive-media" href={a.href} target="_blank" rel="noopener"><img src="/assets/projects/where-is-diana.jpg" srcset={diana.srcset} width={diana.width} height={diana.height} alt="Where Is Diana? film poster" loading="lazy" decoding="async"/></a> : <div class="archive-note"><p class="kicker">{a.kind}</p><p class="h1">{a.platform}</p></div>}
+        <div class="archive-copy"><p class="kicker">{[a.kind,a.date].filter(Boolean).join(' / ')}</p><h3 class="h2">{a.title}</h3><p class="partner">{a.platform}</p>{a.description&&<p class="prose">{a.description}</p>}<a class="link" href={a.href} target="_blank" rel="noopener">{a.yt?'Watch on YouTube':'Explore appearance'}</a></div>
+      </article>)}
+    </div>
   </section>
 
-  {groups.map(([title, kinds]) => {
-    const list = talks.filter((t) => kinds.includes(t.kind));
-    return list.length > 0 && (
-      <section class="section--tight wrap group">
-        <h2 class="h2">{title}</h2>
-        <ul class="rows">
-          {list.map((t) => (
-            <li><a href={t.href} target="_blank" rel="noopener">
-              <span class="meta num">{t.when ?? ''}</span>
-              <span class="t">{t.title}</span>
-              <span class="meta w">{t.where}</span>
-            </a></li>
-          ))}
-        </ul>
-        {kinds.includes('Podcast') && (
-          <figure class="poster">
-            <div class="frame r-9x16" data-sv>
-              <img src="/media/clips/podcast.jpg" alt="" width="540" height="960" loading="lazy" decoding="async" />
-              <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/clips/podcast.mp4"
-                aria-label="Rabii talking in a podcast studio about success and social status, with English and Arabic subtitles"></video>
-              <SoundButton />
-            </div>
-            <figcaption class="caption">On the Hikmat Wehbi Podcast. A clip, with English and Arabic subtitles.</figcaption>
-          </figure>
-        )}
-        {kinds.includes('Acting') && (
-          <figure class="poster">
-            <img src="/assets/projects/where-is-diana.jpg" srcset={diana.srcset} width={diana.width} height={diana.height} sizes="(max-width: 880px) 60vw, 22vw"
-              alt="Where Is Diana? film poster: three people crossing a stream between hills, under the title" loading="lazy" decoding="async" />
-            <figcaption class="caption">Where Is Diana? The film’s poster.</figcaption>
-          </figure>
-        )}
-      </section>
-    );
-  })}
-
-  <section class="section--tight wrap group" id="recognition">
-    <h2 class="h2">Recognition</h2>
-    <ul class="rows">
-      {awards.map((a) => (
-        <li><a href={a.href} target="_blank" rel="noopener"><span class="meta num">{a.when}</span><span class="t">{a.title}</span><span class="meta w">{a.where}</span></a></li>
-      ))}
-    </ul>
+  <section class="section wrap field">
+    <header class="section-head"><div><p class="kicker">In his own words</p><h2 class="display">Moments from the conversation.</h2></div><p class="dek">Original clips, with sound available at a tap.</p></header>
+    <div class="field-grid">{clips.map(c=><figure><div class="frame r-9x16" data-sv><img src={'/media/clips/'+c.id+'.jpg'} width="540" height="960" alt="" loading="lazy" decoding="async"/><video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={'/media/clips/'+c.id+'.mp4'} aria-label={c.alt}></video><SoundButton/></div><figcaption class="caption">{c.title}</figcaption></figure>)}</div>
+    <a class="link" href="https://www.youtube.com/@thedreamerwildandfree" target="_blank" rel="noopener">The Dreamer on YouTube</a>
   </section>
 
-  <section class="section--tight wrap group" id="press">
-    <h2 class="h2">In the press</h2>
-    <ul class="rows">
-      {press.map((p) => (
-        <li><a href={p.href} target="_blank" rel="noopener">
-          <span class="meta num">{p.when ?? ''}</span>
-          <span class="t" lang={p.lang === 'In French' ? 'fr' : undefined}>{p.title}</span>
-          <span class="meta w">{p.outlet}, {p.lang.replace('In ', 'in ')}</span>
-        </a></li>
-      ))}
-    </ul>
-    <p class="presskit"><a class="link" href="/press/">Press kit: biography, facts and film frames</a></p>
-    <!-- TODO(client): downloadable press kit files (portraits, approved portraits, logo) for download (AUDIT step 66). -->
+  <section class="section wrap topics">
+    <header class="section-head"><div><p class="kicker">Speaking themes</p><h2 class="display">Ideas worth sharing.</h2></div><p class="dek">Potential conversation themes rooted in Rabii’s films and public appearances.</p></header>
+    <div class="topic-grid">{topics.map(t=><article><p class="meta num">{t.n}</p><h3 class="h2">{t.title}</h3><p class="prose">{t.body}</p></article>)}</div>
+    <div class="formats"><h3 class="h2">Event formats</h3><ul>{formats.map(f=><li>{f}</li>)}</ul></div>
+  </section>
+  <section class="section--tight wrap recognition" id="recognition">
+    <header class="section-head"><div><p class="kicker">Milestones</p><h2 class="h1">Recognition</h2></div></header>
+    {awards.map(a=><article class="award"><p class="display num">{a.when}</p><div><h3 class="h1">{a.title}</h3><p class="dek">{a.where}</p><a class="link" href={a.href} target="_blank" rel="noopener">Read the announcement</a></div></article>)}
+  </section>
+  <section class="section wrap press" id="press">
+    <header class="section-head"><div><p class="kicker">Media coverage</p><h2 class="display">In the press</h2></div><a class="btn" href="/press/">Press kit</a></header>
+    <div class="press-grid">{press.map(p=><article><p class="kicker">{p.outlet}</p><h3 class="h2" lang={p.lang==='In French'?'fr':undefined}>{p.title}</h3><p class="meta">{[p.when,p.lang].filter(Boolean).join(' / ')}</p><a class="link" href={p.href} target="_blank" rel="noopener">Read article</a></article>)}</div>
+  </section>
+  <section class="section wrap close">
+    <p class="kicker">Your next event</p><h2 class="display">Let’s start a conversation.</h2><p class="dek">Share your event, audience and the ideas you want to explore.</p><div class="actions"><a class="btn btn--solid" href="/contact/">Invite Rabii to speak</a><a class="link" href="/press/">Explore the press kit</a></div>
   </section>
 </Base>
-
+<script>
+  const controls=document.querySelector<HTMLElement>('[data-filters]');
+  const buttons=[...document.querySelectorAll<HTMLButtonElement>('[data-category]')];
+  const cards=[...document.querySelectorAll<HTMLElement>('[data-appearance]')];
+  const heading=document.querySelector<HTMLElement>('[data-archive-head]');
+  const search=document.querySelector<HTMLInputElement>('[data-appearance-search]');
+  let selected='All appearances';
+  const apply=(cat:string)=>{selected=cat;const query=(search?.value||'').trim().toLocaleLowerCase();buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===cat)));cards.forEach(c=>{c.hidden=(cat!=='All appearances'&&c.dataset.group!==cat)||!!(query&&!c.textContent?.toLocaleLowerCase().includes(query));});if(heading)heading.hidden=!cards.some(c=>c.classList.contains('archive-card')&&!c.hidden);};
+  search?.addEventListener('input',()=>apply(selected));
+  if(controls){controls.hidden=false;buttons.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.category||'All appearances')));}
+</script>
 <style>
-  .head { padding-top: calc(76px + clamp(40px, 7vh, 96px)); padding-bottom: clamp(32px, 4vw, 64px);
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: end; }
-  .head-text { grid-column: 1 / span 6; display: grid; gap: 24px; justify-items: start; padding-bottom: 6%; }
-  .clips { grid-column: 7 / -1; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-items: start; }
-  .clips .low { margin-top: 18%; }
-  .clips .caption { grid-column: 1 / -1; }
-  .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .group { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 24px; border-top: 1px solid var(--ink-2); align-items: start; }
-  .group h2 { grid-column: 1 / span 3; }
-  .rows { grid-column: 4 / -1; list-style: none; margin: 0; padding: 0; }
-  .group:has(.poster) .rows { grid-column: 4 / span 5; }
-  .poster { grid-column: 10 / -1; margin: 0; display: grid; gap: 10px; }
-  .presskit { grid-column: 4 / -1; margin: 0; }
-  .rows a { display: grid; grid-template-columns: 9em 1fr; gap: 4px var(--gutter); padding: 16px 0; border-top: 1px solid var(--ink-2); }
-  .rows .t { font-family: var(--serif); font-size: 1.1875rem; }
-  .rows .w { grid-column: 2; }
-  .rows a:hover .t { color: var(--olive); }
-  .rows a[target='_blank'] .t::after { content: ' ↗'; color: var(--stone-faint); font-size: 0.8em; }
-  @media (max-width: 880px) {
-    .head-text, .clips, .group h2, .rows, .group:has(.poster) .rows, .poster, .presskit { grid-column: 1 / -1; }
-    .poster { max-width: 60%; }
-    .rows a { grid-template-columns: 1fr; } .rows .w { grid-column: 1; }
-  }
-  @media (max-width: 640px) { .poster { max-width: 78%; } }
+  .speaker-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:94svh;overflow:hidden;background:var(--ink-0);}
+  .hero-media{position:absolute;inset:0;z-index:-2;} .hero-media img,.over{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .hero-mobile{display:none;} .speaker-hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(8 10 9/.96),rgb(8 10 9/.38) 52%,transparent 90%);}
+  .hero-copy{display:grid;gap:20px;justify-items:start;padding-top:120px;padding-bottom:clamp(36px,7svh,88px);} .hero-copy .display{max-width:16ch;} .hero-copy .dek{max-width:46ch;}
+  .actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;}
+  .partner-strip{padding-top:24px;} .appearances{scroll-margin-top:80px;}
+  .section-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:40px;} .section-head>div{display:grid;gap:10px;} .section-head .dek{max-width:37ch;}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:32px;} .filters[hidden],article[hidden],.archive-head[hidden]{display:none;}
+  .appearance-search{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;margin-bottom:10px;}.appearance-search input{font:inherit;color:var(--stone);background:var(--ink-1);border:1px solid var(--ink-3);padding:10px 12px;width:min(100%,360px);}
+  .filter{cursor:pointer;background:none;border:1px solid var(--ink-3);color:var(--stone-dim);padding:10px 16px;font-size:var(--fs-ui);} .filter[aria-pressed=true]{background:var(--stone);color:var(--ink-0);border-color:var(--stone);}
+  .features{display:grid;gap:clamp(48px,7vw,106px);} .feature{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,70px);padding-block:24px;border-top:1px solid var(--ink-2);}
+  .feature.reverse{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);} .reverse .feature-media{grid-column:2;grid-row:1;} .reverse .feature-copy{grid-column:1;grid-row:1;}
+  .feature-media,.archive-media{display:block;position:relative;} .feature-media img,.archive-media img{width:100%;height:100%;object-fit:contain;background:var(--ink-1);}
+  .play-icon{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgb(8 10 9/.82);color:var(--stone);border:1px solid var(--stone-dim);}
+  .feature-copy,.archive-copy{display:grid;gap:16px;justify-items:start;min-width:0;} .feature-copy .display{font-size:clamp(2rem,3.4vw,3.8rem);}
+  .partner{font-family:var(--serif);font-size:1.125rem;color:var(--stone-dim);}
+  .archive-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:clamp(40px,6vw,80px) 0 24px;padding-top:24px;border-top:1px solid var(--ink-2);}
+  .archive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px var(--gutter);} .archive-card{min-width:0;display:grid;gap:18px;align-content:start;}
+  .archive-note{display:grid;aspect-ratio:16/9;align-content:center;gap:14px;padding:24px;background:var(--ink-1);} .archive-note .h1{font-size:clamp(1.3rem,2vw,2rem);}
+  .field,.topics,.recognition,.press,.close{border-top:1px solid var(--ink-2);}
+  .field-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter);margin-bottom:28px;} .field-grid figure{margin:0;display:grid;gap:12px;} .field-grid .frame{max-height:66svh;} .field-grid .frame img,.field-grid .over{object-fit:contain;} .frame :global(.snd){z-index:2;}
+  .topic-grid,.press-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gutter);} .topic-grid article,.press-grid article{display:grid;align-content:start;justify-items:start;gap:12px;padding:24px 0 36px;border-top:1px solid var(--ink-2);}
+  .formats{display:grid;gap:20px;padding-top:28px;border-top:1px solid var(--ink-2);} .formats ul{margin:0;list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px 30px;}
+  .award{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:28px;border-top:1px solid var(--ink-2);padding:28px 0;} .award>div{display:grid;gap:16px;justify-items:start;} .award>.display{color:var(--olive);}
+  .close{display:grid;gap:24px;justify-items:start;} .close .display{max-width:16ch;}
+  @media(max-width:880px){.speaker-hero{min-height:86svh;}.hero-copy{padding-bottom:40px;}.feature,.feature.reverse{grid-template-columns:1fr;gap:22px;}.reverse .feature-media,.reverse .feature-copy{grid-column:1;grid-row:auto;}.archive{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:640px){.hero-desktop{display:none;}.hero-mobile{display:block;}.archive,.topic-grid,.press-grid,.award{grid-template-columns:1fr;}.field-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:74%;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;}.field-grid figure{scroll-snap-align:start;}.field-grid .frame{max-height:340px;}.filters{gap:6px;}.filter{padding:9px 12px;}.section-head{margin-bottom:24px;}}
+  @media(prefers-reduced-motion:reduce){.hero-media video,.field-grid video{display:none;}}
 </style>
