@@ -379,7 +379,7 @@ Client request: upgrade most videos, make the backgrounds match, and stop the sa
 - Phone: `loop-mobile.{mp4,webm}` and `poster-mobile.jpg`, made with `scripts/encode-hero-mobile.sh` from the supplied
   portrait film `bg phone.mp4` (1080×1920, 89 s): 7.0–73.6 s, i.e. without the opening title card and without the
   closing fieldwork shots of people (brand logos on clothing). 720×1280 with the film's sound, opt-in via the sound
-  button (shown on phones only, since the desktop loop is silent). TODO(client): the phone film's title.
+  button (shown on phones only, since the desktop loop is silent). (Identified later the same day as the portrait version of the Wildlife Wonders teaser; see below.)
 - The source films are not committed (79 MB and 224 MB).
 
 ## 2026-12-05 — Wildlife Wonders full film and Blue Future trailer (owner-supplied)
@@ -397,3 +397,13 @@ Client request: upgrade most videos, make the backgrounds match, and stop the sa
 - `site/public/media/films/tunisia/card-loop.mp4` and `card-poster.jpg`: the owner-supplied 90 s cut of the Tunisia
   film ("Video Project 32.mp4", 1920×1080), cropped 4:5 from the centre (738×922 from 591,52, which also drops the
   letterbox, logo and place names), 720×900, silent. Plays by itself on the homepage Tunisia card.
+
+## 2026-12-05 (later) — Desktop homepage background replaced
+
+- `site/public/media/hero/wildlife-1920.{mp4,webm}` and `poster-wildlife.jpg`, made with `scripts/encode-hero.sh` from the
+  owner-supplied teaser "Wildlife Wonders (coming soon).mp4" (1920×1080, 59.94 fps, 84 s, with sound): 0–58.6 s
+  (wildlife only; no fieldwork shots with people, no end card), cropped 1720×968 from (0,56) to remove the logo,
+  scaled to 1920×1080 at 30 fps, kept at high quality at the client's request (MP4 30 MB, WebM 25 MB; budget 36 MB).
+  Sound is kept, opt-in. This replaces the Tunisia-film cut (`tunisia-1600.*`), which never went live.
+- The phone loop (`phone-720.*`, from "bg phone.mp4") shows the same shots in portrait, so the hero credit reads
+  "From the teaser for Wildlife Wonders". The hero's "Watch the film" button now opens Wildlife Wonders (oBRHiGLC0S4).

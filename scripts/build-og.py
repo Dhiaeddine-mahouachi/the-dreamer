@@ -14,7 +14,7 @@ OUT = SITE / "public/media/og"
 W, H = 1200, 630
 
 PAGES = {  # page -> (image, vertical focus 0..1)
-    "default": ("/media/hero/poster-tunisia.jpg", 0.5),
+    "default": ("/media/hero/poster-wildlife.jpg", 0.5),
     "films": ("/media/films/tunisia/frame-09.jpg", 0.5),
     "photography": ("/assets/photography/469728961.jpg", 0.35),
     "about": ("/media/about/wildlife-poster.jpg", 0.45),

@@ -2159,29 +2159,29 @@
    "#423a27"
   ]
  },
- "/media/hero/poster-tunisia.jpg": {
-  "width": 1600,
-  "height": 900,
+ "/media/hero/poster-wildlife.jpg": {
+  "width": 1920,
+  "height": 1080,
   "variants": [
    {
     "w": 480,
-    "src": "/media/r/68fd5cf489-poster-tunisia-480.webp"
+    "src": "/media/r/6e9aaafc5f-poster-wildlife-480.webp"
    },
    {
     "w": 960,
-    "src": "/media/r/68fd5cf489-poster-tunisia-960.webp"
+    "src": "/media/r/6e9aaafc5f-poster-wildlife-960.webp"
    },
    {
     "w": 1600,
-    "src": "/media/r/68fd5cf489-poster-tunisia-1600.webp"
+    "src": "/media/r/6e9aaafc5f-poster-wildlife-1600.webp"
    }
   ],
   "colors": [
-   "#193844",
-   "#121e28",
-   "#1b6362",
-   "#1b5255",
-   "#4a8380"
+   "#437193",
+   "#6ea0c4",
+   "#2c2e26",
+   "#574c3e",
+   "#40432e"
   ]
  },
  "/media/impact/cinemajet-walk.jpg": {
@@ -2274,11 +2274,11 @@
    }
   ],
   "colors": [
-   "#28271e",
-   "#0f1313",
-   "#1b1c1a",
-   "#5c513b",
-   "#151918"
+   "#193643",
+   "#121e28",
+   "#1a6362",
+   "#1b5155",
+   "#4c8381"
   ]
  },
  "/media/og/films.jpg": {
@@ -2295,11 +2295,11 @@
    }
   ],
   "colors": [
-   "#2f726f",
-   "#2d2c20",
-   "#3b4c50",
-   "#a0a6ba",
-   "#947f6e"
+   "#30291b",
+   "#404b4f",
+   "#a6a9c4",
+   "#4a737f",
+   "#a78c7c"
   ]
  },
  "/media/og/impact.jpg": {
@@ -2358,11 +2358,11 @@
    }
   ],
   "colors": [
-   "#c9d1d4",
-   "#1d1b19",
-   "#8c9aa5",
-   "#292723",
-   "#3d3832"
+   "#c9d1d5",
+   "#9cacb9",
+   "#1f1d1a",
+   "#302d28",
+   "#5b6167"
   ]
  },
  "/media/og/species.jpg": {

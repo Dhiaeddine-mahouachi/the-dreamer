@@ -11,6 +11,8 @@ const budgets = [
   { test: (p) => p.endsWith('.html'), max: 220 * KB, what: 'page HTML' },
   { test: (p) => /^_astro\/.*\.js$/.test(p), max: 60 * KB, what: 'script bundle' },
   { test: (p) => /^media\/hero\/phone-720\.(mp4|webm)$/.test(p), max: 8 * MB, what: 'mobile hero video' },
+  // Desktop loop kept at high quality (Dec 2026, client request). It loads after the page, so it does not touch LCP.
+  { test: (p) => /^media\/hero\/wildlife-1920\.(mp4|webm)$/.test(p), max: 36 * MB, what: 'desktop hero video' },
   { test: (p) => /^media\/hero\/.*\.(mp4|webm)$/.test(p), max: 25 * MB, what: 'hero video' },
   { test: (p) => /\.(jpe?g|webp|png)$/.test(p) && !p.startsWith('media/og/'), max: 1.2 * MB, what: 'image' },
 ];
