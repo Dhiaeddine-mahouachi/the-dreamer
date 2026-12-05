@@ -10,7 +10,7 @@ const budgets = [
   { test: (p) => p === 'index.html', max: 90 * KB, what: 'homepage HTML (inline CSS included)' },
   { test: (p) => p.endsWith('.html'), max: 220 * KB, what: 'page HTML' },
   { test: (p) => /^_astro\/.*\.js$/.test(p), max: 60 * KB, what: 'script bundle' },
-  { test: (p) => /^media\/hero\/loop-mobile\.(mp4|webm)$/.test(p), max: 8 * MB, what: 'mobile hero video' },
+  { test: (p) => /^media\/hero\/phone-720\.(mp4|webm)$/.test(p), max: 8 * MB, what: 'mobile hero video' },
   { test: (p) => /^media\/hero\/.*\.(mp4|webm)$/.test(p), max: 25 * MB, what: 'hero video' },
   { test: (p) => /\.(jpe?g|webp|png)$/.test(p) && !p.startsWith('media/og/'), max: 1.2 * MB, what: 'image' },
 ];

@@ -35,9 +35,9 @@ ffmpeg -v error -y "${args[@]}" -filter_complex "$FILTER" \
   -map "[dv]" -c:v libx264 -preset ultrafast -crf 8 "$tmp/d.mkv"
 x264() { ffmpeg -v error -y -i "$1" -an -c:v libx264 -preset slow -crf "$3" -maxrate "$4" -bufsize "$5" -profile:v high -g 60 -movflags +faststart "$2"; }
 vp9() { ffmpeg -v error -y -i "$1" -an -c:v libvpx-vp9 -crf "$3" -b:v "$4" -row-mt 1 -deadline good -cpu-used 2 -g 60 "$2"; }
-x264 "$tmp/d.mkv" $OUT/loop-1080.mp4   24 2200k 4400k &
-vp9  "$tmp/d.mkv" $OUT/loop-1080.webm  34 1900k &
+x264 "$tmp/d.mkv" $OUT/tunisia-1600.mp4   24 2200k 4400k &
+vp9  "$tmp/d.mkv" $OUT/tunisia-1600.webm  34 1900k &
 wait
-ffmpeg -v error -y -ss 0.4 -i "$tmp/d.mkv" -frames:v 1 -q:v 3 $OUT/poster.jpg
+ffmpeg -v error -y -ss 0.4 -i "$tmp/d.mkv" -frames:v 1 -q:v 3 $OUT/poster-tunisia.jpg
 rm -rf "$tmp"
-for f in $OUT/loop-1080.*; do echo "$f $(du -k "$f" | cut -f1)K $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")s"; done
+for f in $OUT/tunisia-1600.*; do echo "$f $(du -k "$f" | cut -f1)K $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")s"; done

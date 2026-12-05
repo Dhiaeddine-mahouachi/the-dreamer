@@ -1464,16 +1464,16 @@
    }
   ],
   "colors": [
-   "#34343d",
+   "#34353d",
    "#b39674",
-   "#6d6662",
+   "#6d6762",
    "#b8b1a8",
    "#dabd92"
   ]
  },
  "/media/clips/enda-award.jpg": {
-  "width": 540,
-  "height": 960,
+  "width": 720,
+  "height": 1280,
   "variants": [
    {
     "w": 480,
@@ -1481,11 +1481,11 @@
    }
   ],
   "colors": [
-   "#c19e91",
+   "#c19e90",
    "#785c52",
-   "#6b544b",
-   "#473932",
-   "#8e7065"
+   "#6a544b",
+   "#8e6f64",
+   "#463832"
   ]
  },
  "/media/clips/fieldwork.jpg": {
@@ -1506,8 +1506,8 @@
   ]
  },
  "/media/clips/podcast.jpg": {
-  "width": 540,
-  "height": 960,
+  "width": 720,
+  "height": 1280,
   "variants": [
    {
     "w": 480,
@@ -1516,15 +1516,15 @@
   ],
   "colors": [
    "#050404",
-   "#91675f",
-   "#8b7e7d",
-   "#593730",
-   "#9fa4a2"
+   "#92675f",
+   "#8c7e7d",
+   "#583730",
+   "#9fa3a2"
   ]
  },
  "/media/clips/talk-01.jpg": {
-  "width": 540,
-  "height": 960,
+  "width": 720,
+  "height": 1280,
   "variants": [
    {
     "w": 480,
@@ -1532,16 +1532,16 @@
    }
   ],
   "colors": [
-   "#30201e",
    "#14141e",
-   "#373452",
-   "#474453",
-   "#8d6b5d"
+   "#30201e",
+   "#363553",
+   "#4c454f",
+   "#8f6c5f"
   ]
  },
  "/media/clips/talk-03.jpg": {
-  "width": 540,
-  "height": 960,
+  "width": 720,
+  "height": 1280,
   "variants": [
    {
     "w": 480,
@@ -1549,16 +1549,16 @@
    }
   ],
   "colors": [
-   "#373037",
+   "#373137",
    "#bea8c6",
-   "#6f5666",
-   "#2a262c",
-   "#6e1c2f"
+   "#2b262c",
+   "#6f5665",
+   "#741a2e"
   ]
  },
  "/media/clips/this-is-tunisia.jpg": {
-  "width": 540,
-  "height": 864,
+  "width": 720,
+  "height": 1152,
   "variants": [
    {
     "w": 480,
@@ -1566,11 +1566,11 @@
    }
   ],
   "colors": [
-   "#71542a",
-   "#533b18",
-   "#95a4af",
-   "#9baeba",
-   "#87724f"
+   "#42798a",
+   "#4a626e",
+   "#315c5f",
+   "#4089a1",
+   "#83a9b7"
   ]
  },
  "/media/films/bizerte-yt.jpg": {
@@ -1609,6 +1609,27 @@
    "#dce6ed",
    "#e1e9f0",
    "#dde6ec"
+  ]
+ },
+ "/media/films/blue-future/trailer-poster.jpg": {
+  "width": 1280,
+  "height": 720,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/01f4980463-trailer-poster-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/01f4980463-trailer-poster-960.webp"
+   }
+  ],
+  "colors": [
+   "#7e7364",
+   "#212e2d",
+   "#41443a",
+   "#2e312d",
+   "#1d2222"
   ]
  },
  "/media/films/defender-scope.jpg": {
@@ -1853,6 +1874,23 @@
    "#81a887"
   ]
  },
+ "/media/films/tunisia/card-poster.jpg": {
+  "width": 720,
+  "height": 900,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/f008c1d53d-card-poster-480.webp"
+   }
+  ],
+  "colors": [
+   "#1e6568",
+   "#222b32",
+   "#225559",
+   "#2a7478",
+   "#6f9d9c"
+  ]
+ },
  "/media/films/tunisia/frame-01.jpg": {
   "width": 1600,
   "height": 900,
@@ -2083,46 +2121,67 @@
    "#1b1c0d"
   ]
  },
- "/media/hero/poster-mobile.jpg": {
+ "/media/films/wildlife-wonders/poster.jpg": {
+  "width": 1280,
+  "height": 720,
+  "variants": [
+   {
+    "w": 480,
+    "src": "/media/r/e34af16db4-poster-480.webp"
+   },
+   {
+    "w": 960,
+    "src": "/media/r/e34af16db4-poster-960.webp"
+   }
+  ],
+  "colors": [
+   "#17190c",
+   "#393d2e",
+   "#728d8b",
+   "#aab7a6",
+   "#ece4ce"
+  ]
+ },
+ "/media/hero/poster-phone.jpg": {
   "width": 720,
   "height": 1280,
   "variants": [
    {
     "w": 480,
-    "src": "/media/r/cebc9b96b1-poster-mobile-480.webp"
+    "src": "/media/r/3c4d91bfb9-poster-phone-480.webp"
    }
   ],
   "colors": [
-   "#1f6467",
-   "#10161c",
-   "#294d50",
-   "#247376",
-   "#68999a"
+   "#141309",
+   "#090b04",
+   "#201d0d",
+   "#2a2310",
+   "#423a27"
   ]
  },
- "/media/hero/poster.jpg": {
+ "/media/hero/poster-tunisia.jpg": {
   "width": 1600,
   "height": 900,
   "variants": [
    {
     "w": 480,
-    "src": "/media/r/be3e112b23-poster-480.webp"
+    "src": "/media/r/68fd5cf489-poster-tunisia-480.webp"
    },
    {
     "w": 960,
-    "src": "/media/r/be3e112b23-poster-960.webp"
+    "src": "/media/r/68fd5cf489-poster-tunisia-960.webp"
    },
    {
     "w": 1600,
-    "src": "/media/r/be3e112b23-poster-1600.webp"
+    "src": "/media/r/68fd5cf489-poster-tunisia-1600.webp"
    }
   ],
   "colors": [
-   "#1a3a47",
-   "#121f29",
-   "#1d5558",
-   "#1e6565",
-   "#548887"
+   "#193844",
+   "#121e28",
+   "#1b6362",
+   "#1b5255",
+   "#4a8380"
   ]
  },
  "/media/impact/cinemajet-walk.jpg": {
