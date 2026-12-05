@@ -1,111 +1,220 @@
 ---
-/**
- * Projects & Collaborations (client structure, December 2026). Was a redirect to /films/ until Phase 9.
- * Organisations, institutions and brands Rabii has worked with; data in src/data/site.ts (collaborations).
- */
+/** Collaboration portfolio. Project records and anchors remain in data/site.ts. */
 import Base from '../layouts/Base.astro';
 import LogoRow from '../components/LogoRow.astro';
 import SoundButton from '../components/SoundButton.astro';
 import { responsive } from '../lib/img';
 import { collaborations, partners, collabId } from '../data/site';
-const road = '/media/clips/across-tunisia';
+
+const featureIds = ['defender', 'blue-future', 'wildlife-wonders'];
+const features = featureIds.map(id => collaborations.find(c => collabId(c) === id)!);
+const archive = collaborations.filter(c => !featureIds.includes(collabId(c)));
+const detail = {
+  defender: {
+    tag: 'Brand campaign', year: '2021',
+    role: 'Campaign film production',
+    context: 'For the Tunisian launch of the new Defender, the campaign brought together automotive adventure and The Dreamer’s connection to the outdoors.',
+    media: '/media/films/defender/still-5-6.jpg',
+    preview: '/media/films/defender-preview-960.mp4',
+    source: 'https://ykone.com/portfolio/landrover-defender/',
+    sourceLabel: 'Agency case study', youtube: 'https://www.youtube.com/watch?v=YkmgKAZFtXs',
+  },
+  'blue-future': {
+    tag: 'Conservation documentary', year: '2021',
+    role: 'Co-filmmaker',
+    context: 'An international documentary about people building sustainable livelihoods around the Mediterranean, through fishing, tourism and renewable energy.',
+    media: '/media/films/blue-future/frame-30.jpg',
+    preview: '/media/films/blue-future/preview-960.mp4',
+    source: 'https://www.wwf.it/area-stampa/blue-future-il-documentario-wwf-sui-lavori-blu/',
+    sourceLabel: 'WWF production credits', youtube: 'https://www.youtube.com/watch?v=lMdBvl2zNl0',
+  },
+  'wildlife-wonders': {
+    tag: 'Wildlife documentary', year: '2025',
+    role: 'Documentary production',
+    context: 'Produced with wildlife ecologist Zakher Bouragaoui within the National Geographic-supported Tunisian Wonders initiative, exploring biodiversity and conservation in Tunisia.',
+    media: '/media/films/wildlife-wonders/frame-50.jpg',
+    preview: '/media/films/wildlife-wonders/preview-960.mp4',
+    source: 'https://www.linkedin.com/posts/rabii-ben-brahim-007309141_wildlife-wonders-activity-7311423928600596482-iWgy',
+    sourceLabel: 'Project announcement', youtube: 'https://www.youtube.com/watch?v=oBRHiGLC0S4',
+  },
+};
+const moreSources: Record<string,{href:string,label:string}> = {
+  'cine-balade-workshop-and-screening': {href:'https://www.cinematdour.tn/cinemajet/programme?etape=zaghouan',label:'Festival programme'},
+  'michael-philip-cracknell-environmental-award': {href:'https://www.endarabe.org.tn/prixmichael/',label:'Award information'},
+  'where-is-diana': {href:'https://www.marbellafilmfestival.com/festival-2024/',label:'Festival awards'},
+};
+const categories = ['All projects','Brands','Documentaries','Conservation','Events','Film'];
+const group = (c: typeof collaborations[number]) => c.kind === 'Brand' ? 'Brands' : c.kind === 'Science' ? 'Documentaries Conservation' : c.kind === 'Organisation' ? (c.project === 'Blue Future' ? 'Documentaries Conservation' : 'Conservation') : c.kind === 'Film' ? 'Film' : 'Events';
+const field = [
+  {id:'defender-bts',title:'Behind the Defender campaign',alt:'Behind-the-scenes footage of the Defender shoot'},
+  {id:'fieldwork',title:'Wildlife filmmaking in the field',alt:'Wildlife research and camera work in Tunisia'},
+  {id:'across-tunisia',title:'Across Tunisia',alt:'Aerial and landscape footage from across Tunisia'},
+];
+const offerings = [
+  {n:'01',title:'Brand films',body:'Campaigns and visual stories rooted in real places.'},
+  {n:'02',title:'Documentary production',body:'People, wildlife and the stories behind conservation.'},
+  {n:'03',title:'Photography',body:'Editorial imagery, landscapes and field documentation.'},
+  {n:'04',title:'Tourism storytelling',body:'A cinematic perspective on destinations and cultural heritage.'},
+  {n:'05',title:'Conservation campaigns',body:'Visual storytelling around biodiversity and environmental action.'},
+  {n:'06',title:'Screenings and workshops',body:'Community encounters, talks and creative learning.'},
+];
 ---
-<Base title="Projects & Collaborations" image="/media/og/films.jpg" current="/collaborations/" overlayHeader
+<Base title="Projects & Collaborations" image="/media/og/films.jpg" current="/collaborations/" overlayHeader footerCta={false}
   description="Projects and collaborations by The Dreamer, Rabii Ben Brahim: documentaries with WWF, a campaign for Land Rover with YKONE, a wildlife film with an ecologist, festivals and community screenings in Tunisia.">
-
-  <section class="wrap head">
-    <div class="head-text">
-      <h1 class="display">Made with others.</h1>
-      <p class="dek">Organisations, scientists, festivals and brands that have worked with The Dreamer.</p>
+  <section class="collab-hero" aria-labelledby="collab-title">
+    <div class="hero-media">
+      <img src="/media/hero/collaborations-reel.jpg" width="1280" height="720" alt="" fetchpriority="high" decoding="async" />
+      <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/hero/collaborations-reel.mp4" aria-hidden="true"></video>
     </div>
-    <figure class="head-clip">
-      <div class="frame r-9x16" data-sv>
-        <img src={`${road}.jpg`} alt="" width="540" height="864" fetchpriority="high" decoding="async" />
-        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={`${road}.mp4`}
-          aria-label="Tunisia from the air: aqueduct arches over farmland, a palm grove, a desert canyon, a green river in a ravine, a fortress on a headland, a green coast over turquoise water and an island at dusk"></video>
-        <SoundButton />
-      </div>
-      <figcaption class="caption">Field footage from across Tunisia. The Dreamer.</figcaption>
-    </figure>
+    <div class="wrap hero-copy">
+      <p class="kicker">Projects &amp; Collaborations</p>
+      <h1 class="display" id="collab-title">Stories worth telling. Together.</h1>
+      <p class="dek">Creating meaningful visual experiences with brands, organisations and people who share a vision.</p>
+      <div class="actions"><a class="btn" href="#projects">Explore our work</a><a class="btn btn--solid" href="/contact/">Start a project</a></div>
+      <p class="caption">Selected footage from Defender, Blue Future and Wildlife Wonders.</p>
+    </div>
   </section>
 
-  <section class="wrap">
-    <LogoRow label="With" names={partners} />
-  </section>
+  <section class="wrap partner-strip"><LogoRow label="Worked with" names={partners}/></section>
 
-  {collaborations.map((c, i) => {
-    const r = c.media && !c.media.video ? responsive(c.media.src) : undefined;
-    return (
-      <section class:list={['section--tight wrap collab', { rev: i % 2 === 1, 'no-media': !c.media }]} id={collabId(c)}>
-        {c.media && (
-          <figure class:list={['media', `m-${c.media.ratio}`]}>
-            {c.media.sound ? (
-              <div class:list={['frame', `r-${c.media.ratio}`]} data-reveal-image data-sv>
-                <img src={c.media.src} width="540" height="960" alt="" loading="lazy" decoding="async" />
-                <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={c.media.video} aria-label={c.media.alt}></video>
-                <SoundButton />
-              </div>
-            ) : (
-            <a class:list={['frame', `r-${c.media.ratio}`]} href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined} tabindex="-1" aria-hidden="true" data-reveal-image>
-              <img src={c.media.src} srcset={r?.srcset} width={r?.width} height={r?.height} alt={c.media.video ? '' : c.media.alt}
-                sizes="(max-width: 880px) 100vw, 45vw" loading="lazy" decoding="async" />
-              {c.media.video && <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={c.media.video} aria-label={c.media.alt}></video>}
-            </a>
-            )}
-            <figcaption class="caption">{c.media.caption}</figcaption>
-          </figure>
-        )}
-        <div class="text" data-reveal>
-          <p class="meta">{[c.kind, c.when].filter(Boolean).join(', ')}</p>
-          <h2 class="h1">{c.project}</h2>
-          <p class="partner">{c.partner}</p>
-          <p class="prose">{c.what}</p>
-          <a class="link" href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined}>
-            {c.href.startsWith('/films/') ? 'The film' : c.href.startsWith('/stories/') ? 'The field note' : 'More'}
+  <section class="section wrap projects" id="projects">
+    <header class="section-head">
+      <div><p class="kicker">The portfolio</p><h2 class="display">Selected collaborations</h2></div>
+      <p class="dek">From commercial campaigns to conservation films and community projects.</p>
+    </header>
+    <div class="filters" aria-label="Project categories" hidden data-filters>
+      {categories.map((cat,i)=><button type="button" class="filter" data-category={cat} aria-pressed={i===0?'true':'false'}>{cat}</button>)}
+    </div>
+    <div class="features">
+      {features.map((c,i)=>{
+        const id=collabId(c) as keyof typeof detail;const d=detail[id];const r=responsive(d.media);
+        return <article class:list={['feature-card',{reverse:i%2===1}]} id={id} data-project data-group={group(c)}>
+          <a class="feature-media frame r-16x9" href={c.href} aria-label={c.project}>
+            <img src={d.media} srcset={r.srcset} width={r.width} height={r.height} sizes="(max-width:880px) 100vw, 60vw" alt="" loading="lazy" decoding="async"/>
+            <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={d.preview} aria-hidden="true"></video>
           </a>
-        </div>
-      </section>
-    );
-  })}
+          <div class="feature-copy">
+            <p class="kicker"><span class="num">0{i+1}</span> / {d.tag} / {d.year}</p>
+            <h3 class="display">{c.project}</h3>
+            <p class="partner">{c.partner}</p>
+            <p class="prose">{d.context}</p>
+            <p class="role"><span class="meta">Role</span> <span>{d.role}</span></p>
+            <div class="project-links">
+              <a class="btn" href={c.href}>Explore project</a>
+              <a class="link" href={d.youtube} target="_blank" rel="noopener">Watch on YouTube</a>
+              <a class="link" href={d.source} target="_blank" rel="noopener">{d.sourceLabel}</a>
+            </div>
+          </div>
+        </article>
+      })}
+    </div>
+    <div class="archive-head" data-archive-head><h3 class="h1">More projects</h3><p class="meta">Events, initiatives and film</p></div>
+    <div class="archive">
+      {archive.map(c=>{
+        const id=collabId(c);const r=c.media?responsive(c.media.src):undefined;const source=moreSources[id];
+        return <article class="archive-card" id={id} data-project data-group={group(c)}>
+          {c.media ? <a class="archive-media frame" href={c.href} target={c.external?'_blank':undefined} rel={c.external?'noopener':undefined}>
+            <img src={c.media.src} srcset={r?.srcset} width={r?.width} height={r?.height} sizes="(max-width:880px) 100vw, 44vw" alt={c.media.alt} loading="lazy" decoding="async"/>
+          </a> : <div class="archive-note"><span class="kicker">Community screening</span><span class="h1">Wildlife Wonders</span></div>}
+          <div class="archive-copy">
+            <p class="kicker">{[c.kind,c.when].filter(Boolean).join(' / ')}</p>
+            <h3 class="h2">{c.project}</h3><p class="partner">{c.partner}</p><p class="prose">{c.what}</p>
+            <div class="project-links"><a class="link" href={c.href} target={c.external?'_blank':undefined} rel={c.external?'noopener':undefined}>Explore project</a>
+              {source&&<a class="link" href={source.href} target="_blank" rel="noopener">{source.label}</a>}</div>
+          </div>
+        </article>
+      })}
+    </div>
+  </section>
 
-  <section class="section wrap close" data-reveal>
-    <h2 class="display">Working on a campaign or a cause?</h2>
-    <a class="btn btn--solid" href="/contact/">Work with me</a>
+  <section class="section wrap field">
+    <header class="section-head"><div><p class="kicker">The process</p><h2 class="display">Behind the scenes</h2></div><p class="dek">Real places. Real encounters. The work behind the final frame.</p></header>
+    <div class="field-grid">
+      {field.map(f=><figure>
+        <div class="frame r-9x16" data-sv>
+          <img src={'/media/clips/'+f.id+'.jpg'} alt="" loading="lazy" decoding="async" width="540" height="960"/>
+          <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src={'/media/clips/'+f.id+'.mp4'} aria-label={f.alt}></video><SoundButton/>
+        </div>
+        <figcaption class="caption">{f.title}</figcaption>
+      </figure>)}
+    </div>
+    <a class="link" href="https://www.youtube.com/@thedreamerwildandfree" target="_blank" rel="noopener">More films on The Dreamer’s YouTube channel</a>
+  </section>
+
+  <section class="section wrap offerings">
+    <header class="section-head"><div><p class="kicker">Ways to collaborate</p><h2 class="display">What we can create together.</h2></div><p class="dek">Tell me about your idea, your audience and the story you want to share.</p></header>
+    <div class="offering-grid">{offerings.map(o=><article><p class="meta num">{o.n}</p><h3 class="h2">{o.title}</h3><p class="prose">{o.body}</p></article>)}</div>
+  </section>
+
+  <section class="section wrap close">
+    <p class="kicker">Your next project</p><h2 class="display">Let’s create something meaningful.</h2>
+    <p class="dek">From the first idea to the final frame.</p><a class="btn btn--solid" href="/contact/">Start a collaboration</a>
   </section>
 </Base>
 
+<script>
+  const filters = document.querySelector<HTMLElement>('[data-filters]');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-project]')];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-category]')];
+  const archiveHead = document.querySelector<HTMLElement>('[data-archive-head]');
+  const apply = (category:string) => {
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)));
+    items.forEach(item=>{item.hidden=category!=='All projects' && !(item.dataset.group||'').split(' ').includes(category);});
+    if(archiveHead) archiveHead.hidden=!items.some(item=>item.classList.contains('archive-card')&&!item.hidden);
+  };
+  if(filters){filters.hidden=false;buttons.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.category||'All projects')));}
+  const openHash=()=>{const item=document.getElementById(location.hash.slice(1));if(item?.matches('[data-project]')&&item.hidden){apply('All projects');requestAnimationFrame(()=>item.scrollIntoView({block:'start'}));}};
+  window.addEventListener('hashchange',openHash);openHash();
+</script>
+
 <style>
-  .head { padding-top: calc(76px + clamp(40px, 7vh, 96px)); padding-bottom: clamp(32px, 4vw, 64px);
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; align-items: end; }
-  .head-text { grid-column: 1 / span 7; display: grid; gap: 22px; padding-bottom: 8%; }
-  .head-clip { grid-column: 9 / span 4; margin: 0; display: grid; gap: 10px; }
-  .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .frame :global(.snd) { z-index: 2; }
-  .collab { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; align-items: center; border-top: 1px solid var(--ink-2); }
-  .media { grid-column: 1 / span 6; margin: 0; display: grid; gap: 12px; }
-  .m-9x16, .m-2x3 { grid-column: 2 / span 3; }
-  .m-4x5 { grid-column: 2 / span 4; }
-  .text { grid-column: 8 / -1; display: grid; gap: 16px; justify-items: start; }
-  .rev .media { grid-column: 7 / -1; grid-row: 1; }
-  .rev .m-9x16, .rev .m-2x3 { grid-column: 8 / span 3; }
-  .rev .m-4x5 { grid-column: 8 / span 4; }
-  .rev .text { grid-column: 1 / span 5; grid-row: 1; }
-  .no-media .text { grid-column: 1 / span 7; }
-  .r-2x3 { aspect-ratio: 2 / 3; }
-  .partner { font-family: var(--serif); font-size: 1.1875rem; color: var(--stone-dim); max-width: 36ch; }
-  .frame { display: block; }
-  .frame img { transition: transform 1.2s var(--ease); }
-  .frame:hover img { transform: scale(1.02); }
-  .close { display: grid; gap: 32px; justify-items: start; border-top: 1px solid var(--ink-2); }
-  .close .display { max-width: 16ch; }
-  @media (max-width: 880px) {
-    .head-text, .head-clip, .media, .text, .rev .media, .rev .text, .no-media .text { grid-column: 1 / -1; grid-row: auto; }
-    .m-9x16, .m-2x3, .m-4x5, .rev .m-9x16, .rev .m-2x3, .rev .m-4x5 { grid-column: 1 / -1; max-width: 70%; }
-    .head-clip { max-width: 60%; }
+  .collab-hero { position:relative; isolation:isolate; display:flex; align-items:flex-end; min-height:94svh; overflow:hidden; background:var(--ink-0); }
+  .hero-media { position:absolute; inset:0; z-index:-2; }
+  .hero-media img,.over { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .collab-hero::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,rgb(8 10 9/.94),rgb(8 10 9/.35) 52%,transparent 90%),linear-gradient(90deg,rgb(8 10 9/.45),transparent); }
+  .hero-copy { display:grid; gap:20px; justify-items:start; padding-top:120px; padding-bottom:clamp(36px,7svh,88px); }
+  .hero-copy .display { max-width:13ch; } .hero-copy .dek { max-width:48ch; }
+  .actions,.project-links { display:flex; align-items:center; flex-wrap:wrap; gap:14px 22px; }
+  .partner-strip { padding-top:24px; }
+  .projects,.field,.offerings { scroll-margin-top:80px; }
+  .section-head { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:24px; margin-bottom:40px; }
+  .section-head>div { display:grid; gap:10px; } .section-head .dek { max-width:37ch; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; padding:0 0 32px; } .filters[hidden],article[hidden],.archive-head[hidden]{display:none;}
+  .filter { cursor:pointer; background:none; border:1px solid var(--ink-3); color:var(--stone-dim); padding:10px 16px; font-size:var(--fs-ui); }
+  .filter[aria-pressed=true] { background:var(--stone); color:var(--ink-0); border-color:var(--stone); }
+  .features { display:grid; gap:clamp(48px,7vw,106px); }
+  .feature-card { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); align-items:center; gap:clamp(24px,4vw,70px); padding-block:24px; border-top:1px solid var(--ink-2); scroll-margin-top:88px; }
+  .feature-card.reverse { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); }
+  .feature-card.reverse .feature-media{grid-column:2;grid-row:1;} .feature-card.reverse .feature-copy{grid-column:1;grid-row:1;}
+  .feature-media{display:block;} .feature-copy,.archive-copy{display:grid;gap:16px;justify-items:start;min-width:0;}
+  .feature-copy .display{font-size:clamp(2rem,3.4vw,3.8rem);}
+  .partner { font-family:var(--serif); font-size:1.125rem; color:var(--stone-dim); }
+  .role { display:flex; gap:10px; flex-wrap:wrap; align-items:baseline; } .role .meta { text-transform:uppercase; letter-spacing:.08em; }
+  .archive-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:clamp(40px,6vw,80px) 0 24px;padding-top:24px;border-top:1px solid var(--ink-2);}
+  .archive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px var(--gutter);}
+  .archive-card { min-width:0;display:grid;gap:18px;align-content:start;scroll-margin-top:88px; }
+  .archive-media,.archive-note { display:grid; aspect-ratio:16/10; overflow:hidden; background:var(--ink-1); }
+  .archive-media img { width:100%;height:100%;object-fit:contain; }
+  .archive-note { padding:28px;align-content:center;gap:14px; }
+  .field,.offerings,.close { border-top:1px solid var(--ink-2); }
+  .field-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter);margin-bottom:28px; }
+  .field-grid figure { margin:0;display:grid;gap:12px; }
+  .field-grid .frame { max-height:66svh; } .field-grid .frame img,.field-grid .over { object-fit:contain; } .frame :global(.snd){z-index:2;}
+  .offering-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gutter); }
+  .offering-grid article { display:grid;align-content:start;gap:12px;padding:24px 0 36px;border-top:1px solid var(--ink-2); }
+  .close { display:grid;gap:24px;justify-items:start; } .close .display { max-width:16ch; }
+  @media (max-width:880px) {
+    .collab-hero{min-height:86svh;} .hero-copy{padding-bottom:40px;}
+    .feature-card,.feature-card.reverse{grid-template-columns:1fr;gap:22px;}
+    .feature-card.reverse .feature-media,.feature-card.reverse .feature-copy{grid-column:1;grid-row:auto;}
+    .archive,.offering-grid{grid-template-columns:1fr 1fr;}
+    .field-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
   }
-  /* Phones: pictures use the full width of the screen. */
-  @media (max-width: 640px) {
-    .m-9x16, .m-2x3, .m-4x5, .rev .m-9x16, .rev .m-2x3, .rev .m-4x5 { max-width: none; }
-    .head-clip { max-width: 78%; }
+  @media (max-width:640px){
+    .archive,.offering-grid{grid-template-columns:1fr;}
+    .field-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:74%;overflow-x:auto;scroll-snap-type:x mandatory;}
+    .field-grid figure{scroll-snap-align:start;} .field-grid .frame{max-height:340px;}
+    .filters{gap:6px;}.filter{padding:9px 12px;} .section-head{margin-bottom:24px;}
   }
+  @media (prefers-reduced-motion:reduce){.hero-media video,.feature-media video,.field-grid video{display:none;}}
 </style>
