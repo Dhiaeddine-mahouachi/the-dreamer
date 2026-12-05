@@ -368,3 +368,16 @@ Client request: upgrade most videos, make the backgrounds match, and stop the sa
   translation from French. TODO(client): review by Rabii.
 - Homepage "From the field" and the "Keep exploring" rows only re-use existing field notes and films.
 - `/search/` indexes the site's own titles, captions and data; no third-party service.
+
+## 2026-12-05 — New homepage backgrounds (owner-supplied)
+
+- Desktop: `site/public/media/hero/loop-1080.{mp4,webm}` and `poster.jpg`, made with `scripts/encode-hero.sh` from the
+  supplied `videoplayback.webm` (1920×1080, 356 s, no audio): the film "Tunisia: Like you've never seen before"
+  (YouTube OtJVufo3IrA). An 80 s cut of 15 shots (coast, Djebel Rsas, flamingos, horses, El Jem, ksour, Cap Blanc,
+  Tabarka, dunes, palms, canyons, surf), no title or end cards. Cropped 1640×922 from (10,52) to remove the letterbox,
+  "The Dreamer" logo and the burned-in place names; 1600×900, no sound.
+- Phone: `loop-mobile.{mp4,webm}` and `poster-mobile.jpg`, made with `scripts/encode-hero-mobile.sh` from the supplied
+  portrait film `bg phone.mp4` (1080×1920, 89 s): 7.0–73.6 s, i.e. without the opening title card and without the
+  closing fieldwork shots of people (brand logos on clothing). 720×1280 with the film's sound, opt-in via the sound
+  button (shown on phones only, since the desktop loop is silent). TODO(client): the phone film's title.
+- The source films are not committed (79 MB and 224 MB).
