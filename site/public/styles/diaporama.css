@@ -37,7 +37,7 @@
 @media (max-width: 880px) {
   html { scroll-behavior: auto; }
   .diaporama { overflow-anchor: none; }
-  .diaporama .chapter-media { touch-action: pan-y; height: 260px; aspect-ratio: auto; }
+  .diaporama .chapter-media { touch-action: pan-y; height: 300px; aspect-ratio: auto; }
   .diaporama .chapter-media > img, .diaporama .chapter-media > video { object-fit: cover; object-position: center; }
   .diaporama .chapter-media > video, .diaporama .chapter-poster { pointer-events: none; }
 }
