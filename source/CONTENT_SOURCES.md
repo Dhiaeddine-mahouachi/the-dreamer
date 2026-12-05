@@ -435,3 +435,4 @@ Encoded with `scripts/encode-dec05-media.sh`. The source files are not committed
 - (later) `wildlife-1920.mp4` re-encoded with its first 3 s at a lighter setting (x264 zone CRF 31, about 1.1 MB for
   the first 4 s instead of 2.3 MB), so the homepage film starts sooner; the rest is unchanged in quality. The film
   now starts from an inline script while the page is still arriving.
+- (later) Desktop film kept at the source's 59.94 fps (was converted to 30 fps, which dropped frames unevenly; pans juddered). Budget raised to 48 MB; the file stays about 30 MB.
