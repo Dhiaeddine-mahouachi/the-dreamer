@@ -287,7 +287,7 @@ if (auto) {
     const r = v.getBoundingClientRect();
     if (v.paused && !v.dataset.userPaused && r.bottom > 0 && r.top < innerHeight) { load(v); v.play().catch(() => {}); }
   });
-  ['pointerdown', 'touchstart', 'keydown'].forEach((e) => addEventListener(e, nudge, { once: true, passive: true }));
+  ['click', 'keydown'].forEach((e) => addEventListener(e, nudge, { once: true, passive: true }));
 }
 
 // Image viewer with data sheet (Lightbox.astro + src/lib/info.ts). DOM built with textContent only.

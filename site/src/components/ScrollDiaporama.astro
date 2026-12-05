@@ -30,11 +30,11 @@ const { chapters } = Astro.props as Props;
       {chapters.map(({ id, title, image, video, alt, caption, width, height, position = 'center' }, i) => {
         const photo = responsive(image);
         return (
-          <li id={id} class="step" tabindex="-1">
+          <li id={id} class="step">
             <figure style={`--focal-point:${position}`}>
               {video ? <div class="chapter-media" style={width && height ? '--chapter-ratio:' + width + '/' + height : undefined}>
                 <img class="chapter-poster" src={image} width={width} height={height} alt="" loading="eager" decoding="async" />
-                <video class="chapter-video" src={video} poster={image} width={width} height={height} muted playsinline loop preload="metadata" aria-label={alt}></video>
+                <video class="chapter-video" src={video} poster={image} width={width} height={height} muted playsinline webkit-playsinline loop preload="metadata" tabindex="-1" aria-label={alt}></video>
               </div>
                 : <img src={image} srcset={photo.srcset} width={photo.width ?? width} height={photo.height ?? height}
                   sizes="(min-width: 881px) 66vw, 90vw" alt={alt} loading="lazy" decoding="async" />}
@@ -71,17 +71,35 @@ const { chapters } = Astro.props as Props;
         v.addEventListener(event, () => v.classList.remove('has-frame'));
       }
     });
-    const mobileObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        const v = entry.target as HTMLVideoElement;
-        if (!layout.matches && !reduce.matches && entry.isIntersecting) {
-          v.play().catch(() => v.classList.remove('has-frame'));
-        } else {
-          v.classList.remove('has-frame');
-          v.pause();
-        }
+    // Scroll is native. Only play the one chapter already on screen, after the
+    // swipe has settled. Starting an offscreen video can make iOS seek to it.
+    let mobileTimer: number | undefined;
+    let mobileActive: HTMLVideoElement | undefined;
+    const visibleRatio = (v: HTMLVideoElement) => {
+      const r = v.getBoundingClientRect();
+      return Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / Math.max(1, r.height);
+    };
+    const mobileUpdate = () => {
+      mobileTimer = undefined;
+      if (layout.matches || reduce.matches || document.hidden) return;
+      const best = mobileVideos.reduce<HTMLVideoElement | undefined>((a, v) =>
+        !a || visibleRatio(v) > visibleRatio(a) ? v : a, undefined);
+      const next = best && visibleRatio(best) >= .45 ? best : undefined;
+      if (mobileActive !== next) {
+        mobileActive?.pause();
+        mobileActive = next;
       }
-    }, { rootMargin: '160px 0px', threshold: 0 });
+      if (next?.paused) next.play().catch(() => next.classList.remove('has-frame'));
+    };
+    const mobileSchedule = () => {
+      if (layout.matches || reduce.matches) return;
+      if (mobileActive && visibleRatio(mobileActive) < .1) {
+        mobileActive.pause(); mobileActive = undefined;
+      }
+      window.clearTimeout(mobileTimer);
+      mobileTimer = window.setTimeout(mobileUpdate, 140);
+    };
+    const mobileObserver = new IntersectionObserver(mobileSchedule, { threshold: [0, .1, .45, .75] });
     let active: HTMLElement | undefined;
     let pending = false;
 
@@ -127,15 +145,8 @@ const { chapters } = Astro.props as Props;
     const schedule = () => {
       if (!pending) { pending = true; requestAnimationFrame(update); }
     };
-    links.forEach((link, index) => link.addEventListener('click', (event) => {
-      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const target = steps[index];
-      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-      target.focus({ preventScroll: true });
-      target.scrollIntoView({ behavior: 'instant', block: 'start' });
-      schedule();
-    }));
+    // Chapter links are ordinary anchors. Scrolling never changes focus or history.
+    links.forEach((link) => link.addEventListener('click', schedule));
     const observe = new IntersectionObserver(([entry]) => {
       window.removeEventListener('scroll', schedule);
       if (entry.isIntersecting && layout.matches) {
@@ -150,18 +161,25 @@ const { chapters } = Astro.props as Props;
       window.removeEventListener('scroll', schedule);
       observe.disconnect();
       mobileObserver.disconnect();
+      window.removeEventListener("scroll", mobileSchedule);
+      window.clearTimeout(mobileTimer);
+      mobileActive = undefined;
       for (const media of frames.values()) if (media instanceof HTMLVideoElement) media.pause();
       mobileVideos.forEach((v) => v.pause());
       if (layout.matches) observe.observe(section);
       else {
         links.forEach((link) => link.removeAttribute('aria-current'));
         mobileVideos.forEach((v) => mobileObserver.observe(v));
+        window.addEventListener("scroll", mobileSchedule, { passive: true });
+        mobileSchedule();
       }
     };
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { mobileActive?.pause(); window.clearTimeout(mobileTimer); }
+      else mobileSchedule();
+    });
     layout.addEventListener('change', syncLayout);
     reduce.addEventListener('change', syncLayout);
     syncLayout();
   }
 </script>
-
-

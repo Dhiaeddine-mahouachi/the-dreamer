@@ -68,8 +68,8 @@ const rm = posterMobile ? responsive(posterMobile) : undefined;
         });
         v.addEventListener('canplay', function () { clearTimeout(timer); });
         // Where the browser blocks autoplay (battery saver, data saver), start at the first touch, click or key.
-        var nudge = function () { if (v.paused && !d.userPaused && v.getBoundingClientRect().bottom > 0) play(); };
-        ['pointerdown', 'touchstart', 'keydown'].forEach(function (e) { addEventListener(e, nudge, { once: true, passive: true }); });
+        var nudge = function () { if (v.paused && !d.userPaused && v.getBoundingClientRect().bottom > 0 && v.getBoundingClientRect().top < innerHeight) play(); };
+        ['click', 'keydown'].forEach(function (e) { addEventListener(e, nudge, { once: true, passive: true }); });
       })();</script>
     )}
   </div>
