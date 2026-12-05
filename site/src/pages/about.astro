@@ -28,20 +28,6 @@ const sil = responsive('/assets/photography/526285315.jpg');
     </div>
   </section>
 
-  <section class="section--tight wrap opening">
-    <!-- Preserve the original owner-supplied film below the new photo hero. -->
-    <figure class="opening-film">
-      <div class="frame r-9x16" data-reveal-image data-sv>
-        <img src="/media/about/this-is-tunisia-720.jpg" srcset={openingFilm.srcset} width={openingFilm.width} height={openingFilm.height}
-          sizes="(max-width: 880px) 100vw, 40vw" alt="" loading="lazy" decoding="async" />
-        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/about/this-is-tunisia-720.mp4"
-          aria-label="Rabii sits on a rock under the title This is Tunisia as a drone takes off, then a red sunset over hills, a turquoise sea below cliffs, an amphitheatre from above, a desert road, boats on a lagoon and a lighthouse"></video>
-        <SoundButton />
-      </div>
-      <figcaption class="caption">This is Tunisia. A film by The Dreamer; press the speaker for sound.</figcaption>
-    </figure>
-  </section>
-
   <section class="section wrap chapters">
     <article class="chapter" data-reveal>
       <h2 class="h1">Documentaries at home, the forest outside.</h2>
@@ -72,9 +58,17 @@ const sil = responsive('/assets/photography/526285315.jpg');
     </ol>
   </section>
 
-
-
   <section class="section wrap said">
+    <figure class="opening-film">
+      <div class="frame r-9x16" data-reveal-image data-sv>
+        <img src="/media/about/this-is-tunisia-720.jpg" srcset={openingFilm.srcset} width={openingFilm.width} height={openingFilm.height}
+          sizes="(max-width: 880px) 100vw, 40vw" alt="" loading="lazy" decoding="async" />
+        <video class="over" muted playsinline loop preload="none" data-autoplay-visible data-src="/media/about/this-is-tunisia-720.mp4"
+          aria-label="Rabii sits on a rock under the title This is Tunisia as a drone takes off, then a red sunset over hills, a turquoise sea below cliffs, an amphitheatre from above, a desert road, boats on a lagoon and a lighthouse"></video>
+        <SoundButton />
+      </div>
+      <figcaption class="caption">This is Tunisia. A film by The Dreamer; press the speaker for sound.</figcaption>
+    </figure>
     <blockquote>
       <p class="display" lang="fr">« Aujourd’hui, tout ce qui manque, c’est la volonté. »</p>
       <p class="h3 tr">“Today, all that is missing is the will.”</p>
@@ -164,12 +158,15 @@ const sil = responsive('/assets/photography/526285315.jpg');
   .about-hero-copy { position: relative; width: 100%; display: grid; gap: 18px; padding-top: 120px; padding-bottom: clamp(48px, 8svh, 100px); }
   .about-hero-copy .dek { max-width: 42ch; color: var(--stone); text-shadow: 0 1px 8px #080a09; }
   .about-credit { color: var(--stone-dim); }
-  .opening-film { margin: 0 auto; width: min(100%, 440px, calc(78svh * 9 / 16)); display: grid; gap: 14px; }
+  .opening-film { margin: 0; width: min(100%, 400px, calc(74svh * 9 / 16)); justify-self: center; display: grid; gap: 14px; }
   @media (max-width: 880px) { .about-hero { min-height: 88svh; } .about-hero-copy { padding-bottom: 48px; } }
   .chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(40px, 5vw, 80px) var(--gutter); }
   .chapter { display: grid; gap: 20px; align-content: start; justify-items: start; padding-top: 24px; border-top: 1px solid var(--ink-2); }
   .chapter .h1 { font-size: var(--fs-h2); }
-  .said blockquote { margin: 0 auto; max-width: 980px; display: grid; gap: 20px; }
+  .said { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+  .said blockquote { margin: 0; display: grid; gap: 20px; }
+  .about-hero + .chapters { padding-top: clamp(28px, 4vw, 64px); }
+  @media (max-width: 880px) { .said { grid-template-columns: 1fr; } .said blockquote { grid-row: 1; } .opening-film { width: min(100%, 340px); } }
   .said .display { max-width: 20ch; }
   .said .tr { color: var(--stone-dim); }
     .said .caption a { text-decoration: underline; text-underline-offset: 3px; }
