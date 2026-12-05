@@ -41,8 +41,9 @@ const latest = (await allStories()).slice(0, 2);
   alternates={[{ hreflang: 'en', href: '/' }, { hreflang: 'fr', href: '/fr/' }, { hreflang: 'ar', href: '/ar/' }, { hreflang: 'x-default', href: '/' }]}
   description="The Dreamer, Rabii Ben Brahim: Tunisian wildlife and documentary filmmaker. Films, photographs, conservation work and collaborations from Tunisia’s coasts, forests and deserts.">
 
-  <!-- 1. Opening. Both loops are cut from the owner-supplied Wildlife Wonders teaser ("coming soon"):
-       landscape on computers, portrait on phones; wildlife only (see scripts/encode-hero*.sh). -->
+  <!-- 1. Opening. Both loops come from the owner-supplied wildlife montage "Video Project 33.mp4" (Dec 2026):
+       landscape on computers, reframed shot by shot to portrait on phones (see scripts/encode-hero*.sh).
+       TODO(client): is this montage from a named film? If so, name it in the credit. -->
   <HeroFilm
     video="/media/hero/wildlife-1920.mp4"
     videoMobile="/media/hero/phone-720.mp4"
@@ -50,12 +51,12 @@ const latest = (await allStories()).slice(0, 2);
     videoMobileWebm="/media/hero/phone-720.webm"
     poster="/media/hero/poster-wildlife.jpg"
     posterMobile="/media/hero/poster-phone.jpg"
-    posterAlt="A mountain ridge with a cloud spilling over it, above forest; on phones, a white 4×4 on a red track through forest"
+    posterAlt="Close-up of a white vulture’s head and pale yellow face against a blue sky"
     kicker="The Dreamer — Wild & Free"
     title="The world is still wild."
     dek="Rabii Ben Brahim films and photographs the wild places of Tunisia."
     primary={{ label: 'Watch the film', href: yt('oBRHiGLC0S4'), play: true }}
-    credit="From the teaser for Wildlife Wonders"
+    credit="Wildlife filmed by The Dreamer"
     sound
   />
 

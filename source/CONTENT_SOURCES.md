@@ -436,3 +436,13 @@ Encoded with `scripts/encode-dec05-media.sh`. The source files are not committed
   the first 4 s instead of 2.3 MB), so the homepage film starts sooner; the rest is unchanged in quality. The film
   now starts from an inline script while the page is still arriving.
 - (later) Desktop film kept at the source's 59.94 fps (was converted to 30 fps, which dropped frames unevenly; pans juddered). Budget raised to 48 MB; the file stays about 30 MB.
+
+### Homepage background film, replaced (5 Dec 2026, client request)
+- Source: owner-supplied "Video Project 33.mp4" (1920×1080, 30 fps, 38.5 s, with music; "The Dreamer" logo top right).
+  A wildlife montage: 30 shots of birds, insects, reptiles, a hedgehog, water buffalo, a deer, a crab and a frog.
+  No species are named on the site from it, and no place: neither was stated by the client.
+- Computers: `hero/wildlife-1920.mp4|webm`, cropped 1720×968 from the top left to drop the logo, scaled to 1920×1080,
+  source 30 fps kept; first 3 s lighter for a fast start (`scripts/encode-hero.sh`).
+- Phones: `hero/phone-720.mp4|webm`, 9:16 reframed shot by shot so each animal stays in frame (`scripts/encode-hero-mobile.sh`).
+- Credit on the page: "Wildlife filmed by The Dreamer". TODO(client): name the film if the montage comes from one.
+- The previous loops (from the Wildlife Wonders teaser and "bg phone.mp4") are no longer used on the homepage.
