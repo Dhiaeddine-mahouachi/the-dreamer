@@ -37,7 +37,7 @@
 @media (max-width: 880px) {
   html { scroll-behavior: auto; }
   .diaporama { overflow-anchor: none; }
-  .diaporama .chapter-media { touch-action: pan-y; aspect-ratio: 4 / 5; }
+  .diaporama .chapter-media { touch-action: pan-y; height: 260px; aspect-ratio: auto; }
   .diaporama .chapter-media > img, .diaporama .chapter-media > video { object-fit: cover; object-position: center; }
   .diaporama .chapter-media > video, .diaporama .chapter-poster { pointer-events: none; }
 }
@@ -54,12 +54,12 @@
   font: 500 .7rem var(--sans); letter-spacing: .08em; text-transform: uppercase;
 }
 .diaporama .story-content {
-  position: absolute; inset: 0; display: grid; align-content: end; gap: 12px;
-  padding: 24px 22px 64px; background: linear-gradient(transparent, rgb(8 10 9 / .88) 42%, rgb(8 10 9 / .96));
+  position: absolute; inset: 0; display: grid; align-content: end; gap: 8px;
+  padding: 18px 18px 52px; align-content: center; text-align: center; background: rgb(8 10 9 / .94);
   opacity: 0; visibility: hidden; transition: opacity .25s ease;
 }
-.diaporama .story-content strong { font: 400 clamp(1.55rem, 3vw, 2.2rem)/1.1 var(--serif); }
-.diaporama .story-content > span { font: 400 .95rem/1.5 var(--sans); }
+.diaporama .story-content strong { font: 400 1.55rem/1.1 var(--serif); }
+.diaporama .story-content > span { font: 400 .9rem/1.45 var(--sans); }
 .diaporama .chapter-story[aria-expanded="true"] .story-content { opacity: 1; visibility: visible; }
 .diaporama .chapter-story:focus-visible { outline-offset: -3px; }
 @media (min-width: 881px) {
