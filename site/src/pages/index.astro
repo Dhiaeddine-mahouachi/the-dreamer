@@ -7,7 +7,7 @@
  */
 import Base from '../layouts/Base.astro';
 import HeroFilm from '../components/HeroFilm.astro';
-import ClipRow from '../components/ClipRow.astro';
+import ScrollDiaporama from '../components/ScrollDiaporama.astro';
 import FilmCard from '../components/FilmCard.astro';
 import FilmPlayer from '../components/FilmPlayer.astro';
 import SoundButton from '../components/SoundButton.astro';
@@ -21,8 +21,6 @@ import { allStories, storyHref } from '../lib/stories';
 
 const film = async (id: string) => (await getEntry('films', id))!.data;
 const [tn, ww, bf] = await Promise.all(['tunisia', 'wildlife-wonders', 'blue-future'].map(film));
-const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
-
 // Photo mosaic: four pictures across four series (portrait, widescreen, flight, coast). Change ids by hand.
 const all = series.flatMap((s) => s.photos);
 const total = all.length;
@@ -41,46 +39,47 @@ const latest = (await allStories()).slice(0, 2);
   alternates={[{ hreflang: 'en', href: '/' }, { hreflang: 'fr', href: '/fr/' }, { hreflang: 'ar', href: '/ar/' }, { hreflang: 'x-default', href: '/' }]}
   description="The Dreamer, Rabii Ben Brahim: Tunisian wildlife and documentary filmmaker. Films, photographs, conservation work and collaborations from Tunisia’s coasts, forests and deserts.">
 
-  <!-- 1. Opening. Both loops come from the owner-supplied wildlife montage "Video Project 33.mp4" (Dec 2026):
-       landscape on computers, reframed shot by shot to portrait on phones (see scripts/encode-hero*.sh).
-       TODO(client): is this montage from a named film? If so, name it in the credit. -->
+  <!-- Four shots drawn from the existing desktop and portrait edits of the owner-supplied wildlife montage. -->
   <HeroFilm
-    video="/media/hero/montage-1920.mp4"
-    videoLow="/media/hero/montage-1280.mp4"
-    videoMobile="/media/hero/montage-phone-720.mp4"
-    videoWebm="/media/hero/montage-1920.webm"
-    videoMobileWebm="/media/hero/montage-phone-720.webm"
-    poster="/media/hero/poster-montage.jpg"
-    posterMobile="/media/hero/poster-montage-phone.jpg"
-    posterAlt="Close-up of a white vulture’s head and pale yellow face against a blue sky"
+    video="/media/hero/wild-tunisia-1920.mp4"
+    videoLow="/media/hero/wild-tunisia-1280.mp4"
+    videoMobile="/media/hero/wild-tunisia-phone-720.mp4"
+    videoWebm="/media/hero/wild-tunisia-1920.webm"
+    videoMobileWebm="/media/hero/wild-tunisia-phone-720.webm"
+    poster="/media/hero/wild-tunisia-1920.webp"
+    posterMobile="/media/hero/wild-tunisia-phone-720.webp"
+    posterWidth={1920} posterHeight={1080}
+    posterAlt="A white vulture perched against a clear blue sky"
     kicker="The Dreamer — Wild & Free"
     title="The world is still wild."
     dek="Rabii Ben Brahim films and photographs the wild places of Tunisia."
-    primary={{ label: 'Watch the film', href: yt('oBRHiGLC0S4'), play: true }}
+    primary={{ label: 'Watch Wildlife Wonders', href: '/films/wildlife-wonders/', play: true }}
+    explore={{ label: 'Explore Tunisia', href: '#wild-tunisia' }}
     credit="Wildlife filmed by The Dreamer"
-    sound
+    sound motionControl
   />
 
-  <!-- 2. In the field: three clips, no words but captions -->
-  <section class="section wrap">
-    <ClipRow clips={[
-      { src: '/media/clips/tunisia-road', alt: 'Tunisia from the air: a car on a forest track, a rocky coast, a shipwreck in clear water, wind turbines, a Roman amphitheatre, aqueduct arches, a desert canyon and horses in a meadow', caption: 'Across Tunisia, by road and drone.', sound: true },
-      { src: '/media/clips/field-life', alt: 'Close-ups of a butterfly on a thistle, a hedgehog, a lizard among dry leaves, a woodpecker on a tree trunk and a small bird on a reed', caption: 'Small lives, close up.' },
-      { src: '/media/clips/sea-journey', alt: 'A small red boat crossing dark blue water, seen from directly above', caption: 'A boat crossing open water.' },
-    ]} />
-  </section>
+  <ScrollDiaporama chapters={[
+    { id: 'wild-tunisia-forest', title: 'Forest road', image: '/media/diaporama/forest-road.webp', width: 1600, height: 900,
+      alt: 'A white vehicle on a dirt road through a dense forest', caption: 'A road through the forest, seen from the air. Film frame from Tunisia.' },
+    { id: 'wild-tunisia-small-lives', title: 'Small lives', image: '/media/diaporama/small-lives.webp', width: 1280, height: 720, position: '88% center',
+      alt: 'An orange and black butterfly with its wings open', caption: 'A butterfly opens its wings above the grass. Film frame from Wildlife Wonders.' },
+    { id: 'wild-tunisia-coast', title: 'Coast from above', image: '/media/films/tunisia/frame-08.jpg',
+      alt: 'A rocky shoreline over clear turquoise water, seen from directly above', caption: 'The rocky shore of Dar el Janna. Film frame from Tunisia.' },
+    { id: 'wild-tunisia-water', title: 'Open water', image: '/media/diaporama/open-water.webp', width: 720, height: 450,
+      alt: 'A small red boat crossing dark blue water', caption: 'A red boat crosses open water. Film frame by The Dreamer.' },
+  ]} />
 
-  <!-- 3. Films: Wildlife Wonders full width, playing muted by itself; Tunisia and Blue Future below. -->
+  <!-- 3. Films: Wildlife Wonders full width, then Tunisia and Blue Future. -->
   <section class="section--tight films-sec">
     <header class="wrap sec-head">
       <h2 class="display">Films</h2>
       <a class="link" href="/films/">All films</a>
     </header>
     <div class="f-feature">
-      <!-- Owner-supplied copy of the full film. Opens muted where the film page opens it (client request: 0:38). -->
-      <FilmPlayer src={ww.player!.src} poster={ww.player!.poster} start={ww.player!.start}
-        label="Wildlife Wonders, the full documentary, with English subtitles" sizes="100vw" />
-      <p class="wrap caption f-cap"><a class="link" href="/films/wildlife-wonders/">Wildlife Wonders</a>: {ww.subtitle}. {ww.logline} {['Documentary', ww.runtime, ww.year].filter(Boolean).join(', ')}. The full film, with English subtitles. Sound is off until you turn it on in the player.</p>
+      <FilmPlayer src={ww.player!.src} poster="/media/films/wildlife-wonders/frame-50.jpg" start={ww.player!.start}
+        label="Wildlife Wonders, the full documentary, with English subtitles" playLabel="Play Wildlife Wonders" sizes="100vw" />
+      <p class="wrap caption f-cap"><a class="link" href="/films/wildlife-wonders/">Wildlife Wonders</a> · Documentary · 26 min 44 sec · {ww.year} · English subtitles. Cover from the film.</p>
     </div>
     <div class="wrap films">
       <div class="f-a">

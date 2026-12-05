@@ -56,7 +56,8 @@ const nr = nextImg ? responsive(nextImg.image) : undefined;
 // Framed films with a YouTube video: the player is the title-page image (key art = poster, never shown twice).
 const playerInHero = d.hero.mode === 'framed' && (!!d.youtube || !!d.player) && !d.hero.video;
 const watchHref = d.youtube && !playerInHero ? '#watch' : undefined;
-const watchCaption = d.player ? `${d.player.kind}, by ${d.player.by}. It plays muted by itself; sound and full screen are in the player.` : d.youtube && `${d.youtube.label === 'Watch the trailer' ? 'Trailer' : 'Full film'}, published on YouTube by ${d.youtube.channel}. Plays with sound when you press play.`;
+const fullFilm = d.player?.kind === 'Full film';
+const watchCaption = d.player ? `${d.player.kind}, by ${d.player.by}.` : d.youtube && `${d.youtube.label === 'Watch the trailer' ? 'Trailer' : 'Full film'}, published on YouTube by ${d.youtube.channel}. Plays with sound when you press play.`;
 const ogImage = `/media/og/film-${film.id}.jpg`;
 // Meta description (AUDIT step 91): the logline plus the facts we have, never padded with claims.
 const description = [d.logline, [typeLabel[d.type], d.year, d.runtime].filter(Boolean).join(', ') + '.',
@@ -95,7 +96,8 @@ const nextMeta = [typeLabel[next.data.type], next.data.year, next.data.runtime].
       image={d.hero.image} alt={d.hero.alt} video={d.hero.video} ratio={d.hero.ratio} caption={playerInHero ? watchCaption : d.hero.caption}
       watch={watchHref} stacked={thin && !playerInHero} cinema={playerInHero}>
       {playerInHero && d.player && (
-        <FilmPlayer slot="player" eager src={d.player.src} poster={d.player.poster} label={d.player.label} start={d.player.start} sizes="100vw" />
+        <FilmPlayer slot="player" eager src={d.player.src} poster={d.player.poster} label={d.player.label}
+          start={d.player.start} playLabel={fullFilm ? `Play ${d.title}` : undefined} sizes="100vw" />
       )}
       {playerInHero && !d.player && d.youtube && (
         <YouTubeFacade slot="player" eager id={d.youtube.id} title={fullTitle(film)} poster={d.youtube.poster}

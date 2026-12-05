@@ -13,6 +13,9 @@ const budgets = [
   { test: (p) => /^media\/hero\/montage-phone-720\.(mp4|webm)$/.test(p), max: 8 * MB, what: 'mobile hero video' },
   // Desktop loop kept at high quality (Dec 2026, client request). It loads after the page, so it does not touch LCP.
   { test: (p) => /^media\/hero\/montage-1920\.(mp4|webm)$/.test(p), max: 48 * MB, what: 'desktop hero video' },
+  { test: (p) => /^media\/hero\/wild-tunisia-phone-720\.(mp4|webm)$/.test(p), max: 3 * MB, what: 'Wild Tunisia mobile hero video' },
+  { test: (p) => /^media\/hero\/wild-tunisia-1920\.(mp4|webm)$/.test(p), max: 7 * MB, what: 'Wild Tunisia desktop hero video' },
+  { test: (p) => p === 'media/hero/wild-tunisia-1280.mp4', max: 3 * MB, what: 'Wild Tunisia lower-bandwidth hero video' },
   { test: (p) => /^media\/hero\/.*\.(mp4|webm)$/.test(p), max: 25 * MB, what: 'hero video' },
   { test: (p) => /\.(jpe?g|webp|png)$/.test(p) && !p.startsWith('media/og/'), max: 1.2 * MB, what: 'image' },
 ];

@@ -1,15 +1,18 @@
 ---
-/** A self-hosted film or trailer: starts muted by itself when it scrolls into view (never under reduced motion or on a
- *  slow connection; see site.ts), with the browser's own controls for sound, seeking and full screen.
- *  `start` opens it at a given second (a media fragment), e.g. on the title sequence instead of a dark first shot. */
+/** A self-hosted film with native playback controls. Set playLabel for an explicit play action.
+ *  Short previews can autoplay when visible. The start prop sets the optional media fragment. */
 import { responsive } from '../lib/img';
-interface Props { src: string; poster: string; label: string; start?: number; sizes?: string; eager?: boolean }
-const { src, poster, label, start, sizes = '(max-width: 880px) 100vw, 90vw', eager = false } = Astro.props;
+interface Props { src: string; poster: string; label: string; start?: number; sizes?: string; eager?: boolean; playLabel?: string }
+const { src, poster, label, start, sizes = '(max-width: 880px) 100vw, 90vw', eager = false, playLabel } = Astro.props;
 const p = responsive(poster);
+const url = start ? `${src}#t=${start}` : src;
 ---
-<div class="player frame r-16x9">
+<div class:list={['player', 'frame', 'r-16x9', { 'player--manual': playLabel }]}>
   <img src={poster} srcset={p.srcset} sizes={sizes} width={p.width} height={p.height} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
-  <video class="over" muted playsinline controls preload="none" data-autoplay-visible data-src={start ? `${src}#t=${start}` : src} aria-label={label}></video>
+  {playLabel
+    ? <video class="over" src={url} poster={poster} playsinline controls preload="none" aria-label={label}></video>
+    : <video class="over" muted playsinline controls preload="none" data-autoplay-visible data-src={url} aria-label={label}></video>}
+  {playLabel && <button type="button" class="btn btn--solid start" data-film-start hidden><span class="play" aria-hidden="true"></span>{playLabel}</button>}
   <span class="buffer" aria-hidden="true"><span class="bar"></span><span class="label">Loading the film</span></span>
 </div>
 <script>
@@ -17,6 +20,17 @@ const p = responsive(poster);
   document.querySelectorAll<HTMLVideoElement>('.player video').forEach((v) => {
     const p = v.closest('.player')!;
     const on = () => p.classList.add('is-buffering'), off = () => p.classList.remove('is-buffering');
+    const button = p.querySelector<HTMLButtonElement>('[data-film-start]');
+    if (button) {
+      p.classList.add('has-start');
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        p.classList.remove('has-start');
+        button.hidden = true;
+        v.focus({ preventScroll: true });
+        v.play().catch(off);
+      });
+    }
     v.addEventListener('play', () => { if (v.readyState < 3) on(); });
     v.addEventListener('waiting', () => { if (!v.paused) on(); });
     ['playing', 'pause', 'error', 'canplaythrough'].forEach((ev) => v.addEventListener(ev, off));
@@ -33,4 +47,8 @@ const p = responsive(poster);
   @keyframes fp-run { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
   @media (prefers-reduced-motion: reduce) { .bar::after { animation: none; width: 100%; opacity: 0.5; } }
   .over { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: transparent; }
+  .player--manual .over { object-fit: contain; }
+  .player--manual.has-start .over { visibility: hidden; }
+  .start { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); white-space: nowrap; display: inline-flex; gap: 8px; align-items: center; }
+  .start[hidden] { display: none; }
 </style>

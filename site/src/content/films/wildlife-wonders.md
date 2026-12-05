@@ -5,8 +5,8 @@ year: 2025
 type: documentary
 logline: A documentary about Tunisia’s wildlife and the fight to protect it.
 youtube: { id: oBRHiGLC0S4, channel: The Dreamer Wild and Free, poster: /media/films/wildlife-wonders-yt.jpg }
-# Owner-supplied copy of the full film (see source/CONTENT_SOURCES.md, 2026-12-05); opens on the title sequence.
-player: { src: /media/films/wildlife-wonders/film-720.mp4, poster: /media/films/wildlife-wonders/player-poster.jpg, label: 'Wildlife Wonders, the full documentary, with English subtitles', kind: Full film, by: 'The Dreamer', start: 38 }
+# Owner-supplied copy of the full film (see source/CONTENT_SOURCES.md, 2026-12-05). Cover is a film frame.
+player: { src: /media/films/wildlife-wonders/film-720.mp4, poster: /media/films/wildlife-wonders/frame-72.jpg, label: 'Wildlife Wonders, the full documentary, with English subtitles', kind: Full film, by: 'The Dreamer', start: 38 }
 hero:
   mode: framed
   image: /media/films/wildlife-wonders-otter.jpg
