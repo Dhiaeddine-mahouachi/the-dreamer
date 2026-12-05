@@ -63,8 +63,6 @@ export const nav: { label: string; href: string; items: NavItem[] }[] = [
     ["The mission", '/about/#mission'],
     ["Since 2014", '/about/#tl-t'],
     ["Contact", '/contact/'],
-    ["En français", '/fr/'],
-    ["بالعربية", '/ar/'],
     ["Search the site", '/search/'],
   ] },
 ];

@@ -1,5 +1,6 @@
 // The Fine Art bag: kept in this browser (localStorage), shown in the bag panel (BagDrawer.astro) and on the
 // checkout page (/fine-art/bag/). Nothing is paid online: the order is sent, and Rabii confirms the total.
+import { locale, localPath, ui } from '../lib/locale';
 export interface Line { id: string; title: string; img: string; format: string; formatLabel: string; size: string; sizeLabel: string; qty: number; price: number | null }
 const KEY = 'dreamer-bag-v1';
 const read = (): Line[] => { try { const v = JSON.parse(localStorage.getItem(KEY) ?? '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
@@ -16,8 +17,8 @@ export const bag = {
   clear() { write([]); },
   total() { const lines = read(); return lines.every((l) => typeof l.price === 'number') ? lines.reduce((s, l) => s + (l.price as number) * l.qty, 0) : null; },
 };
-const money = (n: number) => `${n.toLocaleString('fr-TN')} TND`;
-export const lineText = (l: Line) => `${l.qty} × ${l.title} (${l.id}), ${l.formatLabel}, ${l.sizeLabel}${l.price != null ? `, ${money(l.price)} each` : ''}`;
+const money = (n: number) => `${n.toLocaleString(locale() === 'ar' ? 'ar-TN' : 'fr-TN')} TND`;
+export const lineText = (l: Line) => `${l.qty} × ${ui(l.title)} (${l.id}), ${ui(l.formatLabel)}, ${ui(l.sizeLabel)}${l.price != null ? `, ${ui('{price} each', { price: money(l.price) })}` : ''}`;
 
 // Render a list of lines into a container (used by the drawer and the checkout page).
 export function renderLines(box: HTMLElement, editable = true) {
@@ -26,17 +27,18 @@ export function renderLines(box: HTMLElement, editable = true) {
     const li = document.createElement('li'); li.className = 'bl';
     const img = document.createElement('img'); img.src = l.img; img.alt = ''; img.width = 72; img.height = 90; img.loading = 'lazy';
     const txt = document.createElement('div'); txt.className = 'bl-t';
-    const a = document.createElement('a'); a.href = `/fine-art/${l.id}/`; a.textContent = l.title;
-    const meta = document.createElement('span'); meta.className = 'bl-m'; meta.textContent = `${l.formatLabel} · ${l.sizeLabel}`;
-    const price = document.createElement('span'); price.className = 'bl-p'; price.textContent = l.price != null ? money(l.price * l.qty) : 'Price on request';
+    const title = ui(l.title);
+    const a = document.createElement('a'); a.href = localPath(`/fine-art/${l.id}/`); a.textContent = title;
+    const meta = document.createElement('span'); meta.className = 'bl-m'; meta.textContent = `${ui(l.formatLabel)} · ${ui(l.sizeLabel)}`;
+    const price = document.createElement('span'); price.className = 'bl-p'; price.textContent = l.price != null ? money(l.price * l.qty) : ui('Price on request');
     txt.append(a, meta, price);
     li.append(img, txt);
     if (editable) {
       const st = document.createElement('div'); st.className = 'bl-q';
       const mk = (t: string, lab: string, d: number) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', lab); b.addEventListener('click', () => bag.setQty(i, l.qty + d)); return b; };
-      const n = document.createElement('span'); n.textContent = String(l.qty); n.setAttribute('aria-label', `Quantity ${l.qty}`);
-      st.append(mk('−', `One fewer ${l.title}`, -1), n, mk('+', `One more ${l.title}`, 1));
-      const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'bl-x'; rm.textContent = 'Remove'; rm.addEventListener('click', () => bag.setQty(i, 0));
+      const n = document.createElement('span'); n.textContent = String(l.qty); n.setAttribute('aria-label', ui('Quantity {count}', { count: l.qty }));
+      st.append(mk('−', ui('One fewer {title}', { title }), -1), n, mk('+', ui('One more {title}', { title }), 1));
+      const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'bl-x'; rm.textContent = ui('Remove'); rm.addEventListener('click', () => bag.setQty(i, 0));
       li.append(st, rm);
     } else {
       const q = document.createElement('span'); q.className = 'bl-n'; q.textContent = `× ${l.qty}`; li.append(q);
@@ -45,7 +47,7 @@ export function renderLines(box: HTMLElement, editable = true) {
   });
   return lines.length;
 }
-export const totalText = () => { const t = bag.total(); return t != null ? money(t) : 'Confirmed by Rabii'; };
+export const totalText = () => { const t = bag.total(); return t != null ? money(t) : ui('Confirmed by Rabii'); };
 
 // Counters, drawer, add-to-bag forms
 const sync = () => {
@@ -76,7 +78,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-add-to-bag]').forEach((f) 
   const qty = f.querySelector<HTMLInputElement>('input[name="qty"]')!;
   const update = () => {
     const p = prices[pick('format').value]?.[pick('size').value];
-    if (out) out.textContent = typeof p === 'number' ? money(p * (parseInt(qty.value, 10) || 1)) : 'Price on request';
+    if (out) out.textContent = typeof p === 'number' ? money(p * (parseInt(qty.value, 10) || 1)) : ui('Price on request');
   };
   f.addEventListener('change', update); f.addEventListener('input', update);
   f.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => {
@@ -87,9 +89,10 @@ document.querySelectorAll<HTMLFormElement>('form[data-add-to-bag]').forEach((f) 
     e.preventDefault();
     const fo = pick('format'), si = pick('size');
     const p = prices[fo.value]?.[si.value];
-    bag.add({ id: f.dataset.id!, title: f.dataset.title!, img: f.dataset.img!, format: fo.value, formatLabel: fo.dataset.label!,
-      size: si.value, sizeLabel: si.dataset.label!, qty: Math.max(1, parseInt(qty.value, 10) || 1), price: typeof p === 'number' ? p : null });
-    if ((e as SubmitEvent).submitter?.hasAttribute('data-buy-now')) location.href = '/fine-art/bag/';
+    bag.add({ id: f.dataset.id!, title: f.dataset.bagSource ?? f.dataset.title!, img: f.dataset.img!, format: fo.value,
+      formatLabel: fo.dataset.bagSource ?? fo.dataset.label!, size: si.value, sizeLabel: si.dataset.bagSource ?? si.dataset.label!,
+      qty: Math.max(1, parseInt(qty.value, 10) || 1), price: typeof p === 'number' ? p : null });
+    if ((e as SubmitEvent).submitter?.hasAttribute('data-buy-now')) location.href = localPath('/fine-art/bag/');
     else drawer?.showModal();
   });
 });

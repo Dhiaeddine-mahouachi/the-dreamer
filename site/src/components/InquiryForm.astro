@@ -18,6 +18,7 @@ const types: [string, string][] = [['documentary', 'Documentary'], ['campaign', 
   <div class="wide submit"><button class="btn btn--solid" type="submit">Send inquiry</button><p class="caption" data-inquiry-status role="status">{action === '#' ? 'The form is not connected yet. Until it is, please write on Instagram.' : ''}</p></div>
 </form>
 <script>
+  import { ui } from '../lib/locale';
   // Links like /contact/?type=prints&photo=<file> preselect the project type and start the message.
   const q = new URLSearchParams(location.search);
   const k = q.get('type');
@@ -36,7 +37,7 @@ const types: [string, string][] = [['documentary', 'Documentary'], ['campaign', 
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       const s = f.querySelector<HTMLElement>('[data-inquiry-status]');
-      if (s) s.textContent = 'Not sent: the form is not connected yet. Please message @thedreamerwildandfree on Instagram.';
+      if (s) s.textContent = ui('Not sent: the form is not connected yet. Please message @thedreamerwildandfree on Instagram.');
     });
   });
 </script>

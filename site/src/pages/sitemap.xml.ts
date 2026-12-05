@@ -28,9 +28,10 @@ export const GET: APIRoute = async ({ site }) => {
     </video:video>
   </url>`;
   };
+  const localized = (p: string) => ['fr', 'ar'].map((locale) => `  <url><loc>${new URL(`/${locale}${p}`, base).href}</loc></url>`);
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-${paths.map(entry).join('\n')}
+${paths.flatMap((p) => [entry(p), ...localized(p)]).join('\n')}
 </urlset>
 `;
   return new Response(body, { headers: { 'Content-Type': 'application/xml' } });

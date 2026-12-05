@@ -50,16 +50,18 @@ const posted = !!orderFormAction;
 <script>
   import { bag, renderLines, lineText, totalText } from '../../scripts/bag';
   import { orderChannel } from '../../data/prints';
+  import { ui } from '../../lib/locale';
   const box = document.querySelector<HTMLElement>('[data-co-lines]')!;
   const form = document.querySelector<HTMLFormElement>('[data-co-form]')!;
   const pre = document.querySelector<HTMLElement>('[data-co-text]')!;
   const status = document.querySelector<HTMLElement>('[data-co-status]')!;
   const val = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | null)?.value.trim() ?? '';
+  const field = (label: string, value: string) => `${ui(label)}: ${value}`;
   const orderText = () => [
-    'Fine Art order — The Dreamer', '',
-    ...bag.lines().map(lineText), `Total: ${totalText()}`, '',
-    `Name: ${val('name')}`, `Phone: ${val('phone')}`, val('email') ? `Email: ${val('email')}` : null,
-    `City: ${val('city')}`, `Address: ${val('address')}`, val('notes') ? `Notes: ${val('notes')}` : null,
+    ui('Fine Art order — The Dreamer'), '',
+    ...bag.lines().map(lineText), field('Total', totalText()), '',
+    field('Name', val('name')), field('Phone', val('phone')), val('email') ? field('Email', val('email')) : null,
+    field('City', val('city')), field('Address', val('address')), val('notes') ? field('Notes', val('notes')) : null,
   ].filter((x) => x !== null).join('\n');
   const draw = () => {
     const has = renderLines(box) > 0;
@@ -80,9 +82,9 @@ const posted = !!orderFormAction;
     let copied = false;
     try { await navigator.clipboard.writeText(text); copied = true; } catch { /* no clipboard: the text is shown below */ }
     (form.querySelector('.raw') as HTMLDetailsElement).open = !copied;
-    status.textContent = copied
-      ? `Order copied. Paste it in the message to ${orderChannel.handle} that just opened.`
-      : `Copy the order text below and send it to ${orderChannel.handle}.`;
+    status.textContent = ui(copied
+      ? 'Order copied. Paste it in the message to {handle} that just opened.'
+      : 'Copy the order text below and send it to {handle}.', { handle: orderChannel.handle });
     window.open(orderChannel.href, '_blank', 'noopener');
   });
 </script>
