@@ -4,7 +4,6 @@
  * then one shelf per kind of film with a large lead picture, then the archive table. No filters.
  */
 import Base from '../../layouts/Base.astro';
-import FilmCard from '../../components/FilmCard.astro';
 import { responsive } from '../../lib/img';
 import { allFilms, filmHref, typeLabel } from '../../lib/films';
 import { placeById } from '../../data/places';
@@ -21,18 +20,18 @@ const groups = order.map((t) => ({ t, rows: films.map((x, i) => ({ ...x, i })).f
 const byId = Object.fromEntries(films.map((x) => [x.f.id, x.f]));
 const names = films.map(({ f }) => f.data.title);
 const feature = byId['wildlife-wonders'];
-const fp = responsive('/media/films/wildlife-wonders/feature-poster.jpg');
+const featureCover = '/media/films/wildlife-wonders/frame-154.jpg';
+const fp = responsive(featureCover);
 ---
 <Base title="Films" image="/media/og/films.jpg" current="/films/" overlayHeader
   description={`${films.length} films by The Dreamer, Rabii Ben Brahim: ${names.slice(0, -1).join(', ')} and ${names.at(-1)}. Documentaries, films of place and commissions from Tunisia.`}>
 
-  <!-- Featured film: a wide screen that plays a silent cut of the teaser; the film itself is one click away. -->
+  <!-- Featured film: a still from the documentary, with viewing on the film page. -->
   {feature && (
     <section class="feature" aria-labelledby="feat-t">
       <div class="feature-media">
-        <img src="/media/films/wildlife-wonders/feature-poster.jpg" srcset={fp.srcset} sizes="100vw" width={fp.width} height={fp.height}
-          alt="" fetchpriority="high" decoding="async" />
-        <video muted playsinline loop preload="none" data-autoplay-visible data-wide-only data-src="/media/films/wildlife-wonders/feature-1600.mp4" aria-hidden="true"></video>
+        <img src={featureCover} srcset={fp.srcset} sizes="100vw" width={fp.width} height={fp.height}
+          alt="A cormorant perched on a post in front of breaking waves" fetchpriority="high" decoding="async" />
       </div>
       <div class="wrap feature-text">
         <p class="kicker">Films · Featured documentary</p>
@@ -40,7 +39,7 @@ const fp = responsive('/media/films/wildlife-wonders/feature-poster.jpg');
         <p class="dek">{feature.data.subtitle}. {feature.data.logline}</p>
         <p class="feat-meta meta">{[typeLabel[feature.data.type], feature.data.year].filter(Boolean).join(', ')}</p>
         <p class="actions"><a class="btn" href={filmHref(feature)}><span class="play" aria-hidden="true"></span>Watch the film</a></p>
-        <p class="credit meta">From the teaser for Wildlife Wonders.</p>
+        <p class="credit meta">A cormorant by the sea. Film frame.</p>
       </div>
     </section>
   )}
@@ -132,17 +131,15 @@ const fp = responsive('/media/films/wildlife-wonders/feature-poster.jpg');
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   /* featured film */
   .feature { position: relative; min-height: min(92svh, 980px); display: flex; align-items: flex-end; overflow: hidden; background: var(--ink-0); }
-  .feature-media, .feature-media img, .feature-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .feature-media video { opacity: 0; transition: opacity 0.6s var(--ease); }
-  .feature-media video.is-playing { opacity: 1; }
-  .feature-media::after { content: ''; position: absolute; inset: 0; background: var(--scrim-top), linear-gradient(to right, rgb(8 10 9 / 0.62), transparent 60%), var(--scrim); }
+  .feature-media, .feature-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; }
+  .feature-media::after { content: ''; position: absolute; inset: 0; background: var(--scrim-top), radial-gradient(ellipse 78% 85% at 0% 100%, rgb(8 10 9 / .92), rgb(8 10 9 / .4) 62%, transparent 92%); }
   .feature-text { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 18px;
     padding-top: 140px; padding-bottom: clamp(40px, 7vh, 88px); }
   .feature-text > * { grid-column: 1 / span 7; margin: 0; }
   .feature-text .display { max-width: 12ch; }
   .feature-text .dek { max-width: 44ch; }
   .feature-text .actions { margin-top: 8px; }
-  .feature-text .credit { grid-column: 9 / -1; grid-row: 6; justify-self: end; align-self: end; color: var(--stone-dim); }
+  .feature-text .credit { grid-column: 9 / -1; grid-row: 6; justify-self: end; align-self: end; color: var(--stone); text-shadow: 0 1px 5px var(--ink-0), 0 1px 8px var(--ink-0); }
   /* intro */
   .intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 20px; align-items: end;
     padding-top: clamp(64px, 9vw, 140px); padding-bottom: clamp(24px, 3vw, 48px); }
@@ -194,6 +191,8 @@ const fp = responsive('/media/films/wildlife-wonders/feature-poster.jpg');
   .u { text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 880px) {
     .feature { min-height: 80svh; }
+    .feature-media img { object-position: 51% 42%; }
+    .feature-media::after { background: var(--scrim-top), linear-gradient(to top, rgb(8 10 9 / .88), rgb(8 10 9 / .48) 43%, transparent 75%); }
     .feature-text > *, .feature-text .credit { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
     .intro .h1, .intro .dek { grid-column: 1 / -1; }
     .tile, .tiles--1 .tile, .tiles--2 .tile, .tile--lead, .tiles--2 .tile--lead { grid-column: 1 / -1; grid-row: auto; }

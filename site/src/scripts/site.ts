@@ -159,9 +159,52 @@ const load = (v: HTMLVideoElement) => {
   v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
 };
 const hero = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+const motionButton = hero?.closest('[data-hero]')?.querySelector<HTMLButtonElement>('[data-hero-motion]');
 if (hero && auto) {
   // Starts at once; the poster (its first frame) stays until the film is really playing, so there is no jump.
   load(hero); hero.preload = 'auto'; hero.play().catch(() => {});
+}
+if (hero && motionButton) {
+  let wantsMotion = auto;
+  let visible = true;
+  const updateLabel = () => {
+    motionButton.textContent = hero.paused ? 'Play background video' : 'Pause background video';
+  };
+  const syncPlayback = () => {
+    if (wantsMotion && visible && !document.hidden) {
+      load(hero);
+      hero.play().catch(updateLabel);
+    } else {
+      hero.pause();
+    }
+  };
+  motionButton.hidden = false;
+  motionButton.addEventListener('click', () => {
+    wantsMotion = hero.paused;
+    if (wantsMotion) delete hero.dataset.userPaused;
+    else hero.dataset.userPaused = '1';
+    syncPlayback();
+  });
+  hero.addEventListener('play', updateLabel);
+  hero.addEventListener('pause', () => {
+    hero.closest('[data-hero]')?.classList.remove('is-starting', 'is-waiting');
+    updateLabel();
+  });
+  hero.addEventListener('volumechange', () => {
+    if (!hero.muted) wantsMotion = true;
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= .2;
+    syncPlayback();
+  }, { threshold: .2 }).observe(hero);
+  document.addEventListener('visibilitychange', syncPlayback);
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', ({ matches }) => {
+    if (matches) {
+      wantsMotion = false;
+      syncPlayback();
+    }
+  });
+  updateLabel();
 }
 
 // Inline clips play only while visible
