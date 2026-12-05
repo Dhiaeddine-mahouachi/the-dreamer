@@ -31,7 +31,7 @@ const { chapters } = Astro.props as Props;
       {chapters.map(({ id, title, image, video, alt, caption, detail, width, height, position = 'center' }, i) => {
         const photo = responsive(image);
         return (
-          <li id={id} class="step" data-detail={detail}>
+          <li id={id} class="step" data-title={title} data-detail={detail}>
             <figure style={`--focal-point:${position}`}>
               {video ? <div class="chapter-media" style={width && height ? '--chapter-ratio:' + width + '/' + height : undefined}>
                 <img class="chapter-poster" src={image} width={width} height={height} alt="" loading="eager" decoding="async" />
@@ -80,7 +80,7 @@ const { chapters } = Astro.props as Props;
         hint.textContent = open ? '− Close' : '+ Read story';
       };
       const setChapter = (step: HTMLElement) => {
-        const title = step.querySelector('h3')?.textContent ?? 'Field notes';
+        const title = step.dataset.title ?? step.querySelector('h3')?.textContent ?? 'Field notes';
         heading.textContent = title;
         body.textContent = step.dataset.detail ?? step.querySelector('.caption')?.textContent ?? '';
         button.setAttribute('aria-label', 'Story: ' + title);

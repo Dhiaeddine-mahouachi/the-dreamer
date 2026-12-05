@@ -29,6 +29,15 @@ const ld = [personLd(site.href), ...jsonLd];
 <html lang={lang} dir={dir}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      (function () {
+        var m = location.pathname.match(/^\/(fr|ar)\/$/);
+        if (m) {
+          try { localStorage.setItem('dreamer-language', m[1]); } catch (_) {}
+          location.replace('/?lang=' + m[1]);
+        }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -54,7 +63,7 @@ const ld = [personLd(site.href), ...jsonLd];
     <link rel="preload" href="/fonts/newsreader-sub.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/archivo-sub.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body id="top">
+  <body id="top" data-home={title === "Home" ? "" : undefined}>
     {chrome && <PageLoader />}
     <a class="skip" href="#main">Skip to content</a>
     {chrome && <SiteHeader overlay={overlayHeader} current={current} />}
@@ -64,5 +73,6 @@ const ld = [personLd(site.href), ...jsonLd];
     <Lightbox />
     {chrome && <BagDrawer />}
     <script src="../scripts/site.ts"></script>
+    <script src="../scripts/language.ts"></script>
   </body>
 </html>

@@ -20,7 +20,9 @@ const { overlay = false, current = '' } = Astro.props;
       <a class="cta" href="/contact/">Work with me</a>
     </nav>
     <div class="right">
-      <p class="langs" aria-label="Language"><a href="/" lang="en" hreflang="en" aria-current={current === '/fr/' || current === '/ar/' ? undefined : 'true'}>EN</a><a href="/fr/" lang="fr" hreflang="fr" aria-current={current === '/fr/' ? 'true' : undefined}>FR</a><a href="/ar/" hreflang="ar" title="العربية" aria-current={current === '/ar/' ? 'true' : undefined}>AR</a></p>
+      <select class="language-select" data-language aria-label="Language" translate="no">
+        <option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option>
+      </select>
       <a class="bagbtn" href="/fine-art/bag/" data-bag-open aria-label="Your bag"><span aria-hidden="true" class="bag-ico"></span><span class="bag-l">Bag</span><span class="bag-count" data-bag-count hidden>0</span></a>
       <button class="menu" aria-expanded="false" aria-controls="mobile-nav" data-menu>Menu</button>
     </div>
@@ -37,12 +39,14 @@ const { overlay = false, current = '' } = Astro.props;
       ))}
     </ul>
     <div class="m-foot">
+      <label class="language-row"><span>Language</span><select class="language-select" data-language aria-label="Language" translate="no">
+        <option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option>
+      </select></label>
       <a class="btn btn--solid m-cta" href="/contact/">Work with me</a>
       <p class="m-social meta">
         <a href="https://www.instagram.com/thedreamerwildandfree/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.youtube.com/@thedreamerwildandfree" target="_blank" rel="noopener">YouTube</a>
-        <a href="/fr/" lang="fr" hreflang="fr">En français</a>
-        <a href="/ar/" lang="ar" hreflang="ar" dir="rtl">بالعربية</a>
+
       </p>
     </div>
   </div>
@@ -96,15 +100,14 @@ const { overlay = false, current = '' } = Astro.props;
   .site-header nav > ul { height: 100%; }
   .bar { position: static; }
   .has-sub { display: flex; align-items: center; }
-  /* Language switch (Phase 11). Latin letters only, so Arabic pages are the only ones that load the Arabic font. */
-  .langs { display: flex; gap: 2px; margin: 0; font-size: 0.75rem; letter-spacing: 0.12em; }
-  .langs a { padding: 6px 5px; min-height: 32px; display: inline-flex; align-items: center; color: var(--stone-dim); }
-  .langs a:hover, .langs a[aria-current='true'] { color: var(--stone); }
-  .langs a[aria-current='true'] { text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 1640px) and (min-width: 1361px) { .langs { display: none; } }
+  .language-select { color: var(--stone); background: var(--ink-0); border: 1px solid var(--ink-3); padding: 7px; font: 500 .75rem var(--sans); min-height: 36px; border-radius: 0; cursor: pointer; }
+  .language-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .language-row select { min-width: 130px; }
+  @media (max-width: 400px) { .brand span { font-size: .75rem; letter-spacing: .12em; } .right { gap: 8px !important; } }
+  @media (min-width: 1361px) and (max-width: 1600px) { nav ul { gap: 14px; } nav { gap: 16px; } .right { gap: 10px; margin-left: 12px; } }
   .top { position: relative; padding: 6px 0; }
   .top::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--olive); transform: scaleX(0); transform-origin: left; transition: transform 300ms var(--ease); }
   .has-sub:hover .top::after, .has-sub:focus-within .top::after, .top[aria-current='page']::after { transform: scaleX(1); }
   /* Phones: languages live in the menu panel; the bag is an icon with its count. */
-  @media (max-width: 560px) { .langs { display: none; } .bag-l { display: none; } .right { gap: 16px; margin-left: 12px; } }
+  @media (max-width: 560px) { .bag-l { display: none; } .right { gap: 16px; margin-left: 12px; } }
 </style>
