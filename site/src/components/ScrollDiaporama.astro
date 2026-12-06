@@ -62,6 +62,44 @@ const { chapters } = Astro.props as Props;
     const frames = new Map<HTMLElement, HTMLImageElement | HTMLVideoElement>();
     const mobileVideos = Array.from(section.querySelectorAll<HTMLVideoElement>(".chapter-video"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Autoplay only the active, visible clip. Keep the poster while buffering.
+    const starting = new WeakSet<HTMLVideoElement>();
+    const retries = new WeakMap<HTMLVideoElement, number>();
+    const stopClip = (v: HTMLVideoElement) => {
+      v.autoplay = false;
+      window.clearTimeout(retries.get(v));
+      retries.delete(v);
+      v.pause();
+    };
+    const startClip = (v: HTMLVideoElement) => {
+      if (reduce.matches || document.hidden) return;
+      v.defaultMuted = true;
+      v.muted = true;
+      v.playsInline = true;
+      v.autoplay = true;
+      v.preload = 'auto';
+      if (!v.paused || starting.has(v)) return;
+      starting.add(v);
+      v.play().catch(() => {
+        // Loading can interrupt play(). Retry once automatically when ready,
+        // without starting an inactive video or moving the scroll position.
+        if (!v.autoplay || retries.has(v)) return;
+        const timer = window.setTimeout(() => {
+          if (v.autoplay && !document.hidden && !reduce.matches && v.paused) {
+            v.play().catch(() => {});
+          }
+        }, 450);
+        retries.set(v, timer);
+      }).finally(() => starting.delete(v));
+    };
+    const prepareClip = (v: HTMLVideoElement) => {
+      v.defaultMuted = true;
+      v.muted = true;
+      v.playsInline = true;
+      v.addEventListener('canplay', () => {
+        if (v.autoplay) startClip(v);
+      });
+    };
     // An in-place overlay: no dialog, focus jump, or change in the media frame's dimensions.
     const makeStory = (host: HTMLElement) => {
       const button = document.createElement('button');
@@ -100,8 +138,7 @@ const { chapters } = Astro.props as Props;
     // A fixed-size poster stays mounted beneath the video. Safari can discard a
     // paused video surface during scrolling; never let that remove the chapter.
     mobileVideos.forEach((v) => {
-      v.muted = true;
-      v.defaultMuted = true;
+      prepareClip(v);
       v.addEventListener('playing', () => v.classList.add('has-frame'));
       for (const event of ['pause', 'waiting', 'error', 'emptied']) {
         v.addEventListener(event, () => v.classList.remove('has-frame'));
@@ -120,32 +157,38 @@ const { chapters } = Astro.props as Props;
       if (layout.matches || reduce.matches || document.hidden) return;
       const best = mobileVideos.reduce<HTMLVideoElement | undefined>((a, v) =>
         !a || visibleRatio(v) > visibleRatio(a) ? v : a, undefined);
-      const next = best && visibleRatio(best) >= .45 ? best : undefined;
+      const next = best && visibleRatio(best) >= .35 ? best : undefined;
       if (mobileActive !== next) {
-        mobileActive?.pause();
+        if (mobileActive) stopClip(mobileActive);
         mobileActive = next;
       }
-      if (next?.paused) next.play().catch(() => next.classList.remove('has-frame'));
+      if (next) startClip(next);
     };
     const mobileSchedule = () => {
       if (layout.matches || reduce.matches) return;
       if (mobileActive && visibleRatio(mobileActive) < .1) {
-        mobileActive.pause(); mobileActive = undefined;
+        stopClip(mobileActive); mobileActive = undefined;
       }
       window.clearTimeout(mobileTimer);
       mobileTimer = window.setTimeout(mobileUpdate, 140);
     };
-    const mobileObserver = new IntersectionObserver(mobileSchedule, { threshold: [0, .1, .45, .75] });
+    const mobileObserver = new IntersectionObserver(mobileSchedule, { threshold: [0, .1, .35, .75] });
     let active: HTMLElement | undefined;
     let pending = false;
+    let desktopVisible = false;
 
     const update = () => {
       pending = false;
-      if (!layout.matches) return;
+      if (!layout.matches || !desktopVisible || document.hidden) return;
 
       const middle = window.innerHeight / 2;
       const next = steps.find((step) => step.getBoundingClientRect().bottom > middle) ?? steps.at(-1);
-      if (!next || next === active) return;
+      if (!next) return;
+      if (next === active) {
+        const current = frames.get(next);
+        if (current instanceof HTMLVideoElement) startClip(current);
+        return;
+      }
       active = next;
       stageStory.setChapter(next);
       const index = steps.indexOf(next);
@@ -159,19 +202,19 @@ const { chapters } = Astro.props as Props;
         const source = next.querySelector<HTMLVideoElement>('.chapter-video') ?? next.querySelector<HTMLImageElement>('img')!;
         frame = source.cloneNode() as HTMLImageElement | HTMLVideoElement;
         if (frame instanceof HTMLImageElement) { frame.loading = 'eager'; frame.alt = ''; }
-        else { frame.muted = true; frame.defaultMuted = true; frame.preload = 'metadata'; frame.classList.remove('chapter-video', 'has-frame'); frame.setAttribute('aria-hidden', 'true'); }
+        else { frame.autoplay = false; prepareClip(frame); frame.preload = 'auto'; frame.classList.remove('chapter-video', 'has-frame'); frame.setAttribute('aria-hidden', 'true'); }
         frame.style.objectPosition = next.querySelector('figure')!.style.getPropertyValue('--focal-point');
         stage.append(frame);
         frames.set(next, frame);
       }
       const incoming = frame;
       const show = () => {
-        if (active !== next || !layout.matches) return;
+        if (active !== next || !layout.matches || !desktopVisible || document.hidden) return;
         for (const media of frames.values()) {
           media.classList.toggle('is-active', media === incoming);
           if (media instanceof HTMLVideoElement) {
-            if (media === incoming) media.play().catch(() => {});
-            else media.pause();
+            if (media === incoming) startClip(media);
+            else stopClip(media);
           }
         }
       };
@@ -186,11 +229,12 @@ const { chapters } = Astro.props as Props;
     links.forEach((link) => link.addEventListener('click', schedule));
     const observe = new IntersectionObserver(([entry]) => {
       window.removeEventListener('scroll', schedule);
-      if (entry.isIntersecting && layout.matches) {
+      desktopVisible = entry.isIntersecting && layout.matches;
+      if (desktopVisible) {
         window.addEventListener('scroll', schedule, { passive: true });
         active = undefined;
         schedule();
-      } else for (const media of frames.values()) if (media instanceof HTMLVideoElement) media.pause();
+      } else for (const media of frames.values()) if (media instanceof HTMLVideoElement) stopClip(media);
     });
     const syncLayout = () => {
       section.classList.toggle('is-sticky', layout.matches);
@@ -198,12 +242,13 @@ const { chapters } = Astro.props as Props;
       active = undefined;
       window.removeEventListener('scroll', schedule);
       observe.disconnect();
+      desktopVisible = false;
       mobileObserver.disconnect();
       window.removeEventListener("scroll", mobileSchedule);
       window.clearTimeout(mobileTimer);
       mobileActive = undefined;
-      for (const media of frames.values()) if (media instanceof HTMLVideoElement) media.pause();
-      mobileVideos.forEach((v) => v.pause());
+      for (const media of frames.values()) if (media instanceof HTMLVideoElement) stopClip(media);
+      mobileVideos.forEach(stopClip);
       if (layout.matches) observe.observe(section);
       else {
         links.forEach((link) => link.removeAttribute('aria-current'));
@@ -213,7 +258,11 @@ const { chapters } = Astro.props as Props;
       }
     };
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) { mobileActive?.pause(); window.clearTimeout(mobileTimer); }
+      if (document.hidden) {
+        if (mobileActive) stopClip(mobileActive);
+        for (const media of frames.values()) if (media instanceof HTMLVideoElement) stopClip(media);
+        window.clearTimeout(mobileTimer);
+      } else if (layout.matches) schedule();
       else mobileSchedule();
     });
     layout.addEventListener('change', syncLayout);
